@@ -27,7 +27,7 @@ function getTransform(tweenProp /* , value */) {
  * Returns the property tween object.
  * @param {string} _ the property name
  * @param {Object<string, string | number | (string | number)[]>} obj the property value
- * @returns {KUTE.transformFObject} the property tween object
+ * @returns {import("../../types/index.d.ts").transformFObject} the property tween object
  */
 function prepareTransform(/* prop, */ _, obj) {
   const prepAxis = ["X", "Y", "Z"]; // coordinates

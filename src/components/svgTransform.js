@@ -44,7 +44,7 @@ function parseTransformString(a) {
  * Returns the SVG transform tween object.
  * @param {string} _ property name
  * @param {Object<string, (string | number)>} v property value object
- * @returns {KUTE.transformSVGObject} the SVG transform tween object
+ * @returns {import("../../types/index.d.ts").transformSVGObject} the SVG transform tween object
  */
 function parseTransformSVG(/* prop */ _, v) {
   /** @type {KUTE.transformSVGObject} */
@@ -103,7 +103,7 @@ function parseTransformSVG(/* prop */ _, v) {
  * Returns the property tween object.
  * @param {string} prop the property name
  * @param {string} value the property value
- * @returns {KUTE.transformSVGObject} the property tween object
+ * @returns {import("../../types/index.d.ts").transformSVGObject} the property tween object
  */
 function prepareSvgTransform(prop, value) {
   return parseTransformSVG.call(this, prop, value);

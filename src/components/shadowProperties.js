@@ -18,7 +18,7 @@ const shadowProps = ["boxShadow", "textShadow"];
  *
  * @param {(number | string)[]} shadow an `Array` with shadow parameters
  * @param {string} tweenProp the property name
- * @returns {KUTE.shadowObject} the property tween object
+ * @returns {import("../../types/index.d.ts").shadowObject} the property tween object
  */
 function processShadowArray(shadow, tweenProp) {
   let newShadow;
@@ -73,7 +73,7 @@ export function getShadow(tweenProp /* , value */) {
  * Returns the property tween object.
  * @param {string} tweenProp the property name
  * @param {string} propValue the property value
- * @returns {KUTE.shadowObject} the property tween object
+ * @returns {import("../../types/index.d.ts").shadowObject} the property tween object
  */
 export function prepareShadow(tweenProp, propValue) {
   // [horizontal, vertical, blur, spread, color: {r:0,g:0,b:0}, inset]

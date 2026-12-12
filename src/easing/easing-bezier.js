@@ -39,8 +39,8 @@ const Easing = {
 /**
  * Returns a valid `easingFunction`.
  *
- * @param {KUTE.easingFunction | string} fn function name or constructor name
- * @returns {KUTE.easingFunction} a valid easingfunction
+ * @param {import("../../types/index.d.ts").easingFunction | string} fn function name or constructor name
+ * @returns {import("../../types/index.d.ts").easingFunction} a valid easingfunction
  */
 function processBezierEasing(fn) {
   if (typeof fn === "function") {

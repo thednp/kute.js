@@ -150,8 +150,8 @@ var KUTE = (function() {
 	/**
 	* Returns a valid `easingFunction`.
 	*
-	* @param {KUTE.easingFunction | string} fn function name or constructor name
-	* @returns {KUTE.easingFunction} a valid easing function
+	* @param {import("../../types/index.d.ts").easingFunction | string} fn function name or constructor name
+	* @returns {import("../../types/index.d.ts").easingFunction} a valid easing function
 	*/
 	function processEasing(fn) {
 		if (typeof fn === "function") return fn;
@@ -163,14 +163,14 @@ var KUTE = (function() {
 	/**
 	* KUTE.add(Tween)
 	*
-	* @param {KUTE.Tween} tw a new tween to add
+	* @param {import("../../types/index.d.ts").Tween} tw a new tween to add
 	*/
 	const add = (tw) => Tweens.push(tw);
 	// src/core/remove.js
 	/**
 	* KUTE.remove(Tween)
 	*
-	* @param {KUTE.Tween} tw a new tween to add
+	* @param {import("../../types/index.d.ts").Tween} tw a new tween to add
 	*/
 	const remove = (tw) => {
 		const i = Tweens.indexOf(tw);
@@ -180,7 +180,7 @@ var KUTE = (function() {
 	/**
 	* KUTE.add(Tween)
 	*
-	* @return {KUTE.Tween[]} tw a new tween to add
+	* @return {import("../../types/index.d.ts").Tween[]} tw a new tween to add
 	*/
 	const getAll = () => Tweens;
 	// src/core/removeAll.js
@@ -195,7 +195,7 @@ var KUTE = (function() {
 	// src/core/linkInterpolation.js
 	/**
 	* linkInterpolation
-	* @this {KUTE.Tween}
+	* @this {import("../../types/index.d.ts").Tween}
 	*/
 	function linkInterpolation() {
 		Object.keys(linkProperty).forEach((component) => {
@@ -234,7 +234,7 @@ var KUTE = (function() {
 	*
 	* A selector utility for KUTE.js.
 	*
-	* @param {KUTE.selectorType} el target(s) or string selector
+	* @param {import("../../types/index.d.ts").selectorType} el target(s) or string selector
 	* @param {boolean | number} multi when true returns an array/collection of elements
 	* @returns {Element | Element[] | null}
 	*/
@@ -265,7 +265,7 @@ var KUTE = (function() {
 	var AnimationBase = class {
 		/**
 		* @class
-		* @param {KUTE.baseComponent} Component
+		* @param {import("../../types/index.d.ts").baseComponent} Component
 		*/
 		constructor(Component) {
 			const ComponentName = Component.component;
@@ -513,9 +513,9 @@ var KUTE = (function() {
 	var TweenBase = class {
 		/**
 		* @param {Element} targetElement the target element
-		* @param {KUTE.tweenProps} startObject the start values
-		* @param {KUTE.tweenProps} endObject the end values
-		* @param {KUTE.tweenOptions} opsObject the end values
+		* @param {import("../../types/index.d.ts").tweenProps} startObject the start values
+		* @param {import("../../types/index.d.ts").tweenProps} endObject the end values
+		* @param {import("../../types/index.d.ts").tweenOptions} opsObject the end values
 		* @returns {TweenBase} the resulting Tween object
 		*/
 		constructor(targetElement, startObject, endObject, opsObject) {
@@ -591,7 +591,7 @@ var KUTE = (function() {
 		}
 		/**
 		* Schedule another tween instance to start once this one completes.
-		* @param {KUTE.chainOption} args the tween animation start time
+		* @param {import("../../types/index.d.ts").chainOption} args the tween animation start time
 		* @returns {TweenBase} this instance
 		*/
 		chain(args) {
@@ -639,10 +639,10 @@ var KUTE = (function() {
 	* for a single `HTMLElement` at a given state.
 	*
 	* @param {Element} element target element
-	* @param {KUTE.tweenProps} startObject
-	* @param {KUTE.tweenProps} endObject
-	* @param {KUTE.tweenOptions} optionsObj tween options
-	* @returns {KUTE.Tween} the resulting Tween object
+	* @param {import("../../types/index.d.ts").tweenProps} startObject
+	* @param {import("../../types/index.d.ts").tweenProps} endObject
+	* @param {import("../../types/index.d.ts").tweenOptions} optionsObj tween options
+	* @returns {import("../../types/index.d.ts").Tween} the resulting Tween object
 	*/
 	function fromTo(element, startObject, endObject, optionsObj) {
 		const options = optionsObj || {};

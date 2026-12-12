@@ -4,7 +4,7 @@ import supportedProperties from "../objects/supportedProperties";
 
 /**
  * linkInterpolation
- * @this {KUTE.Tween}
+ * @this {import("../../types/index.d.ts").Tween}
  */
 export default function linkInterpolation() {
   // DON'T change

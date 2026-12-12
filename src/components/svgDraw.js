@@ -125,8 +125,8 @@ function getTotalLength(el) {
 /**
  * Returns the property tween object.
  * @param {SVGPathCommander.shapeTypes} element the target element
- * @param {string | KUTE.drawObject} value the property value
- * @returns {KUTE.drawObject} the property tween object
+ * @param {string | import("../../types/index.d.ts").drawObject} value the property value
+ * @returns {import("../../types/index.d.ts").drawObject} the property tween object
  */
 function getDraw(element, value) {
   const length = /path|glyph/.test(element.tagName)
@@ -168,7 +168,7 @@ function resetDraw(elem) {
 // Component Functions
 /**
  * Returns the property tween object.
- * @returns {KUTE.drawObject} the property tween object
+ * @returns {import("../../types/index.d.ts").drawObject} the property tween object
  */
 function getDrawValue(/* prop, value */) {
   return getDraw(this.element);
@@ -176,8 +176,8 @@ function getDrawValue(/* prop, value */) {
 /**
  * Returns the property tween object.
  * @param {string} _ the property name
- * @param {string | KUTE.drawObject} value the property value
- * @returns {KUTE.drawObject} the property tween object
+ * @param {string | import("../../types/index.d.ts").drawObject} value the property value
+ * @returns {import("../../types/index.d.ts").drawObject} the property tween object
  */
 function prepareDraw(_, value) {
   return getDraw(this.element, value);

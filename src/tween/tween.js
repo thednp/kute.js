@@ -19,7 +19,7 @@ import queueStart from "../core/queueStart";
  */
 export default class Tween extends TweenBase {
   /**
-   * @param {KUTE.tweenParams} args (*target*, *startValues*, *endValues*, *options*)
+   * @param {import("../../types/index.d.ts").tweenParams} args (*target*, *startValues*, *endValues*, *options*)
    * @returns {Tween} the resulting Tween object
    */
   constructor(...args) {

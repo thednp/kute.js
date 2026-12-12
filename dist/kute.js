@@ -249,14 +249,14 @@ var KUTE = (function() {
 	/**
 	* KUTE.add(Tween)
 	*
-	* @param {KUTE.Tween} tw a new tween to add
+	* @param {import("../../types/index.d.ts").Tween} tw a new tween to add
 	*/
 	const add$1 = (tw) => Tweens.push(tw);
 	// src/core/remove.js
 	/**
 	* KUTE.remove(Tween)
 	*
-	* @param {KUTE.Tween} tw a new tween to add
+	* @param {import("../../types/index.d.ts").Tween} tw a new tween to add
 	*/
 	const remove = (tw) => {
 		const i = Tweens.indexOf(tw);
@@ -266,7 +266,7 @@ var KUTE = (function() {
 	/**
 	* KUTE.add(Tween)
 	*
-	* @return {KUTE.Tween[]} tw a new tween to add
+	* @return {import("../../types/index.d.ts").Tween[]} tw a new tween to add
 	*/
 	const getAll = () => Tweens;
 	// src/core/removeAll.js
@@ -279,7 +279,7 @@ var KUTE = (function() {
 	// src/core/linkInterpolation.js
 	/**
 	* linkInterpolation
-	* @this {KUTE.Tween}
+	* @this {import("../../types/index.d.ts").Tween}
 	*/
 	function linkInterpolation() {
 		Object.keys(linkProperty).forEach((component) => {
@@ -393,7 +393,7 @@ var KUTE = (function() {
 	* Returns the start values for to() method.
 	* Used by for the `.to()` static method.
 	*
-	* @this {KUTE.Tween} the tween instance
+	* @this {import("../../types/index.d.ts").Tween} the tween instance
 	*/
 	function getStartValues() {
 		const startValues = {};
@@ -456,8 +456,8 @@ var KUTE = (function() {
 	/**
 	* Returns a valid `easingFunction`.
 	*
-	* @param {KUTE.easingFunction | string} fn function name or constructor name
-	* @returns {KUTE.easingFunction} a valid easingfunction
+	* @param {import("../../types/index.d.ts").easingFunction | string} fn function name or constructor name
+	* @returns {import("../../types/index.d.ts").easingFunction} a valid easingfunction
 	*/
 	function processBezierEasing(fn) {
 		if (typeof fn === "function") return fn;
@@ -475,7 +475,7 @@ var KUTE = (function() {
 	*
 	* A selector utility for KUTE.js.
 	*
-	* @param {KUTE.selectorType} el target(s) or string selector
+	* @param {import("../../types/index.d.ts").selectorType} el target(s) or string selector
 	* @param {boolean | number} multi when true returns an array/collection of elements
 	* @returns {Element | Element[] | null}
 	*/
@@ -512,9 +512,9 @@ var KUTE = (function() {
 	var TweenBase = class {
 		/**
 		* @param {Element} targetElement the target element
-		* @param {KUTE.tweenProps} startObject the start values
-		* @param {KUTE.tweenProps} endObject the end values
-		* @param {KUTE.tweenOptions} opsObject the end values
+		* @param {import("../../types/index.d.ts").tweenProps} startObject the start values
+		* @param {import("../../types/index.d.ts").tweenProps} endObject the end values
+		* @param {import("../../types/index.d.ts").tweenOptions} opsObject the end values
 		* @returns {TweenBase} the resulting Tween object
 		*/
 		constructor(targetElement, startObject, endObject, opsObject) {
@@ -590,7 +590,7 @@ var KUTE = (function() {
 		}
 		/**
 		* Schedule another tween instance to start once this one completes.
-		* @param {KUTE.chainOption} args the tween animation start time
+		* @param {import("../../types/index.d.ts").chainOption} args the tween animation start time
 		* @returns {TweenBase} this instance
 		*/
 		chain(args) {
@@ -641,7 +641,7 @@ var KUTE = (function() {
 	*/
 	var Tween = class extends TweenBase {
 		/**
-		* @param {KUTE.tweenParams} args (*target*, *startValues*, *endValues*, *options*)
+		* @param {import("../../types/index.d.ts").tweenParams} args (*target*, *startValues*, *endValues*, *options*)
 		* @returns {Tween} the resulting Tween object
 		*/
 		constructor(...args) {
@@ -805,9 +805,9 @@ var KUTE = (function() {
 	var TweenCollection = class TweenCollection {
 		/**
 		* @param {Element[] | HTMLCollection | NodeList} els target elements
-		* @param {KUTE.tweenProps} vS the start values
-		* @param {KUTE.tweenProps} vE the end values
-		* @param {KUTE.tweenOptions} Options tween options
+		* @param {import("../../types/index.d.ts").tweenProps} vS the start values
+		* @param {import("../../types/index.d.ts").tweenProps} vE the end values
+		* @param {import("../../types/index.d.ts").tweenOptions} Options tween options
 		* @returns {TweenCollection} the Tween object collection
 		*/
 		constructor(els, vS, vE, Options) {
@@ -908,9 +908,9 @@ var KUTE = (function() {
 	* for a single `HTMLElement` at its current state.
 	*
 	* @param {Element} element target element
-	* @param {KUTE.tweenProps} endObject
-	* @param {KUTE.tweenOptions} optionsObj tween options
-	* @returns {KUTE.Tween} the resulting Tween object
+	* @param {import("../../types/index.d.ts").tweenProps} endObject
+	* @param {import("../../types/index.d.ts").tweenOptions} optionsObj tween options
+	* @returns {import("../../types/index.d.ts").Tween} the resulting Tween object
 	*/
 	function to(element, endObject, optionsObj) {
 		const options = optionsObj || {};
@@ -924,10 +924,10 @@ var KUTE = (function() {
 	* for a single `HTMLElement` at a given state.
 	*
 	* @param {Element} element target element
-	* @param {KUTE.tweenProps} startObject
-	* @param {KUTE.tweenProps} endObject
-	* @param {KUTE.tweenOptions} optionsObj tween options
-	* @returns {KUTE.Tween} the resulting Tween object
+	* @param {import("../../types/index.d.ts").tweenProps} startObject
+	* @param {import("../../types/index.d.ts").tweenProps} endObject
+	* @param {import("../../types/index.d.ts").tweenOptions} optionsObj tween options
+	* @returns {import("../../types/index.d.ts").Tween} the resulting Tween object
 	*/
 	function fromTo(element, startObject, endObject, optionsObj) {
 		const options = optionsObj || {};
@@ -940,8 +940,8 @@ var KUTE = (function() {
 	* at their current state.
 	*
 	* @param {Element[] | HTMLCollection | NodeList} elements target elements
-	* @param {KUTE.tweenProps} endObject
-	* @param {KUTE.tweenProps} optionsObj progress
+	* @param {import("../../types/index.d.ts").tweenProps} endObject
+	* @param {import("../../types/index.d.ts").tweenProps} optionsObj progress
 	* @returns {TweenCollection} the Tween object collection
 	*/
 	function allTo(elements, endObject, optionsObj) {
@@ -956,9 +956,9 @@ var KUTE = (function() {
 	* at a given state.
 	*
 	* @param {Element[] | HTMLCollection | NodeList} elements target elements
-	* @param {KUTE.tweenProps} startObject
-	* @param {KUTE.tweenProps} endObject
-	* @param {KUTE.tweenOptions} optionsObj tween options
+	* @param {import("../../types/index.d.ts").tweenProps} startObject
+	* @param {import("../../types/index.d.ts").tweenProps} endObject
+	* @param {import("../../types/index.d.ts").tweenOptions} optionsObj tween options
 	* @returns {TweenCollection} the Tween object collection
 	*/
 	function allFromTo(elements, startObject, endObject, optionsObj) {
@@ -975,7 +975,7 @@ var KUTE = (function() {
 	var Animation = class {
 		/**
 		* @constructor
-		* @param {KUTE.fullComponent} Component
+		* @param {import("../../types/index.d.ts").fullComponent} Component
 		*/
 		constructor(Component) {
 			try {
@@ -1156,7 +1156,7 @@ var KUTE = (function() {
 	* and returns a color object {r,g,b}.
 	*
 	* @param {string} hex the degree angle
-	* @returns {KUTE.colorObject | null} the radian angle
+	* @returns {import("../../types/index.d.ts").colorObject | null} the radian angle
 	*/
 	const hexToRGB = (hex) => {
 		const HEX = hex.replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i, (_, r, g, b) => r + r + g + g + b + b);
@@ -1174,7 +1174,7 @@ var KUTE = (function() {
 	* Transform any color to rgba()/rgb() and return a nice RGB(a) object.
 	*
 	* @param {string} colorString the color input
-	* @returns {KUTE.colorObject} the {r,g,b,a} color object
+	* @returns {import("../../types/index.d.ts").colorObject} the {r,g,b,a} color object
 	*/
 	const trueColor = (colorString) => {
 		let result;
@@ -1229,8 +1229,8 @@ var KUTE = (function() {
 	/**
 	* Color Interpolation Function.
 	*
-	* @param {KUTE.colorObject} a start color
-	* @param {KUTE.colorObject} b end color
+	* @param {import("../../types/index.d.ts").colorObject} a start color
+	* @param {import("../../types/index.d.ts").colorObject} b end color
 	* @param {number} v progress
 	* @returns {string} the resulting color
 	*/
@@ -1301,7 +1301,7 @@ var KUTE = (function() {
 	* Returns the property tween object.
 	* @param {string} _ the property name
 	* @param {string} value the property value
-	* @returns {KUTE.colorObject} the property tween object
+	* @returns {import("../../types/index.d.ts").colorObject} the property tween object
 	*/
 	function prepareColor(_, value) {
 		return trueColor(value);
@@ -1822,7 +1822,7 @@ var KUTE = (function() {
 	* Returns the property tween object.
 	* @param {string} _ the property name
 	* @param {Object<string, string | number | (string | number)[]>} obj the property value
-	* @returns {KUTE.transformFObject} the property tween object
+	* @returns {import("../../types/index.d.ts").transformFObject} the property tween object
 	*/
 	function prepareTransform(_, obj) {
 		const prepAxis = [
@@ -2064,8 +2064,8 @@ var KUTE = (function() {
 	/**
 	* Returns the property tween object.
 	* @param {SVGPathCommander.shapeTypes} element the target element
-	* @param {string | KUTE.drawObject} value the property value
-	* @returns {KUTE.drawObject} the property tween object
+	* @param {string | import("../../types/index.d.ts").drawObject} value the property value
+	* @returns {import("../../types/index.d.ts").drawObject} the property tween object
 	*/
 	function getDraw(element, value) {
 		const length = /path|glyph/.test(element.tagName) ? element.getTotalLength() : getTotalLength$2(element);
@@ -2104,7 +2104,7 @@ var KUTE = (function() {
 	}
 	/**
 	* Returns the property tween object.
-	* @returns {KUTE.drawObject} the property tween object
+	* @returns {import("../../types/index.d.ts").drawObject} the property tween object
 	*/
 	function getDrawValue() {
 		return getDraw(this.element);
@@ -2112,8 +2112,8 @@ var KUTE = (function() {
 	/**
 	* Returns the property tween object.
 	* @param {string} _ the property name
-	* @param {string | KUTE.drawObject} value the property value
-	* @returns {KUTE.drawObject} the property tween object
+	* @param {string | import("../../types/index.d.ts").drawObject} value the property value
+	* @returns {import("../../types/index.d.ts").drawObject} the property tween object
 	*/
 	function prepareDraw(_, value) {
 		return getDraw(this.element, value);
@@ -10874,7 +10874,7 @@ var KUTE = (function() {
 	/**
 	* Returns an existing polygon or false if it's not a polygon.
 	* @param {import("svg-path-commander").PathArray} pathArray target `pathArray`
-	* @returns {KUTE.exactPolygon | false} the resulted polygon
+	* @returns {import("../../types/index.d.ts").exactPolygon | false} the resulted polygon
 	*/
 	function exactPolygon(pathArray) {
 		const polygon = [];
@@ -10895,7 +10895,7 @@ var KUTE = (function() {
 	* Returns a new polygon polygon.
 	* @param {import("svg-path-commander").PathArray} parsed target `pathArray`
 	* @param {number} maxLength the maximum segment length
-	* @returns {KUTE.exactPolygon} the resulted polygon
+	* @returns {import("../../types/index.d.ts").exactPolygon} the resulted polygon
 	*/
 	function approximatePolygon(parsed, maxLength) {
 		const ringPath = splitPath(parsed)[0];
@@ -10919,7 +10919,7 @@ var KUTE = (function() {
 	* Parses a path string and returns a polygon array.
 	* @param {string} str path string
 	* @param {number} maxLength maximum amount of points
-	* @returns {KUTE.exactPolygon} the polygon array we need
+	* @returns {import("../../types/index.d.ts").exactPolygon} the polygon array we need
 	*/
 	function pathStringToPolygon(str, maxLength) {
 		const parsed = normalizePath(str);
@@ -10927,8 +10927,8 @@ var KUTE = (function() {
 	}
 	/**
 	* Rotates a polygon to better match its pair.
-	* @param {KUTE.polygonMorph} polygon the target polygon
-	* @param {KUTE.polygonMorph} vs the reference polygon
+	* @param {import("../../types/index.d.ts").polygonMorph} polygon the target polygon
+	* @param {import("../../types/index.d.ts").polygonMorph} vs the reference polygon
 	*/
 	function rotatePolygon(polygon, vs) {
 		const len = polygon.length;
@@ -10957,7 +10957,7 @@ var KUTE = (function() {
 	}
 	/**
 	* Sample additional points for a polygon to better match its pair.
-	* @param {KUTE.polygonObject} polygon the target polygon
+	* @param {import("../../types/index.d.ts").polygonObject} polygon the target polygon
 	* @param {number} numPoints the amount of points needed
 	*/
 	function addPoints(polygon, numPoints) {
@@ -11002,7 +11002,7 @@ var KUTE = (function() {
 	}
 	/**
 	* Checks the validity of a polygon.
-	* @param {KUTE.polygonMorph} polygon the target polygon
+	* @param {import("../../types/index.d.ts").polygonMorph} polygon the target polygon
 	* @returns {boolean} the result of the check
 	*/
 	function validPolygon(polygon) {
@@ -11010,9 +11010,9 @@ var KUTE = (function() {
 	}
 	/**
 	* Returns a new polygon and its length from string or another `Array`.
-	* @param {KUTE.polygonMorph | string} input the target polygon
+	* @param {import("../../types/index.d.ts").polygonMorph | string} input the target polygon
 	* @param {number} maxSegmentLength the maximum amount of points
-	* @returns {KUTE.polygonMorph} normalized polygon
+	* @returns {import("../../types/index.d.ts").polygonMorph} normalized polygon
 	*/
 	function getPolygon(input, maxSegmentLength) {
 		let skipBisect;
@@ -11033,7 +11033,7 @@ var KUTE = (function() {
 	* @param {string} path1 the first path string
 	* @param {string} path2 the second path string
 	* @param {number} precision the morphPrecision option value
-	* @returns {KUTE.polygonMorph[]} the two polygons
+	* @returns {import("../../types/index.d.ts").polygonMorph[]} the two polygons
 	*/
 	function getInterpolationPoints(path1, path2, precision) {
 		const morphPrecision = precision || defaultOptions$1.morphPrecision;
@@ -11055,8 +11055,8 @@ var KUTE = (function() {
 	/**
 	* Returns the property tween object.
 	* @param {string} _ the property name
-	* @param {string | KUTE.polygonObject} value the property value
-	* @returns {KUTE.polygonObject} the property tween object
+	* @param {string | import("../../types/index.d.ts").polygonObject} value the property value
+	* @returns {import("../../types/index.d.ts").polygonObject} the property tween object
 	*/
 	function prepareSVGMorph(_, value) {
 		const pathObject = {};

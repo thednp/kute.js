@@ -4,7 +4,7 @@
  * Returns the {valuesStart, valuesEnd} objects
  * from a Tween instance in JSON string format.
  *
- * @param {KUTE.Tween} tween the Tween instance
+ * @param {import("../../types/index.d.ts").Tween} tween the Tween instance
  * @returns {string} the JSON string
  */
 const toJSON = (tween) => {

@@ -17,7 +17,7 @@ import Tween from "./tween";
  */
 export default class TweenExtra extends Tween {
   /**
-   * @param {KUTE.tweenParams} args (*target*, *startValues*, *endValues*, *options*)
+   * @param {import("../../types/index.d.ts").tweenParams} args (*target*, *startValues*, *endValues*, *options*)
    * @returns {TweenExtra} the resulting Tween object
    */
   constructor(...args) {

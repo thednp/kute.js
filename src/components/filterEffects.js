@@ -26,7 +26,7 @@ function replaceDashNamespace(str) {
 /**
  * Returns `drop-shadow` sub-property object.
  * @param {(string | number)[]} shadow and `Array` with `drop-shadow` parameters
- * @returns {KUTE.filterList['dropShadow']} the expected `drop-shadow` values
+ * @returns {import("../../types/index.d.ts").filterList['dropShadow']} the expected `drop-shadow` values
  */
 function parseDropShadow(shadow) {
   let newShadow;
@@ -102,7 +102,7 @@ function getFilter(tweenProp, value) {
  * Returns the property tween object.
  * @param {string} _ the property name
  * @param {string} value the property name
- * @returns {KUTE.filterList} the property tween object
+ * @returns {import("../../types/index.d.ts").filterList} the property tween object
  */
 function prepareFilter(/* tweenProp, */ _, value) {
   const filterObject = {};

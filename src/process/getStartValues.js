@@ -10,7 +10,7 @@ import supportedProperties from "../objects/supportedProperties";
  * Returns the start values for to() method.
  * Used by for the `.to()` static method.
  *
- * @this {KUTE.Tween} the tween instance
+ * @this {import("../../types/index.d.ts").Tween} the tween instance
  */
 export default function getStartValues() {
   const startValues = {};

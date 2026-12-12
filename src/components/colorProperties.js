@@ -43,7 +43,7 @@ function getColor(prop /* , value */) {
  * Returns the property tween object.
  * @param {string} _ the property name
  * @param {string} value the property value
- * @returns {KUTE.colorObject} the property tween object
+ * @returns {import("../../types/index.d.ts").colorObject} the property tween object
  */
 function prepareColor(/* prop, */ _, value) {
   return trueColor(value);

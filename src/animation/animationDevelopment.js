@@ -18,7 +18,7 @@ import Animation from "./animation";
  */
 export default class AnimationDevelopment extends Animation {
   /**
-   * @param  {KUTE.fullComponent} args
+   * @param  {import("../../types/index.d.ts").fullComponent} args
    */
   constructor(Component) {
     super(Component);

@@ -6,7 +6,7 @@ import hexToRGB from "./hexToRGB";
  * Transform any color to rgba()/rgb() and return a nice RGB(a) object.
  *
  * @param {string} colorString the color input
- * @returns {KUTE.colorObject} the {r,g,b,a} color object
+ * @returns {import("../../types/index.d.ts").colorObject} the {r,g,b,a} color object
  */
 const trueColor = (colorString) => {
   let result;

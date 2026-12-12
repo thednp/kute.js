@@ -3,7 +3,7 @@
  *
  * A selector utility for KUTE.js.
  *
- * @param {KUTE.selectorType} el target(s) or string selector
+ * @param {import("../../types/index.d.ts").selectorType} el target(s) or string selector
  * @param {boolean | number} multi when true returns an array/collection of elements
  * @returns {Element | Element[] | null}
  */

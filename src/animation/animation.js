@@ -19,7 +19,7 @@ import Interpolate from "../objects/interpolate";
 export default class Animation {
   /**
    * @constructor
-   * @param {KUTE.fullComponent} Component
+   * @param {import("../../types/index.d.ts").fullComponent} Component
    */
   constructor(Component) {
     try {

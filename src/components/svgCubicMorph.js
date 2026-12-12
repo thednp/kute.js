@@ -36,7 +36,7 @@ import selector from "../util/selector";
 /**
  * Returns first `pathArray` from multi-paths path.
  * @param {import("svg-path-commander").PathArray | string} source the source `pathArray` or string
- * @returns {KUTE.curveSpecs[]} an `Array` with a custom tuple for `equalizeSegments`
+ * @returns {import("../../types/index.d.ts").curveSpecs[]} an `Array` with a custom tuple for `equalizeSegments`
  */
 function getCurveArray(source) {
   return pathToCurve(splitPath(pathToAbsolute(source))[0]).map((segment, i, pathArray) => {
@@ -160,8 +160,8 @@ function getCubicMorph(/* tweenProp, value */) {
  * @see KUTE.curveObject
  *
  * @param {string} _ is the `path` property name, not needed
- * @param {string | KUTE.curveObject} value the `path` property value
- * @returns {KUTE.curveObject}
+ * @param {string | import("../../types/index.d.ts").curveObject} value the `path` property value
+ * @returns {import("../../types/index.d.ts").curveObject}
  */
 function prepareCubicMorph(/* tweenProp, */ _, value) {
   // get path d attribute or create a path from string value

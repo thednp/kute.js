@@ -19,7 +19,7 @@ import Interpolate from "../objects/interpolate";
 export default class AnimationBase {
   /**
    * @class
-   * @param {KUTE.baseComponent} Component
+   * @param {import("../../types/index.d.ts").baseComponent} Component
    */
   constructor(Component) {
     const ComponentName = Component.component;

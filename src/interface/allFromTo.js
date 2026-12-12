@@ -7,9 +7,9 @@ import TweenCollection from "../tween/tweenCollection";
  * at a given state.
  *
  * @param {Element[] | HTMLCollection | NodeList} elements target elements
- * @param {KUTE.tweenProps} startObject
- * @param {KUTE.tweenProps} endObject
- * @param {KUTE.tweenOptions} optionsObj tween options
+ * @param {import("../../types/index.d.ts").tweenProps} startObject
+ * @param {import("../../types/index.d.ts").tweenProps} endObject
+ * @param {import("../../types/index.d.ts").tweenOptions} optionsObj tween options
  * @returns {TweenCollection} the Tween object collection
  */
 export default function allFromTo(elements, startObject, endObject, optionsObj) {

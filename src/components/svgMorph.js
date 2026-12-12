@@ -41,7 +41,7 @@ import selector from "../util/selector";
 /**
  * Returns an existing polygon or false if it's not a polygon.
  * @param {import("svg-path-commander").PathArray} pathArray target `pathArray`
- * @returns {KUTE.exactPolygon | false} the resulted polygon
+ * @returns {import("../../types/index.d.ts").exactPolygon | false} the resulted polygon
  */
 function exactPolygon(pathArray) {
   const polygon = [];
@@ -73,7 +73,7 @@ function exactPolygon(pathArray) {
  * Returns a new polygon polygon.
  * @param {import("svg-path-commander").PathArray} parsed target `pathArray`
  * @param {number} maxLength the maximum segment length
- * @returns {KUTE.exactPolygon} the resulted polygon
+ * @returns {import("../../types/index.d.ts").exactPolygon} the resulted polygon
  */
 function approximatePolygon(parsed, maxLength) {
   const ringPath = splitPath(parsed)[0];
@@ -107,7 +107,7 @@ function approximatePolygon(parsed, maxLength) {
  * Parses a path string and returns a polygon array.
  * @param {string} str path string
  * @param {number} maxLength maximum amount of points
- * @returns {KUTE.exactPolygon} the polygon array we need
+ * @returns {import("../../types/index.d.ts").exactPolygon} the polygon array we need
  */
 function pathStringToPolygon(str, maxLength) {
   const parsed = normalizePath(str);
@@ -116,8 +116,8 @@ function pathStringToPolygon(str, maxLength) {
 
 /**
  * Rotates a polygon to better match its pair.
- * @param {KUTE.polygonMorph} polygon the target polygon
- * @param {KUTE.polygonMorph} vs the reference polygon
+ * @param {import("../../types/index.d.ts").polygonMorph} polygon the target polygon
+ * @param {import("../../types/index.d.ts").polygonMorph} vs the reference polygon
  */
 function rotatePolygon(polygon, vs) {
   const len = polygon.length;
@@ -151,7 +151,7 @@ function rotatePolygon(polygon, vs) {
 
 /**
  * Sample additional points for a polygon to better match its pair.
- * @param {KUTE.polygonObject} polygon the target polygon
+ * @param {import("../../types/index.d.ts").polygonObject} polygon the target polygon
  * @param {number} numPoints the amount of points needed
  */
 function addPoints(polygon, numPoints) {
@@ -209,7 +209,7 @@ function bisect(polygon, maxSegmentLength = Infinity) {
 
 /**
  * Checks the validity of a polygon.
- * @param {KUTE.polygonMorph} polygon the target polygon
+ * @param {import("../../types/index.d.ts").polygonMorph} polygon the target polygon
  * @returns {boolean} the result of the check
  */
 function validPolygon(polygon) {
@@ -227,9 +227,9 @@ function validPolygon(polygon) {
 
 /**
  * Returns a new polygon and its length from string or another `Array`.
- * @param {KUTE.polygonMorph | string} input the target polygon
+ * @param {import("../../types/index.d.ts").polygonMorph | string} input the target polygon
  * @param {number} maxSegmentLength the maximum amount of points
- * @returns {KUTE.polygonMorph} normalized polygon
+ * @returns {import("../../types/index.d.ts").polygonMorph} normalized polygon
  */
 function getPolygon(input, maxSegmentLength) {
   let skipBisect;
@@ -267,7 +267,7 @@ function getPolygon(input, maxSegmentLength) {
  * @param {string} path1 the first path string
  * @param {string} path2 the second path string
  * @param {number} precision the morphPrecision option value
- * @returns {KUTE.polygonMorph[]} the two polygons
+ * @returns {import("../../types/index.d.ts").polygonMorph[]} the two polygons
  */
 function getInterpolationPoints(path1, path2, precision) {
   const morphPrecision = precision || defaultOptions.morphPrecision;
@@ -294,8 +294,8 @@ function getSVGMorph(/* tweenProp */) {
 /**
  * Returns the property tween object.
  * @param {string} _ the property name
- * @param {string | KUTE.polygonObject} value the property value
- * @returns {KUTE.polygonObject} the property tween object
+ * @param {string | import("../../types/index.d.ts").polygonObject} value the property value
+ * @returns {import("../../types/index.d.ts").polygonObject} the property tween object
  */
 function prepareSVGMorph(/* tweenProp */ _, value) {
   const pathObject = {};

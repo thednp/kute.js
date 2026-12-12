@@ -2,8 +2,8 @@ import numbers from "./numbers";
 /**
  * Color Interpolation Function.
  *
- * @param {KUTE.colorObject} a start color
- * @param {KUTE.colorObject} b end color
+ * @param {import("../../types/index.d.ts").colorObject} a start color
+ * @param {import("../../types/index.d.ts").colorObject} b end color
  * @param {number} v progress
  * @returns {string} the resulting color
  */

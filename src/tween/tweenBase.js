@@ -19,9 +19,9 @@ import queueStart from "../core/queueStart";
 export default class TweenBase {
   /**
    * @param {Element} targetElement the target element
-   * @param {KUTE.tweenProps} startObject the start values
-   * @param {KUTE.tweenProps} endObject the end values
-   * @param {KUTE.tweenOptions} opsObject the end values
+   * @param {import("../../types/index.d.ts").tweenProps} startObject the start values
+   * @param {import("../../types/index.d.ts").tweenProps} endObject the end values
+   * @param {import("../../types/index.d.ts").tweenOptions} opsObject the end values
    * @returns {TweenBase} the resulting Tween object
    */
   constructor(targetElement, startObject, endObject, opsObject) {
@@ -137,7 +137,7 @@ export default class TweenBase {
 
   /**
    * Schedule another tween instance to start once this one completes.
-   * @param {KUTE.chainOption} args the tween animation start time
+   * @param {import("../../types/index.d.ts").chainOption} args the tween animation start time
    * @returns {TweenBase} this instance
    */
   chain(args) {

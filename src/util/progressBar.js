@@ -20,7 +20,7 @@ export default class ProgressBar {
   /**
    * @constructor
    * @param {HTMLElement} el target or string selector
-   * @param {KUTE.Tween} multi when true returns an array of elements
+   * @param {import("../../types/index.d.ts").Tween} multi when true returns an array of elements
    */
   constructor(element, tween) {
     this.element = selector(element);

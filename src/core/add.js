@@ -3,7 +3,7 @@ import Tweens from "../objects/tweens";
 /**
  * KUTE.add(Tween)
  *
- * @param {KUTE.Tween} tw a new tween to add
+ * @param {import("../../types/index.d.ts").Tween} tw a new tween to add
  */
 const add = (tw) => Tweens.push(tw);
 

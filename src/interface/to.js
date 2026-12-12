@@ -8,9 +8,9 @@ const { tween: TweenConstructor } = connect;
  * for a single `HTMLElement` at its current state.
  *
  * @param {Element} element target element
- * @param {KUTE.tweenProps} endObject
- * @param {KUTE.tweenOptions} optionsObj tween options
- * @returns {KUTE.Tween} the resulting Tween object
+ * @param {import("../../types/index.d.ts").tweenProps} endObject
+ * @param {import("../../types/index.d.ts").tweenOptions} optionsObj tween options
+ * @returns {import("../../types/index.d.ts").Tween} the resulting Tween object
  */
 export default function to(element, endObject, optionsObj) {
   const options = optionsObj || {};

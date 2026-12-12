@@ -11,7 +11,7 @@ const matrixComponent = "transformMatrix";
  * Returns the current transform object.
  * @param {string} _ the property name
  * @param {string} value the property value
- * @returns {KUTE.transformMObject} transform object
+ * @returns {import("../../types/index.d.ts").transformMObject} transform object
  */
 function getTransform(/* tweenProp, */ _, value) {
   const transformObject = {};
@@ -33,7 +33,7 @@ function getTransform(/* tweenProp, */ _, value) {
  * Returns the property tween object.
  * @param {string} _ the property name
  * @param {Object<string, string | number | (string | number)[]>} obj the property value
- * @returns {KUTE.transformMObject} the property tween object
+ * @returns {import("../../types/index.d.ts").transformMObject} the property tween object
  */
 function prepareTransform(/* tweenProp, */ _, value) {
   if (typeof value === "object" && !value.length) {

@@ -9,9 +9,9 @@ import connect from "../objects/connect";
 export default class TweenCollection {
   /**
    * @param {Element[] | HTMLCollection | NodeList} els target elements
-   * @param {KUTE.tweenProps} vS the start values
-   * @param {KUTE.tweenProps} vE the end values
-   * @param {KUTE.tweenOptions} Options tween options
+   * @param {import("../../types/index.d.ts").tweenProps} vS the start values
+   * @param {import("../../types/index.d.ts").tweenProps} vE the end values
+   * @param {import("../../types/index.d.ts").tweenOptions} Options tween options
    * @returns {TweenCollection} the Tween object collection
    */
   constructor(els, vS, vE, Options) {
