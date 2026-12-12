@@ -3,9 +3,7 @@
  * Copyright 2015-2026 © thednp
  * Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
  */
-(function(global, factory) {
-	typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define([], factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.KUTE = factory());
-})(this, function() {
+var KUTE = (function() {
 	// \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
 	function _typeof(o) {
 		"@babel/helpers - typeof";
@@ -491,7 +489,7 @@
 			} else requestedElem = el instanceof Element || el === window ? el : document.querySelector(el);
 			return requestedElem;
 		} catch (e) {
-			throw TypeError(`KUTE.js - Element(s) not found: ${el}.\n`, String(e));
+			throw TypeError(`KUTE.js - Element(s) not found: ${String(el)}.\n`, String(e));
 		}
 	}
 	// src/core/queueStart.js
@@ -871,7 +869,7 @@
 				options[i] = Ops || {};
 				options[i].delay = i > 0 ? Ops.delay + (Ops.offset || defaultOptions$1.offset) : Ops.delay;
 				if (el instanceof Element) this.tweens.push(new TweenConstructor(el, vS, vE, options[i]));
-				else throw Error(`KUTE - ${el} is not instanceof Element`);
+				else throw Error(`KUTE - ${String(el)} is not instanceof Element`);
 			});
 			/** @type {number?} */
 			this.length = this.tweens.length;
@@ -958,6 +956,12 @@
 	* A progress bar utility for KUTE.js that will connect
 	* a target `<input type="slider">`. with a Tween instance
 	* allowing it to control the progress of the Tween.
+	*
+	* Note: the action methods below are deliberately invoked with varying
+	* `this` values — `updateBar` runs as a tween method, the others as
+	* element event listeners — coordinated via the `tween`/`toolbar`
+	* properties cross-assigned in the constructor. Do not "fix" the
+	* unbound-method warnings by binding them; that breaks the dispatch.
 	*/
 	var ProgressBar = class {
 		/**
@@ -973,7 +977,7 @@
 			[this.element.output] = this.element.parentNode.getElementsByTagName("OUTPUT");
 			if (!(this.element instanceof HTMLInputElement)) throw TypeError("Target element is not [HTMLInputElement]");
 			if (this.element.type !== "range") throw TypeError("Target element is not a range input");
-			if (!(tween instanceof connect.tween)) throw TypeError(`tween parameter is not [${connect.tween}]`);
+			if (!(tween instanceof connect.tween)) throw TypeError(`tween parameter is not [${String(connect.tween)}]`);
 			this.element.setAttribute("value", 0);
 			this.element.setAttribute("min", 0);
 			this.element.setAttribute("max", 1);
@@ -1512,7 +1516,7 @@
 				const cu = b[h].u || "px";
 				cl[h] = (numbers(c1, c2, v) * 100 >> 0) / 100 + cu;
 			}
-			elem.style.clip = `rect(${cl})`;
+			elem.style.clip = `rect(${String(cl)})`;
 		};
 	}
 	// src/components/clipProperty.js
@@ -11010,7 +11014,7 @@
 	const { cubicTools, distanceSquareRoot, getDrawDirection, parsePathString, pathToAbsolute, pathToCurve, pathToString, reverseCurve, splitCubicSegment: splitCubic, splitPath } = src_default;
 	/**
 	* Returns first `pathArray` from multi-paths path.
-	* @param {SVGPath.pathArray | string} source the source `pathArray` or string
+	* @param {import("svg-path-commander").PathArray | string} source the source `pathArray` or string
 	* @returns {KUTE.curveSpecs[]} an `Array` with a custom tuple for `equalizeSegments`
 	*/
 	function getCurveArray(source) {
@@ -11029,10 +11033,10 @@
 	}
 	/**
 	* Returns two `curveArray` with same amount of segments.
-	* @param {SVGPath.curveArray} path1 the first `curveArray`
-	* @param {SVGPath.curveArray} path2 the second `curveArray`
+	* @param {import("svg-path-commander").CurveArray} path1 the first `curveArray`
+	* @param {import("svg-path-commander").CurveArray} path2 the second `curveArray`
 	* @param {number} TL the maximum `curveArray` length
-	* @returns {SVGPath.curveArray[]} equalized segments
+	* @returns {import("svg-path-commander").CurveArray[]} equalized segments
 	*/
 	function equalizeSegments(path1, path2, TL) {
 		const c1 = getCurveArray(path1);
@@ -11056,8 +11060,8 @@
 	}
 	/**
 	* Returns all possible path rotations for `curveArray`.
-	* @param {SVGPath.curveArray} a the source `curveArray`
-	* @returns {SVGPath.curveArray[]} all rotations for source
+	* @param {import("svg-path-commander").CurveArray} a the source `curveArray`
+	* @returns {import("svg-path-commander").CurveArray[]} all rotations for source
 	*/
 	function getRotations(a) {
 		const segCount = a.length;
@@ -11075,9 +11079,9 @@
 	}
 	/**
 	* Returns the `curveArray` rotation for the best morphing animation.
-	* @param {SVGPath.curveArray} a the target `curveArray`
-	* @param {SVGPath.curveArray} b the reference `curveArray`
-	* @returns {SVGPath.curveArray} the best `a` rotation
+	* @param {import("svg-path-commander").CurveArray} a the target `curveArray`
+	* @param {import("svg-path-commander").CurveArray} b the reference `curveArray`
+	* @returns {import("svg-path-commander").CurveArray} the best `a` rotation
 	*/
 	function getRotatedCurve(a, b) {
 		const segCount = a.length - 1;
@@ -12114,4 +12118,4 @@
 		Selector: selector,
 		Version: "2.2.6"
 	};
-});
+})();

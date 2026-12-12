@@ -18,7 +18,7 @@ const miniBanner = (name: string) =>
   `/*! KUTE.js ${name} v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 // ESM keeps runtime deps external (minifill is bundled, as before);
-// UMD browser bundles are self-contained.
+// IIFE browser bundles are self-contained.
 const esmDeps = {
   neverBundle: ["@thednp/bezier-easing", "@thednp/shorty", "svg-path-commander"],
 };
@@ -53,9 +53,9 @@ export default defineConfig({
   // (dts generation arrives with the Phase 3 TypeScript conversion), so
   // every entry sets dts: false (hand-written types/ stay authoritative).
   pack: [
-    // standard — dist/kute.js (UMD)
+    // standard — dist/kute.js (IIFE)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index.js"),
       outDir: "dist",
@@ -66,9 +66,9 @@ export default defineConfig({
       clean: true,
       deps: umdDeps,
     },
-    // standard — dist/kute.min.js (UMD, minified)
+    // standard — dist/kute.min.js (IIFE, minified)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index.js"),
       outDir: "dist",
@@ -102,9 +102,9 @@ export default defineConfig({
       minify: true,
       deps: esmDeps,
     },
-    // base — docs/src/kute-base.js (UMD, for the demo site)
+    // base — docs/src/kute-base.js (IIFE, for the demo site)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index-base.js"),
       outDir: "docs/src",
@@ -114,9 +114,9 @@ export default defineConfig({
       target: "es2019",
       deps: umdDeps,
     },
-    // base — docs/src/kute-base.min.js (UMD, minified)
+    // base — docs/src/kute-base.min.js (IIFE, minified)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index-base.js"),
       outDir: "docs/src",
@@ -127,9 +127,9 @@ export default defineConfig({
       minify: true,
       deps: umdDeps,
     },
-    // extra — docs/src/kute-extra.js (UMD, for the demo site)
+    // extra — docs/src/kute-extra.js (IIFE, for the demo site)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index-extra.js"),
       outDir: "docs/src",
@@ -139,9 +139,9 @@ export default defineConfig({
       target: "es2019",
       deps: umdDeps,
     },
-    // extra — docs/src/kute-extra.min.js (UMD, minified)
+    // extra — docs/src/kute-extra.min.js (IIFE, minified)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index-extra.js"),
       outDir: "docs/src",
@@ -152,9 +152,9 @@ export default defineConfig({
       minify: true,
       deps: umdDeps,
     },
-    // standard copy for the demo site — docs/src/kute.min.js (UMD, minified)
+    // standard copy for the demo site — docs/src/kute.min.js (IIFE, minified)
     {
-      format: "umd",
+      format: "iife",
       globalName: "KUTE",
       entry: resolve(__dirname, "src/index.js"),
       outDir: "docs/src",

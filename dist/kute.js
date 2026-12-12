@@ -3,9 +3,7 @@
  * Copyright 2015-2026 © thednp
  * Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
  */
-(function(global, factory) {
-	typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define([], factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.KUTE = factory());
-})(this, function() {
+var KUTE = (function() {
 	// \0@oxc-project+runtime@0.161.0/helpers/esm/typeof.js
 	function _typeof(o) {
 		"@babel/helpers - typeof";
@@ -491,7 +489,7 @@
 			} else requestedElem = el instanceof Element || el === window ? el : document.querySelector(el);
 			return requestedElem;
 		} catch (e) {
-			throw TypeError(`KUTE.js - Element(s) not found: ${el}.\n`, String(e));
+			throw TypeError(`KUTE.js - Element(s) not found: ${String(el)}.\n`, String(e));
 		}
 	}
 	// src/core/queueStart.js
@@ -824,7 +822,7 @@
 				options[i] = Ops || {};
 				options[i].delay = i > 0 ? Ops.delay + (Ops.offset || defaultOptions$1.offset) : Ops.delay;
 				if (el instanceof Element) this.tweens.push(new TweenConstructor(el, vS, vE, options[i]));
-				else throw Error(`KUTE - ${el} is not instanceof Element`);
+				else throw Error(`KUTE - ${String(el)} is not instanceof Element`);
 			});
 			/** @type {number?} */
 			this.length = this.tweens.length;
@@ -10875,7 +10873,7 @@
 	const { distanceSquareRoot, getPointAtLength, getTotalLength, invalidPathValue, midPoint, normalizePath, pathToCurve, pathToString, polygonTools, roundPath, splitPath } = src_default;
 	/**
 	* Returns an existing polygon or false if it's not a polygon.
-	* @param {SVGPath.pathArray} pathArray target `pathArray`
+	* @param {import("svg-path-commander").PathArray} pathArray target `pathArray`
 	* @returns {KUTE.exactPolygon | false} the resulted polygon
 	*/
 	function exactPolygon(pathArray) {
@@ -10895,7 +10893,7 @@
 	}
 	/**
 	* Returns a new polygon polygon.
-	* @param {SVGPath.pathArray} parsed target `pathArray`
+	* @param {import("svg-path-commander").PathArray} parsed target `pathArray`
 	* @param {number} maxLength the maximum segment length
 	* @returns {KUTE.exactPolygon} the resulted polygon
 	*/
@@ -11022,10 +11020,10 @@
 		if (typeof input === "string") {
 			const converted = pathStringToPolygon(input, maxSegmentLength);
 			({polygon, skipBisect} = converted);
-		} else if (!Array.isArray(input)) throw Error(`${invalidPathValue}: ${input}`);
+		} else if (!Array.isArray(input)) throw Error(`${invalidPathValue}: ${String(input)}`);
 		/** @type {KUTE.polygonMorph} */
 		const points = [...polygon];
-		if (!validPolygon(points)) throw Error(`${invalidPathValue}: ${points}`);
+		if (!validPolygon(points)) throw Error(`${invalidPathValue}: ${String(points)}`);
 		if (points.length > 1 && distanceSquareRoot(points[0], points[points.length - 1]) < 1e-9) points.pop();
 		if (!skipBisect && maxSegmentLength && !Number.isNaN(maxSegmentLength) && +maxSegmentLength > 0) bisect(points, maxSegmentLength);
 		return points;
@@ -11151,4 +11149,4 @@
 		Selector: selector,
 		Version: "2.2.6"
 	};
-});
+})();

@@ -11,9 +11,10 @@ default build (`transformFunctions` is the bundled default); `base` and
 
 - Published on GitHub: yes (has `.git`)
 - Default branch: `master`
-- Entry points (legacy fields, no `exports` map): `main: dist/kute.min.js`
-  (UMD), `module: dist/kute.esm.js` (ESM), `types: types/index.d.ts`
-- Bundles: standard/base/extra × UMD/ESM × minified, all tracked in `dist/`
+- Entry points (legacy fields, no `exports` map): `main`/`module`:
+  `dist/kute.esm.js` (ESM); `dist/kute.min.js` is the IIFE browser bundle
+  (global `KUTE`) for direct `<script>` use; `types: types/index.d.ts`
+- Bundles: standard/base/extra × IIFE/ESM × minified, all tracked in `dist/`
 
 ## Project Map
 
@@ -82,7 +83,7 @@ loading the demo pages in `docs/`.
   their **public** package types/exports only — no deep `src/…` imports
   into sibling packages (see Known issues).
 - Preserve the public API and bundle flavors (standard/base/extra,
-  UMD/ESM/minified) unless a change is explicitly approved.
+  IIFE/ESM/minified) unless a change is explicitly approved.
 
 ## Known issues
 

@@ -3,9 +3,7 @@
  * Copyright 2015-2026 © thednp
  * Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
  */
-(function(global, factory) {
-	typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define([], factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.KUTE = factory());
-})(this, function() {
+var KUTE = (function() {
 	// src/objects/kute.js
 	/**
 	* The KUTE.js Execution Context
@@ -250,7 +248,7 @@
 			} else requestedElem = el instanceof Element || el === window ? el : document.querySelector(el);
 			return requestedElem;
 		} catch (e) {
-			throw TypeError(`KUTE.js - Element(s) not found: ${el}.\n`, String(e));
+			throw TypeError(`KUTE.js - Element(s) not found: ${String(el)}.\n`, String(e));
 		}
 	}
 	// src/animation/animationBase.js
@@ -664,4 +662,4 @@
 		Selector: selector,
 		Version: "2.2.6"
 	};
-});
+})();

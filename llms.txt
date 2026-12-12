@@ -2,7 +2,7 @@
 
 > A modern JavaScript animation engine built on ES6+ standards: a Tween
 > core plus 18 components for CSS properties, SVG transform/draw/morph,
-> text, and attributes. Ships UMD and ESM bundles (standard/base/extra
+> text, and attributes. Ships IIFE and ESM bundles (standard/base/extra
 > flavors) with hand-written TypeScript definitions.
 
 Animations are created from the public interface and started explicitly:
@@ -104,8 +104,8 @@ Do not edit generated files in `dist/` or `docs/src/` by hand, and keep
 
 ## Entry Points
 
-- `dist/kute.min.js` — UMD bundle (`main`), default flavor
-- `dist/kute.esm.js` — ESM bundle (`module`)
+- `dist/kute.min.js` — IIFE bundle (browser global `KUTE`), default flavor
+- `dist/kute.esm.js` — ESM bundle (`main`/`module`)
 - `dist/kute.js` / `dist/kute.esm.min.js` — unminified/minified variants
 - `types/index.d.ts` — TypeScript definitions (package `types` field)
 

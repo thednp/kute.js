@@ -36,7 +36,7 @@
     "llms.txt"
   ],
   "type": "module",
-  "main": "dist/kute.min.js",
+  "main": "dist/kute.esm.js",
   "module": "dist/kute.esm.js",
   "types": "types/index.d.ts",
   "scripts": {
