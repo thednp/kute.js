@@ -7,6 +7,7 @@ Welcome to the KUTE.js wiki!
 * [Animation](./Animation.md) - learn about the new feature to help you extend KUTE.js
 * [Component](./Component.md) - the plugin like functionality for absolute flexibility
 * [Easing](./Easing.md) - learn about easing functions
+* [Frameworks](./Frameworks.md) - usage patterns for React, Solid, Vue, and Svelte
 
 ## Status
 
@@ -23,6 +24,7 @@ examples as historical until their status below is updated.
 | [How-To-Use](./How-To-Use.md) | 2020-06-19 | Needs audit |
 | [Interface](./Interface.md) | 2020-06-19 | Needs audit |
 | [Tween](./Tween.md) | 2020-06-19 | Needs audit |
+| [Frameworks](./Frameworks.md) | 2026-12-12 | Current (new page) |
 
 ---
 Found a typo or something? [Report it!](https://github.com/thednp/kute.js/issues)
