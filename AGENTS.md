@@ -51,6 +51,9 @@ default build (`transformFunctions` is the bundled default); `base` and
   `demo/pages/` legacy JS drivers, `demo/public/` static assets).
 - `docs/`: generated demo site (`vp build demo` output, committed for
   GitHub Pages) — never edit by hand.
+- `wiki/`: local documentation imported from the former GitHub wiki
+  (`wiki/README.md` is the index with a per-page status table). Update
+  pages here with API changes; the GitHub wiki is retired.
 - `experiments/`: scratch space, not shipped.
 
 ## Commands

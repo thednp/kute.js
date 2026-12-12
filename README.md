@@ -43,7 +43,7 @@ All above mentioned components have a BASE version which doesn't include value p
 
 # Wiki
 
-For a complete developer guide, usage and stuff like npm, visit [the wiki](https://github.com/thednp/kute.js/wiki).
+For a complete developer guide, usage and stuff like npm, visit the [wiki](wiki/README.md) in this repo.
 
 # Special Thanks
 

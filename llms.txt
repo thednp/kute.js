@@ -62,7 +62,8 @@ components are included in the default bundle:
   links, and project background.
 - [Demo site](https://thednp.github.io/kute.js/): One page per component
   with live examples.
-- [Wiki](https://github.com/thednp/kute.js/wiki): Developer guide,
+- [Wiki](wiki/README.md): Developer guide (local, imported from the
+  GitHub wiki; pages carry a status table while content is audited),
   usage, and npm integration.
 - [Agent guide](AGENTS.md): Architecture, commands, conventions, known
   type issues, and publish checklist.
