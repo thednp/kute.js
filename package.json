@@ -27,13 +27,14 @@
   },
   "files": [
     "dist",
-    "types",
-    "src",
+    "wiki",
     "package.json",
     "README.md",
-    "LICENSE",
     "AGENTS.md",
-    "llms.txt"
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "llms.txt",
+    "LICENSE"
   ],
   "type": "module",
   "main": "dist/kute.esm.js",
@@ -42,21 +43,18 @@
   "scripts": {
     "prepare": "vp config",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "format": "vp fmt src",
-    "lint": "vp check",
-    "lint:ts": "vp lint src",
-    "fix:ts": "vp lint src --fix",
-    "check:ts": "tsc --noEmit",
-    "build": "vp pack",
-    "prepublishOnly": "vp up --latest && vpr build && vp check --fix"
+    "build": "vp pack && vpr build-demo",
+    "prepublishOnly": "vp up --latest && vpr build && vp check --fix",
+    "dev": "vp dev demo",
+    "build-demo": "vp build demo"
   },
   "dependencies": {
     "@thednp/bezier-easing": "^1.1.0",
     "@thednp/shorty": "^2.1.2",
-    "minifill": "^0.0.17",
     "svg-path-commander": "^2.4.3"
   },
   "devDependencies": {
+    "@thednp/dll": "^1.1.0",
     "@types/node": "^26.6.12",
     "typescript": "7.1.0-beta",
     "vite-plus": "catalog:"

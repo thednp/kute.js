@@ -47,8 +47,10 @@ default build (`transformFunctions` is the bundled default); `base` and
   min, same output filenames as the retired rolldown builds), plus
   fmt/lint configuration.
 - `dist/`: tracked generated bundles — never edit by hand.
-- `docs/`: demo site (one page per component, `docs/src/` bundles,
-  `docs/assets/` demo copies and vendor files such as prism).
+- `demo/`: Vite demo app source (one HTML entry per component page,
+  `demo/pages/` legacy JS drivers, `demo/public/` static assets).
+- `docs/`: generated demo site (`vp build demo` output, committed for
+  GitHub Pages) — never edit by hand.
 - `experiments/`: scratch space, not shipped.
 
 ## Commands
@@ -58,12 +60,14 @@ default build (`transformFunctions` is the bundled default); `base` and
 | Install deps               | `vp install`                                   |
 | Format + lint + type check | `vp check`                                     |
 | Auto-fix checks            | `vp check --fix`                               |
-| Build all bundles          | `vp pack` (via `pnpm build`: `dist/` + `docs/src/`) |
+| Build all bundles          | `vp pack` (via `pnpm build`: `dist/`)           |
+| Dev demo                   | `vp dev demo`                                     |
+| Build demo site            | `vp build demo` (emits `docs/`)                   |
 | Benchmark hot paths        | `vpx bench/interpolation.mjs`                  |
 
 There is **no test suite** (`pnpm test` is a placeholder that exits 1).
 Validation is `vp check` plus a successful `pnpm build`, and manually
-loading the demo pages in `docs/`.
+loading the demo app (`vp dev demo` or the built `docs/`).
 
 ## Conventions
 
@@ -74,8 +78,8 @@ loading the demo pages in `docs/`.
   (ambient module block per `src/` file), and `types/more/types.d.ts`
   (shared types) in the same change.
 - `dist/` is tracked build output: rebuild with `pnpm build` and commit the
-  bundles (and `docs/src/` copies) together with source changes. Never
-  hand-edit generated bundles or vendor copies (`docs/assets/js/prism.js`).
+  bundles together with source changes. Never hand-edit generated
+  bundles or the vendor copies in `demo/public/` (e.g. prism.js).
 - Each component ships a full and a `*Base` variant; new components follow
   that pattern and get a demo page plus types blocks.
 - Runtime dependencies: `@thednp/bezier-easing` (easing), `@thednp/shorty`
@@ -106,7 +110,8 @@ Resolved by the 3.0 Phase 0 foundation (`experiments/PLAN-3.0.md`):
 ## Publish Check
 
 - [ ] `vp check` passes (after the Known issues above are addressed).
-- [ ] `pnpm build` refreshed every bundle in `dist/` and `docs/src/`;
+- [ ] `pnpm build` refreshed every bundle in `dist/`, and `vp build demo`
+      regenerated `docs/`;
       bundles committed together with the source change.
 - [ ] `types/` declarations match the public API change.
 - [ ] Version bumped in `package.json`; release notes updated.

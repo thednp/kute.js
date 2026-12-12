@@ -1,12 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, minimum-scale=1.0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0" />
     <meta
       name="description"
       content="The SVG Morph component for KUTE.js enables animation for the d presentation attribute of path and glyph shapes."
@@ -33,6 +30,10 @@
 
     <!-- Synthax highlighter -->
     <link href="./assets/css/prism.css" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/svgMorph-BhglPeQM.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/version-Tt19RWC7.js">
+    <link rel="modulepreload" crossorigin href="./assets/src-Ds7b5abF.js">
   </head>
 
   <body>
@@ -43,14 +44,10 @@
             <a href="index.html">
               <h1>KUTE.<span>js</span></h1>
             </a>
-            <div
-              class="nav-wrapper d-flex align-items-center justify-content-between"
-            >
+            <div class="nav-wrapper d-flex align-items-center justify-content-between">
               <ul class="nav">
                 <li class="btn-group active">
-                  <a href="#" data-function="toggle">Components <span
-                      class="caret"
-                    ></span></a>
+                  <a href="#" data-function="toggle">Components <span class="caret"></span></a>
                   <ul class="subnav">
                     <li>
                       <a href="transformFunctions.html">Transform Functions</a>
@@ -120,17 +117,12 @@
                     href="https://www.facebook.com/sharer/sharer.php?u=http://thednp.github.io/kute.js/index.html"
                     title="Share KUTE.js on Facebook"
                   >
-                    <svg
-                      class="icon"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 1024 1024"
-                    >
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                       <path
                         class="icon-demo"
                         d="M1008 511.996c0 247.56-181.381 452.76-418.5 490v-346.62h115.561l22-143.381h-137.561v-93.1c0-39.221 19.221-77.461 80.82-77.461h62.561v-122s-56.762-9.68-111.041-9.68c-113.34 0-187.34 68.66-187.34 192.961v109.279h-126v143.381h126v346.62c-237.12-37.24-418.5-242.44-418.5-490 0-274 222-496 496-496s496 222 496 496z"
                         fill="currentColor"
-                      >
-                      </path>
+                      ></path>
                     </svg>
                   </a>
                 </li>
@@ -141,17 +133,12 @@
                     href="https://twitter.com/intent/tweet?text=Spread the word about %23KUTEJS animation engine by @dnp_theme and download here http://thednp.github.io/kute.js/index.html"
                     title="Share KUTE.js on Twitter"
                   >
-                    <svg
-                      class="icon"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 1024 1024"
-                    >
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                       <path
                         class="icon-demo"
                         d="M886.579 306.995c0.41 8.294 0.563 16.691 0.563 24.986 0 255.488-194.406 549.99-549.888 549.99-109.21 0-210.739-32-296.294-86.886 15.155 1.792 30.515 2.714 46.08 2.714 90.624 0 173.926-30.925 240.026-82.688-84.531-1.587-155.955-57.395-180.531-134.195 11.776 2.202 23.91 3.379 36.352 3.379 17.664 0 34.765-2.304 50.944-6.707-88.422-17.818-155.034-95.898-155.034-189.594 0-0.819 0-1.587 0-2.406 26.061 14.49 55.91 23.194 87.552 24.218-51.866-34.714-86.016-93.798-86.016-160.922 0-35.379 9.523-68.608 26.214-97.178 95.283 116.992 237.773 193.894 398.387 201.984-3.277-14.182-4.966-28.877-4.966-44.083 0-106.701 86.477-193.178 193.229-193.178 55.603 0 105.83 23.398 141.107 60.979 43.981-8.704 85.35-24.781 122.726-46.899-14.438 45.107-45.107 82.995-84.992 106.906 39.117-4.71 76.288-15.002 111.002-30.413-25.907 38.81-58.675 72.806-96.461 99.994z"
                         fill="currentColor"
-                      >
-                      </path>
+                      ></path>
                     </svg>
                   </a>
                 </li>
@@ -164,10 +151,9 @@
       <div class="content-wrap">
         <h2 class="head-title">SVG Morph</h2>
         <p class="condensed lead">
-          The component that covers <i>SVG morphing</i>, an animation that's
-          close to impossible with CSS3 transitions and not supported in some
-          legacy browsers. It comes packed with tools and options to improve
-          performance and visual presentation.
+          The component that covers <i>SVG morphing</i>, an animation that's close to impossible
+          with CSS3 transitions and not supported in some legacy browsers. It comes packed with
+          tools and options to improve performance and visual presentation.
         </p>
       </div>
 
@@ -177,55 +163,49 @@
             <div class="col3">
               <h3 class="border text-right">Overview</h3>
               <p class="condensed text-right">
-                Animate SVG paths with <b>line-to</b> path commands, improve
-                visual presentation and optimize performance on any device.
+                Animate SVG paths with <b>line-to</b> path commands, improve visual presentation and
+                optimize performance on any device.
               </p>
             </div>
             <div class="col9 border">
               <p class="lead condensed">
                 The KUTE.js <b>SVG Morph</b> component enables animation for the
-                <b>d</b> (description) presentation attribute and is one of the
-                most important in all the SVG components.
+                <b>d</b> (description) presentation attribute and is one of the most important in
+                all the SVG components.
               </p>
               <p>
                 It only works with inline
-                <b>SVGPathElement</b> shapes and the presentation is always the
-                same when shapes are closed or not (their <b>d</b> attribute
-                ends with <b>Z</b> path command). On initialization or animation
-                start, depending on the chosen KUTE.js method, it will
-                <a
-                  href="http://phrogz.net/SVG/convert_path_to_polygon.xhtml"
-                  target="_blank"
-                >sample a number of points</a>
-                along the two paths based on a default / given sample size and
-                will create two arrays of coordinates we need for interpolation.
+                <b>SVGPathElement</b> shapes and the presentation is always the same when shapes are
+                closed or not (their <b>d</b> attribute ends with <b>Z</b> path command). On
+                initialization or animation start, depending on the chosen KUTE.js method, it will
+                <a href="http://phrogz.net/SVG/convert_path_to_polygon.xhtml" target="_blank"
+                  >sample a number of points</a
+                >
+                along the two paths based on a default / given sample size and will create two
+                arrays of coordinates we need for interpolation.
               </p>
               <p>
                 This component was originally inspired by a
                 <a href="http://bl.ocks.org/mbostock/3081153" target="_blank"
-                >D3.js path morphing example</a>
+                  >D3.js path morphing example</a
+                >
                 and now implements a set of
                 <a href="https://github.com/d3/d3-polygon">D3 polygon</a>
                 geometric operations and other functionalities from
                 <a href="https://github.com/veltman/flubber">flubber</a>
-                to produce the coordinates for a very consistent morphing
-                animation.
+                to produce the coordinates for a very consistent morphing animation.
               </p>
               <p>
-                While in some cases you might be able to create SVG morphing
-                animations via CSS3
-                <i>transition</i>, this component was developed to provide
-                various solutions for working with complex shapes, bringing
-                convenience, resources and clarity to one of the most complex
-                types of animation.
+                While in some cases you might be able to create SVG morphing animations via CSS3
+                <i>transition</i>, this component was developed to provide various solutions for
+                working with complex shapes, bringing convenience, resources and clarity to one of
+                the most complex types of animation.
               </p>
               <p>
                 All path processing is powered by our
-                <a href="https://github.com/thednp/svg-path-commander"
-                >SVGPathCommander</a>
-                starting KUTE.js version 2.0.14, which aims to modernize and
-                improve the path processing and enable you to prepare your path
-                strings in Node.js.
+                <a href="https://github.com/thednp/svg-path-commander">SVGPathCommander</a>
+                starting KUTE.js version 2.0.14, which aims to modernize and improve the path
+                processing and enable you to prepare your path strings in Node.js.
               </p>
             </div>
           </div>
@@ -234,26 +214,22 @@
             <div class="col3">
               <h3 class="border text-right">Options</h3>
               <p class="condensed text-right">
-                The easy way to optimize morphing animation for every device in
-                a single option.
+                The easy way to optimize morphing animation for every device in a single option.
               </p>
             </div>
             <div class="col9 border">
               <p class="lead condensed">
-                The <b>SVG Morph</b> component comes with a simple option to
-                optimize animation on every device. Previous versions used to
-                have additional options required for processing, but now the
-                component will handle all that for you.
+                The <b>SVG Morph</b> component comes with a simple option to optimize animation on
+                every device. Previous versions used to have additional options required for
+                processing, but now the component will handle all that for you.
               </p>
 
               <ul>
                 <li>
-                  <kbd>morphPrecision:
-                    <b class="text-olive">Number</b></kbd>
-                  option allows you to set the sampling size of the shapes in
-                  pixels. The lesser value the better visual but the more power
-                  consumption and less performance. The default value is <b
-                  >10</b> but the processing functions will determine the best
+                  <kbd>morphPrecision: <b class="text-olive">Number</b></kbd>
+                  option allows you to set the sampling size of the shapes in pixels. The lesser
+                  value the better visual but the more power consumption and less performance. The
+                  default value is <b>10</b> but the processing functions will determine the best
                   possible outcome depending on shapes' path commands.
                 </li>
               </ul>
@@ -265,10 +241,9 @@
       <div class="content-wrap">
         <h3>Basic Example</h3>
         <p>
-          The first morphing animation example is a transition from a rectangle
-          into a star, the first path is the start shape and the second is the
-          end shape; we can also add some ID to the paths so we can easily
-          target them with our code.
+          The first morphing animation example is a transition from a rectangle into a star, the
+          first path is the start shape and the second is the end shape; we can also add some ID to
+          the paths so we can easily target them with our code.
         </p>
 
         <pre>
@@ -278,10 +253,7 @@
 &lt;/svg>
 </code></pre>
 
-        <p>
-          Now we can apply both <code>.to()</code> and
-          <code>fromTo()</code> methods:
-        </p>
+        <p>Now we can apply both <code>.to()</code> and <code>fromTo()</code> methods:</p>
 
         <pre>
 <code class="language-javascript">// the fromTo() method
@@ -294,9 +266,7 @@ var tween = KUTE.to('#rectangle', { path: '#star' }).start();
 var tween = KUTE.to('#rectangle', { path: 'M301.113,12.011l99.25,179.996l201.864,38.778L461.706,380.808l25.508,203.958l-186.101-87.287L115.01,584.766l25.507-203.958L0,230.785l201.86-38.778L301.113,12.011' }).start();
 </code></pre>
 
-        <p>
-          For all the above tween objects the animation should look like this:
-        </p>
+        <p>For all the above tween objects the animation should look like this:</p>
 
         <div class="featurettes">
           <svg
@@ -319,8 +289,7 @@ var tween = KUTE.to('#rectangle', { path: 'M301.113,12.011l99.25,179.996l201.864
             />
           </svg>
           <div class="example-buttons">
-            <a id="morphBtn" class="btn btn-green" href="javascript:void(0)"
-            >Start</a>
+            <a id="morphBtn" class="btn btn-green" href="javascript:void(0)">Start</a>
           </div>
         </div>
 
@@ -328,11 +297,10 @@ var tween = KUTE.to('#rectangle', { path: 'M301.113,12.011l99.25,179.996l201.864
 
         <h3>Morphing Unclosed Shapes To Closed Shapes</h3>
         <p>
-          The next morphing animation example is a transition from a line into a
-          circle and this example showcases the component's behavior when one of
-          the paths is not closed (it doesn't have the <i>Z</i> path command),
-          while the other is closed. In all cases, the component will always
-          consider shapes to be closed, so let's have a look at the example:
+          The next morphing animation example is a transition from a line into a circle and this
+          example showcases the component's behavior when one of the paths is not closed (it doesn't
+          have the <i>Z</i> path command), while the other is closed. In all cases, the component
+          will always consider shapes to be closed, so let's have a look at the example:
         </p>
 
         <pre>
@@ -342,10 +310,7 @@ var tween = KUTE.to('#rectangle', { path: 'M301.113,12.011l99.25,179.996l201.864
 &lt;/svg>
 </code></pre>
 
-        <p>
-          Now we can apply both <code>.to()</code> and
-          <code>fromTo()</code> methods:
-        </p>
+        <p>Now we can apply both <code>.to()</code> and <code>fromTo()</code> methods:</p>
 
         <pre>
 <code class="language-javascript">// the fromTo() method
@@ -397,32 +362,24 @@ var tween = KUTE.to('#line', { path: '#circle' }).start();
             />
           </svg>
           <div class="example-buttons">
-            <a
-              id="morphBtnClosed"
-              class="btn btn-green"
-              href="javascript:void(0)"
-            >Start</a>
+            <a id="morphBtnClosed" class="btn btn-green" href="javascript:void(0)">Start</a>
           </div>
         </div>
 
         <p>
           The functionality of this component is different from the
-          <a href="svgCubicMorph.html">svgCubicMorph</a> component in the sense
-          that it will animate the shapes as if they are both and always closed.
-          In the above example, the orange line is closed while the green line
-          is not, and the animation is the same.
+          <a href="svgCubicMorph.html">svgCubicMorph</a> component in the sense that it will animate
+          the shapes as if they are both and always closed. In the above example, the orange line is
+          closed while the green line is not, and the animation is the same.
         </p>
 
         <h3>Polygon Paths</h3>
         <p>
-          When your paths are only <code>lineto</code>,
-          <code>vertical-lineto</code> and
-          <code>horizontal-lineto</code> based shapes (the
-          <code>d</code> attribute consists of only <code>L</code>,
-          <code>V</code> and <code>H</code> path commands), the
-          <b>SVG Morph</b> component will work differently from previous
-          versions, it will sample points as for any other non-polygon shapes.
-          In this case you can set a higher
+          When your paths are only <code>lineto</code>, <code>vertical-lineto</code> and
+          <code>horizontal-lineto</code> based shapes (the <code>d</code> attribute consists of only
+          <code>L</code>, <code>V</code> and <code>H</code> path commands), the
+          <b>SVG Morph</b> component will work differently from previous versions, it will sample
+          points as for any other non-polygon shapes. In this case you can set a higher
           <b>morphPrecision</b> value to optimize performance.
         </p>
 
@@ -492,16 +449,15 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
           </svg>
 
           <div class="example-buttons">
-            <a id="morphBtn2" class="btn btn-green" href="javascript:void(0)"
-            >Start</a>
+            <a id="morphBtn2" class="btn btn-green" href="javascript:void(0)">Start</a>
           </div>
         </div>
         <p>Did you catch the cat?</p>
 
         <h3>Subpath Example</h3>
         <p>
-          In other cases, you may want to morph paths that have subpaths. Let's
-          have a look at the following paths:
+          In other cases, you may want to morph paths that have subpaths. Let's have a look at the
+          following paths:
         </p>
         <pre>
 <code class="language-markup">&lt;svg id="multi-morph-example" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
@@ -516,60 +472,52 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
 &lt;/svg>
 </code></pre>
         <p>
-          As you can see, both these paths have subpaths, and this component
-          will only animate the first subpath from both paths. To animate them
-          all there are a few easy steps required in preparation for the
-          animation, so here's a quick guide:
+          As you can see, both these paths have subpaths, and this component will only animate the
+          first subpath from both paths. To animate them all there are a few easy steps required in
+          preparation for the animation, so here's a quick guide:
         </p>
         <ol>
           <li>
             Use the
-            <a href="https://thednp.github.io/svg-path-commander/"
-            >SVGPathCommander demo page</a>
-            to split your path string into multiple sub-path strings. It's <b
-            >important</b> to do this to avoid inconsistencies with shapes
-            having relative sub-path commands. You can also use the utility to
-            reverse paths if required.
+            <a href="https://thednp.github.io/svg-path-commander/">SVGPathCommander demo page</a>
+            to split your path string into multiple sub-path strings. It's <b>important</b> to do
+            this to avoid inconsistencies with shapes having relative sub-path commands. You can
+            also use the utility to reverse paths if required.
           </li>
           <li>
-            Create a new <b>&lt;path&gt;</b> shape for each sub-path string from
-            <b>M</b> to <b>Z</b> path commands. See the sample code below.
+            Create a new <b>&lt;path&gt;</b> shape for each sub-path string from <b>M</b> to
+            <b>Z</b> path commands. See the sample code below.
           </li>
           <li>
-            Give the new paths an <b>id="uniqueID"</b> attribute so you can
-            target them easily. You could use relevant namespace to help you
-            better understand positioning. EG:
+            Give the new paths an <b>id="uniqueID"</b> attribute so you can target them easily. You
+            could use relevant namespace to help you better understand positioning. EG:
             <b>id="square-top-left"</b> or <b>id="left-eye"</b>
           </li>
           <li>
-            In the browser console inspect with your mouse all paths from both
-            starting and ending shapes and determine which shapes should morph
-            to which. The idea is to produce a morphing animation where points
-            from each shape travel the least possible distance, however this is
-            where you can get creative, as shown in one of the examples below.
+            In the browser console inspect with your mouse all paths from both starting and ending
+            shapes and determine which shapes should morph to which. The idea is to produce a
+            morphing animation where points from each shape travel the least possible distance,
+            however this is where you can get creative, as shown in one of the examples below.
           </li>
           <li>
-            If the number of the starting and ending shapes are not equal, you
-            can consider either duplicating one of the subpath shapes close to
-            it's corresponding subpath shape or creating a sample shape close to
-            the corresponding subpath shape.
+            If the number of the starting and ending shapes are not equal, you can consider either
+            duplicating one of the subpath shapes close to it's corresponding subpath shape or
+            creating a sample shape close to the corresponding subpath shape.
           </li>
           <li>
-            Update the <b>id</b> attribute for all starting and ending shapes to
-            match positions and make it easier to work with the tween objects.
+            Update the <b>id</b> attribute for all starting and ending shapes to match positions and
+            make it easier to work with the tween objects.
           </li>
           <li>
-            Optional: set a <b>fill</b> attribute for each new shape if you
-            like, normally you coulnd't have done it with the original paths.
+            Optional: set a <b>fill</b> attribute for each new shape if you like, normally you
+            coulnd't have done it with the original paths.
           </li>
-          <li>
-            Create your tween objects and get to animating and tweaking.
-          </li>
+          <li>Create your tween objects and get to animating and tweaking.</li>
         </ol>
 
         <p>
-          For our example here, this is the end result markup for the shapes to
-          be used for morphing animation:
+          For our example here, this is the end result markup for the shapes to be used for morphing
+          animation:
         </p>
 
         <pre>
@@ -587,10 +535,9 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
 </code></pre>
 
         <p>
-          The graphic on the left side of the below example is exactly for the
-          above markup, no option needed out of the box nearly perfect
-          animation, while the right side example showcases a different or
-          perhaps more creative example of this morph animation:
+          The graphic on the left side of the below example is exactly for the above markup, no
+          option needed out of the box nearly perfect animation, while the right side example
+          showcases a different or perhaps more creative example of this morph animation:
         </p>
 
         <div class="featurettes">
@@ -691,38 +638,31 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
             />
           </svg>
           <div class="example-buttons">
-            <a
-              id="multiMorphBtn"
-              class="btn btn-olive"
-              href="javascript:void(0)"
-            >Start</a>
+            <a id="multiMorphBtn" class="btn btn-olive" href="javascript:void(0)">Start</a>
           </div>
         </div>
 
         <p>
-          As you can imagine, it's quite hard if not impossible to code
-          something that would do all this work automatically. Perhaps in the
-          future we could have dedicated AI powered APIs to train and program
-          for this work, but until then, it's up to you to learn, observe, adapt
+          As you can imagine, it's quite hard if not impossible to code something that would do all
+          this work automatically. Perhaps in the future we could have dedicated AI powered APIs to
+          train and program for this work, but until then, it's up to you to learn, observe, adapt
           and tweak in order to get the most out of this component.
         </p>
 
         <h3>Intersecting Paths Example</h3>
         <p>
-          The last morph example is a bit more complex as the paths have
-          intersecting subpaths with different positions as well as different
-          amounts of subpaths. In this case you can manually clone one or more
-          subpaths in a way that the number of starting shapes is equal to the
-          number of ending shapes, as well as making sure the starting shapes
-          are close to their corresponding ending shapes; at this point you
-          should be just like in the previous examples.
+          The last morph example is a bit more complex as the paths have intersecting subpaths with
+          different positions as well as different amounts of subpaths. In this case you can
+          manually clone one or more subpaths in a way that the number of starting shapes is equal
+          to the number of ending shapes, as well as making sure the starting shapes are close to
+          their corresponding ending shapes; at this point you should be just like in the previous
+          examples.
         </p>
 
         <p>
-          You need to inspect the markup here in your browser console to get an
-          idea on how the shapes have been arranged, we have used a <code
-          >&lt;mask&gt;</code> where we included the subpaths of both start and
-          end shape, just to get the same visual as the original paths.
+          You need to inspect the markup here in your browser console to get an idea on how the
+          shapes have been arranged, we have used a <code>&lt;mask&gt;</code> where we included the
+          subpaths of both start and end shape, just to get the same visual as the original paths.
         </p>
 
         <div class="featurettes">
@@ -739,38 +679,32 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
                   id="symbol-left"
                   fill="#000"
                   d="M155.889 333.394h-55.632c-3.351 0-5.854-1.504-7.271-3.792-1.467-2.379-1.542-5.464 0-8.534l59.11-104.313c0.063-0.114 0.063-0.19 0-0.316l-37.615-65.116c-1.556-3.098-1.783-6.157-0.316-8.534 1.417-2.301 4.235-3.477 7.586-3.477h55.632c8.535 0 12.72 5.499 15.489 10.431 0 0 38.020 66.33 38.249 66.696-2.252 3.97-60.059 106.21-60.059 106.21-2.844 5.131-6.852 10.745-15.173 10.745z"
-                >
-                </path>
+                ></path>
                 <path
                   id="symbol-left-clone"
                   fill="#000"
                   d="M155.889 333.394h-55.632c-3.351 0-5.854-1.504-7.271-3.792-1.467-2.379-1.542-5.464 0-8.534l59.11-104.313c0.063-0.114 0.063-0.19 0-0.316l-37.615-65.116c-1.556-3.098-1.783-6.157-0.316-8.534 1.417-2.301 4.235-3.477 7.586-3.477h55.632c8.535 0 12.72 5.499 15.489 10.431 0 0 38.020 66.33 38.249 66.696-2.252 3.97-60.059 106.21-60.059 106.21-2.844 5.131-6.852 10.745-15.173 10.745z"
-                >
-                </path>
+                ></path>
                 <path
                   id="symbol-right"
                   fill="#000"
                   d="M418.956 75.269l-123.176 217.79c-0.075 0.115-0.075 0.255 0 0.367l78.431 143.295c1.556 3.084 1.593 6.221 0.113 8.597-1.415 2.288-4.033 3.552-7.383 3.552h-55.57c-8.522 0-12.783-5.663-15.54-10.596 0 0-78.848-144.646-79.050-145.023 3.944-6.98 123.797-219.523 123.797-219.523 2.984-5.362 6.587-10.596 14.894-10.596h56.203c3.351 0 5.981 1.265 7.396 3.553 1.466 2.376 1.428 5.511-0.115 8.584z"
-                >
-                </path>
+                ></path>
                 <path
                   id="eye-right"
                   style="visibility: hidden"
                   d="M352 128c17.673 0 32 21.49 32 48s-14.327 48-32 48-32-21.49-32-48 14.327-48 32-48z"
-                >
-                </path>
+                ></path>
                 <path
                   id="eye-left"
                   style="visibility: hidden"
                   d="M176 156.031c29.823 0 51 11.166 51 28.641 0 3.699 1.906 21.497-0.085 24.797-7.414-12.288-27.405-21.094-50.915-21.094s-43.501 8.806-50.915 21.094c-1.991-3.3-0.085-21.098-0.085-24.797 0-17.475 21.177-28.641 51-28.641z"
-                >
-                </path>
+                ></path>
                 <path
                   id="mouth"
                   style="visibility: hidden"
                   d="M250.172 416c-59.621 0-111.929-32.14-141.446-80.476 35.205 27.53 97.267 32.905 162.644 19.989 70.124-13.853 124.555-45.771 144.227-88.297-10.827 83.98-80.759 148.784-165.425 148.784z"
-                >
-                </path>
+                ></path>
               </mask>
             </defs>
             <path
@@ -778,14 +712,12 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
               fill="#2196F3"
               mask="url(#symbol)"
               d="M426.671 0h-341.328c-46.937 0-85.343 38.405-85.343 85.345v341.311c0 46.969 38.406 85.344 85.343 85.344h341.328c46.938 0 85.329-38.375 85.329-85.345v-341.31c0-46.94-38.391-85.345-85.329-85.345z"
-            >
-            </path>
+            ></path>
             <path
               id="circle-container"
               style="visibility: hidden"
               d="M0,256a256,256 0 1,0 512,0a256,256 0 1,0 -512,0"
-            >
-            </path>
+            ></path>
           </svg>
           <svg
             class="example-box-model example-box"
@@ -800,34 +732,28 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
                   id="symbol-left1"
                   fill="#000"
                   d="M155.889 333.394h-55.632c-3.351 0-5.854-1.504-7.271-3.792-1.467-2.379-1.542-5.464 0-8.534l59.11-104.313c0.063-0.114 0.063-0.19 0-0.316l-37.615-65.116c-1.556-3.098-1.783-6.157-0.316-8.534 1.417-2.301 4.235-3.477 7.586-3.477h55.632c8.535 0 12.72 5.499 15.489 10.431 0 0 38.020 66.33 38.249 66.696-2.252 3.97-60.059 106.21-60.059 106.21-2.844 5.131-6.852 10.745-15.173 10.745z"
-                >
-                </path>
-                <path id="sample-shape" fill="#000" d="M250 450 L250 450">
-                </path>
+                ></path>
+                <path id="sample-shape" fill="#000" d="M250 450 L250 450"></path>
                 <path
                   id="symbol-right1"
                   fill="#000"
                   d="M418.956 75.269l-123.176 217.79c-0.075 0.115-0.075 0.255 0 0.367l78.431 143.295c1.556 3.084 1.593 6.221 0.113 8.597-1.415 2.288-4.033 3.552-7.383 3.552h-55.57c-8.522 0-12.783-5.663-15.54-10.596 0 0-78.848-144.646-79.050-145.023 3.944-6.98 123.797-219.523 123.797-219.523 2.984-5.362 6.587-10.596 14.894-10.596h56.203c3.351 0 5.981 1.265 7.396 3.553 1.466 2.376 1.428 5.511-0.115 8.584z"
-                >
-                </path>
+                ></path>
                 <path
                   id="eye-right1"
                   style="visibility: hidden"
                   d="M352 128c17.673 0 32 21.49 32 48s-14.327 48-32 48-32-21.49-32-48 14.327-48 32-48z"
-                >
-                </path>
+                ></path>
                 <path
                   id="eye-left1"
                   style="visibility: hidden"
                   d="M176 156.031c29.823 0 51 11.166 51 28.641 0 3.699 1.906 21.497-0.085 24.797-7.414-12.288-27.405-21.094-50.915-21.094s-43.501 8.806-50.915 21.094c-1.991-3.3-0.085-21.098-0.085-24.797 0-17.475 21.177-28.641 51-28.641z"
-                >
-                </path>
+                ></path>
                 <path
                   id="mouth1"
                   style="visibility: hidden"
                   d="M250.172 416c-59.621 0-111.929-32.14-141.446-80.476 35.205 27.53 97.267 32.905 162.644 19.989 70.124-13.853 124.555-45.771 144.227-88.297-10.827 83.98-80.759 148.784-165.425 148.784z"
-                >
-                </path>
+                ></path>
               </mask>
             </defs>
             <path
@@ -835,106 +761,89 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
               fill="#9C27B0"
               mask="url(#symbol1)"
               d="M426.671 0h-341.328c-46.937 0-85.343 38.405-85.343 85.345v341.311c0 46.969 38.406 85.344 85.343 85.344h341.328c46.938 0 85.329-38.375 85.329-85.345v-341.31c0-46.94-38.391-85.345-85.329-85.345z"
-            >
-            </path>
+            ></path>
             <path
               id="circle-container1"
               style="visibility: hidden"
               d="M0,256a256,256 0 1,0 512,0a256,256 0 1,0 -512,0"
-            >
-            </path>
+            ></path>
           </svg>
 
           <div class="example-buttons">
-            <a id="compliMorphBtn" class="btn btn-red" href="javascript:void(0)"
-            >Start</a>
+            <a id="compliMorphBtn" class="btn btn-red" href="javascript:void(0)">Start</a>
           </div>
         </div>
 
         <p>
-          The example on the left side showcases the cloning of one of the
-          shapes to match the amount of starting and ending shapes, while the
-          right side showcases using a sample shape, somewhere close to its
-          corresponding end shape, a much better animation, but in the end, it's
-          up to you and your need on preparing, analyzing as well as deciding on
-          how to optimize these cases.
+          The example on the left side showcases the cloning of one of the shapes to match the
+          amount of starting and ending shapes, while the right side showcases using a sample shape,
+          somewhere close to its corresponding end shape, a much better animation, but in the end,
+          it's up to you and your need on preparing, analyzing as well as deciding on how to
+          optimize these cases.
         </p>
 
         <h3>Notes</h3>
         <ul>
           <li>
             Starting with KUTE.js version 2.0.14 the component implements
-            <a href="https://github.com/thednp/svg-path-commander"
-            >SVGPathCommander</a>
-            for path processing, solving previous issues with over-optimized
-            path strings among other issues. You can try the
-            <a href="https://thednp.github.io/svg-path-commander/"
-            >SVGPathCommander demo page</a>
+            <a href="https://github.com/thednp/svg-path-commander">SVGPathCommander</a>
+            for path processing, solving previous issues with over-optimized path strings among
+            other issues. You can try the
+            <a href="https://thednp.github.io/svg-path-commander/">SVGPathCommander demo page</a>
             to prepare your path strings.
           </li>
           <li>
-            Since <b>SVG Morph</b> animation works only with
-            <code>path</code> elements, you might need a
-            <code>convertToPath</code> feature, so
-            <a
-              href="https://thednp.github.io/svg-path-commander/convert.html"
-              target="_blank"
-            >grab one here</a>.
+            Since <b>SVG Morph</b> animation works only with <code>path</code> elements, you might
+            need a <code>convertToPath</code> feature, so
+            <a href="https://thednp.github.io/svg-path-commander/convert.html" target="_blank"
+              >grab one here</a
+            >.
           </li>
           <li>
-            Both SVG morph components will always animate first sub-path from
-            both starting and ending shapes, and for any case hopefully this
-            demo will guide you in mastering the technique.
+            Both SVG morph components will always animate first sub-path from both starting and
+            ending shapes, and for any case hopefully this demo will guide you in mastering the
+            technique.
           </li>
           <li>
-            In some cases your start and end shapes don't have a very close
-            size, you can use your vector graphics editor of choice or
-            <a href="https://github.com/Waest/SVGPathConverter"
-            >SVGPathCommander</a>
+            In some cases your start and end shapes don't have a very close size, you can use your
+            vector graphics editor of choice or
+            <a href="https://github.com/Waest/SVGPathConverter">SVGPathCommander</a>
             to apply a scale transformation to your shapes' path commands.
           </li>
           <li>
-            The morphing animation is expensive so try to optimize the number of
-            morph animations that run at the same time. When morphing
-            sub-paths/multi-paths instead of cloning shapes to have same number
-            of shapes in both starting and ending shapes, you should also
-            consider a fade and/or scale animation to improve the overal
-            animation performance, mobile devices still don't do very much,
-            regardless of the advertising.
+            The morphing animation is expensive so try to optimize the number of morph animations
+            that run at the same time. When morphing sub-paths/multi-paths instead of cloning shapes
+            to have same number of shapes in both starting and ending shapes, you should also
+            consider a fade and/or scale animation to improve the overal animation performance,
+            mobile devices still don't do very much, regardless of the advertising.
           </li>
           <li>
-            Large displays would need best resolution possible so a small <code
-            >morphPrecision</code> value (1-10) would be required, assuming
-            performant hardware are powering the displays. For small displays
-            you can get quite comfortable with almost any value, including the
-            default value.
+            Large displays would need best resolution possible so a small
+            <code>morphPrecision</code> value (1-10) would be required, assuming performant hardware
+            are powering the displays. For small displays you can get quite comfortable with almost
+            any value, including the default value.
           </li>
           <li>
             With all the tools at hand, you can also try to use a
-            <code>morphPrecision</code> value for every resolution. Take some
-            time to experiement, you might find a better
-            <code>morphPrecision</code> value you can use for any particular
+            <code>morphPrecision</code> value for every resolution. Take some time to experiement,
+            you might find a better <code>morphPrecision</code> value you can use for any particular
             device and / or resolution.
           </li>
           <li>
             The animation performance is the same for both
-            <code>.to()</code> and <code>.fromTo()</code> methods, but the ones
-            that use the second method will start faster, because the values
-            have been prepared already and for the first method the processing
-            of the two paths happens on tween <code>.start()</code> call, thus
-            delaying the animation, so keep that in mind when working with
-            syncing multiple tweens, the
-            <code>.to()</code> based morph will always start later. Of course
-            this assumes the you cache the tween objects first and start the
-            animation later, if not (you start the animation on object
-            creation), both methods will be delayed.
+            <code>.to()</code> and <code>.fromTo()</code> methods, but the ones that use the second
+            method will start faster, because the values have been prepared already and for the
+            first method the processing of the two paths happens on tween
+            <code>.start()</code> call, thus delaying the animation, so keep that in mind when
+            working with syncing multiple tweens, the <code>.to()</code> based morph will always
+            start later. Of course this assumes the you cache the tween objects first and start the
+            animation later, if not (you start the animation on object creation), both methods will
+            be delayed.
           </li>
           <li>
-            The <b>SVG Morph</b> component uses approximatelly the same
-            algorithm as D3.js for determining the coordinates for
-            interpolation, the visual presentation is more natural compared to
-            the other component, it might be a better solution for your
-            applications.
+            The <b>SVG Morph</b> component uses approximatelly the same algorithm as D3.js for
+            determining the coordinates for interpolation, the visual presentation is more natural
+            compared to the other component, it might be a better solution for your applications.
           </li>
           <li>
             Make sure to check the
@@ -943,8 +852,8 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
           </li>
           <li>
             This component should ignore the
-            <code>fill-rule="evenodd"</code> specific SVG attribute, but you can
-            make sure you check your shapes in that regard as well.
+            <code>fill-rule="evenodd"</code> specific SVG attribute, but you can make sure you check
+            your shapes in that regard as well.
           </li>
           <li>
             This component is bundled with the official
@@ -971,9 +880,8 @@ var tween2 = KUTE.to('#triangle', { path: '#square' }).start();
     <!-- JavaScript =============================================== -->
     <!-- Placed at the end of the document so the pages load faster -->
 
-    <script src="./src/kute.min.js"></script>
     <script src="./assets/js/prism.js"></script>
-    <script src="./assets/js/scripts.js"></script>
-    <script src="./assets/js/svgMorph.js"></script>
+    
+    
   </body>
 </html>

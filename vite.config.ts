@@ -33,7 +33,14 @@ export default defineConfig({
   fmt: {
     // Markdown is excluded, matching the old `deno fmt` scope
     // (src/tests/examples) — docs are hand-maintained, not formatter-owned.
-    ignorePatterns: ["dist/**", "coverage/**", "docs/**", "experiments/**", "**/*.md"],
+    ignorePatterns: [
+      "dist/**",
+      "coverage/**",
+      "docs/**",
+      "experiments/**",
+      "demo/public/**",
+      "**/*.md",
+    ],
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
@@ -43,6 +50,10 @@ export default defineConfig({
       "coverage/**",
       "docs/**",
       "experiments/**",
+      // Legacy JS demo drivers + vendored public assets; demo/pages convert
+      // to typed modules with the Phase 3 TS conversion, then un-ignore.
+      "demo/public/**",
+      "demo/pages/**",
       "**/dist/**",
       "**/node_modules/**",
     ],
@@ -101,69 +112,6 @@ export default defineConfig({
       target: "esnext",
       minify: true,
       deps: esmDeps,
-    },
-    // base — docs/src/kute-base.js (IIFE, for the demo site)
-    {
-      format: "iife",
-      globalName: "KUTE",
-      entry: resolve(__dirname, "src/index-base.js"),
-      outDir: "docs/src",
-      dts: false,
-      outputOptions: { entryFileNames: "kute-base.js" },
-      banner: banner("Base"),
-      target: "es2019",
-      deps: umdDeps,
-    },
-    // base — docs/src/kute-base.min.js (IIFE, minified)
-    {
-      format: "iife",
-      globalName: "KUTE",
-      entry: resolve(__dirname, "src/index-base.js"),
-      outDir: "docs/src",
-      dts: false,
-      outputOptions: { entryFileNames: "kute-base.min.js" },
-      banner: miniBanner("Base"),
-      target: "es2019",
-      minify: true,
-      deps: umdDeps,
-    },
-    // extra — docs/src/kute-extra.js (IIFE, for the demo site)
-    {
-      format: "iife",
-      globalName: "KUTE",
-      entry: resolve(__dirname, "src/index-extra.js"),
-      outDir: "docs/src",
-      dts: false,
-      outputOptions: { entryFileNames: "kute-extra.js" },
-      banner: banner("Extra"),
-      target: "es2019",
-      deps: umdDeps,
-    },
-    // extra — docs/src/kute-extra.min.js (IIFE, minified)
-    {
-      format: "iife",
-      globalName: "KUTE",
-      entry: resolve(__dirname, "src/index-extra.js"),
-      outDir: "docs/src",
-      dts: false,
-      outputOptions: { entryFileNames: "kute-extra.min.js" },
-      banner: miniBanner("Extra"),
-      target: "es2019",
-      minify: true,
-      deps: umdDeps,
-    },
-    // standard copy for the demo site — docs/src/kute.min.js (IIFE, minified)
-    {
-      format: "iife",
-      globalName: "KUTE",
-      entry: resolve(__dirname, "src/index.js"),
-      outDir: "docs/src",
-      dts: false,
-      outputOptions: { entryFileNames: "kute.min.js" },
-      banner: miniBanner("Standard"),
-      target: "es2019",
-      minify: true,
-      deps: umdDeps,
     },
   ],
 });

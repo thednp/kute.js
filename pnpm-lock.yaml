@@ -30,6 +30,9 @@ importers:
         specifier: ^2.4.3
         version: 2.4.3
     devDependencies:
+      '@thednp/dll':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -337,6 +340,9 @@ packages:
 
   '@thednp/bezier-easing@1.1.0':
     resolution: {integrity: sha512-SoT5u6iG42s6UGLoHVuXrUbn4AeLOfLykxa6oSjD1d2EVAncxla7wIaJp/8q1nevKA2s5ZrRwVUGUNPdmOs8cw==}
+
+  '@thednp/dll@1.1.0':
+    resolution: {integrity: sha512-YsbQrJgES4oYzUvmedFj4MNLogNKbO/xziZJVqbpAhQit7858KzPFRebbm1zsBJ/1NyOrYQyXq0df15EU+gfDw==}
 
   '@thednp/dommatrix@3.1.7':
     resolution: {integrity: sha512-T9Q9+y6p546o5k6vUG+XgSjhKqlm3wPd9OxtS+HhvorJTes0Gev7Bm3jduE/TxoMJGtpXo7o7j7FVUW2MF+v6g==}
@@ -1242,6 +1248,8 @@ snapshots:
       '@testing-library/dom': 10.4.2
 
   '@thednp/bezier-easing@1.1.0': {}
+
+  '@thednp/dll@1.1.0': {}
 
   '@thednp/dommatrix@3.1.7': {}
 

@@ -93,13 +93,16 @@ components are included in the default bundle:
 ```sh
 vp install     # install dependencies
 vp check       # format + lint + type-check (via vite.config.ts)
-pnpm build     # rebuild all bundles into dist/ and docs/src/
+pnpm build     # rebuild all bundles into dist/
+vp dev demo    # demo app with HMR (demo/ source)
+vp build demo  # rebuild the docs/ demo site
 pnpm build:ts  # emit declarations with tsc
 ```
 
 There is no automated test suite (`pnpm test` is a placeholder); validate
-with `vp check`, a full `pnpm build`, and the demo pages under `docs/`.
-Do not edit generated files in `dist/` or `docs/src/` by hand, and keep
+with `vp check`, a full `pnpm build`, and the demo app (`demo/` source,
+built site in `docs/`). Do not edit generated files in `dist/` or
+`docs/` by hand, and keep
 `types/` in sync with any public API change (see AGENTS.md).
 
 ## Entry Points
