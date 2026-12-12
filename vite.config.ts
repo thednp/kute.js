@@ -39,6 +39,7 @@ export default defineConfig({
       "docs/**",
       "experiments/**",
       "demo/public/**",
+      "bench/fixtures/**",
       "**/*.md",
     ],
   },
@@ -54,10 +55,24 @@ export default defineConfig({
       // to typed modules with the Phase 3 TS conversion, then un-ignore.
       "demo/public/**",
       "demo/pages/**",
+      "bench/fixtures/**",
       "**/dist/**",
       "**/node_modules/**",
     ],
     options: { typeAware: true, typeCheck: true },
+  },
+  test: {
+    // Vitest v4 compatibility: preserve mock call history.
+    // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+    clearMocks: false,
+    environment: "happy-dom",
+    include: ["test/**/*.test.ts"],
+    coverage: {
+      provider: "istanbul",
+      reporter: ["html", "text", "lcov"],
+      enabled: true,
+      include: ["src/**/*.js"],
+    },
   },
   // `vp pack` matrix (replaces rolldown.config.js + env-var scripts).
   // Hand-written types/ remain the public declarations during the JS era

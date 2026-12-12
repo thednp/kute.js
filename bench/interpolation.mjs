@@ -55,7 +55,7 @@ timeit("coords (4 points)", 500_000, (i) => {
 
 timeit("units", 1_000_000, (i) => {
   const v = (i % 1000) / 1000;
-  return units("10px", "250px", v).length > 0;
+  return units(10, 250, "px", v).length > 0;
 });
 
 const easingFns = [

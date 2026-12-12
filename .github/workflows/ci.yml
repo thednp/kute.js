@@ -1,37 +1,50 @@
 name: ci
+
 on:
   push:
     branches:
       - master
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
       - .github/workflows/ci.yml
+  pull_request:
+    branches:
+      - master
+    paths:
+      - src/**
+      - test/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
+      - .github/workflows/ci.yml
+
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Test on Node
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: PNPM setup
-        uses: pnpm/action-setup@v3
-
-      - name: Deno Setup
-        uses: denoland/setup-deno@v2
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          deno-version: v2.x
+          node-version: "26"
+          cache: true
 
-      - name: Node Setup
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
+      - name: Check formatting, lint, and types
+        run: vp check
 
-      - name: Install Dependencies
-        run: pnpm install --no-frozen-lockfile
+      - name: Build
+        run: vp pack
 
-      - name: Lint & Build
-        run: pnpm build
+      - name: Test
+        run: vp test

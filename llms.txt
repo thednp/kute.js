@@ -100,8 +100,8 @@ vp build demo  # rebuild the docs/ demo site
 pnpm build:ts  # emit declarations with tsc
 ```
 
-There is no automated test suite (`pnpm test` is a placeholder); validate
-with `vp check`, a full `pnpm build`, and the demo app (`demo/` source,
+Validate with `vp check`, `vp test` (happy-dom suite in `test/`, fake-clock
+helper), a full `pnpm build`, and the demo app (`demo/` source,
 built site in `docs/`). Do not edit generated files in `dist/` or
 `docs/` by hand, and keep
 `types/` in sync with any public API change (see AGENTS.md).

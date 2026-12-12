@@ -63,13 +63,16 @@ default build (`transformFunctions` is the bundled default); `base` and
 | Install deps               | `vp install`                                   |
 | Format + lint + type check | `vp check`                                     |
 | Auto-fix checks            | `vp check --fix`                               |
+| Test (happy-dom)           | `vp test`                                     |
 | Build all bundles          | `vp pack` (via `pnpm build`: `dist/`)           |
 | Dev demo                   | `vp dev demo`                                     |
 | Build demo site            | `vp build demo` (emits `docs/`)                   |
 | Benchmark hot paths        | `vpx bench/interpolation.mjs`                  |
 
-There is **no test suite** (`pnpm test` is a placeholder that exits 1).
-Validation is `vp check` plus a successful `pnpm build`, and manually
+The spec suite lives in `test/` (happy-dom via `vp test`, deterministic
+fake-clock helper in `test/helpers/clock.ts`; dist smoke tests require
+`vp pack` first). Validation is `vp check` + `vp test` plus a successful
+`pnpm build`, and manually
 loading the demo app (`vp dev demo` or the built `docs/`).
 
 ## Conventions
