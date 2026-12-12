@@ -23,7 +23,7 @@ function percent(v, l) {
 function getRectLength(el) {
   const w = el.getAttribute("width");
   const h = el.getAttribute("height");
-  return (w * 2) + (h * 2);
+  return w * 2 + h * 2;
 }
 
 /**
@@ -55,9 +55,7 @@ function getPolyLength(el) {
         len += dist(coord(points[i]), coord(points[i + 1]));
       }
     }
-    len += el.tagName === "polygon"
-      ? dist(coord(points[0]), coord(points[points.length - 1]))
-      : 0;
+    len += el.tagName === "polygon" ? dist(coord(points[0]), coord(points[points.length - 1])) : 0;
   }
   return len;
 }
@@ -96,7 +94,7 @@ function getEllipseLength(el) {
   const ry = el.getAttribute("ry");
   const len = 2 * rx;
   const wid = 2 * ry;
-  return ((Math.sqrt(0.5 * ((len * len) + (wid * wid)))) * (Math.PI * 2)) / 2;
+  return (Math.sqrt(0.5 * (len * len + wid * wid)) * (Math.PI * 2)) / 2;
 }
 
 /**
@@ -139,10 +137,7 @@ function getDraw(element, value) {
   let dasharray;
   let offset;
 
-  if (
-    value instanceof Object &&
-    Object.keys(value).every((v) => ["s", "e", "l"].includes(v))
-  ) {
+  if (value instanceof Object && Object.keys(value).every((v) => ["s", "e", "l"].includes(v))) {
     return value;
   }
   if (typeof value === "string") {

@@ -18,12 +18,14 @@ export default function selector(el, multi) {
           ? el
           : document.querySelectorAll(el);
     } else {
-      requestedElem = el instanceof Element || el === window // scroll
-        ? el
-        : document.querySelector(el);
+      requestedElem =
+        el instanceof Element || el === window // scroll
+          ? el
+          : document.querySelector(el);
     }
     return requestedElem;
   } catch (e) {
-    throw TypeError(`KUTE.js - Element(s) not found: ${el}.\n`, String(e));
+    // eslint-disable-next-line typescript/no-base-to-string -- diagnostic message coercion is intentional
+    throw TypeError(`KUTE.js - Element(s) not found: ${String(el)}.\n`, String(e));
   }
 }

@@ -10,10 +10,12 @@
 // import fixPath from 'svg-path-commander/src/process/fixPath';
 // import segmentCubicFactory from 'svg-path-commander/src/util/segmentCubicFactory';
 // import distanceSquareRoot from 'svg-path-commander/src/math/distanceSquareRoot';
-import {
-  // segmentCubicFactory,
+import SVGPathCommander from "svg-path-commander";
+
+// svg-path-commander exposes these as statics on the default class
+// (`splitCubic` was renamed to `splitCubicSegment`).
+const {
   cubicTools,
-  // fixPath,
   distanceSquareRoot,
   getDrawDirection,
   parsePathString,
@@ -21,10 +23,9 @@ import {
   pathToCurve,
   pathToString,
   reverseCurve,
-  // clonePath,
-  splitCubic,
+  splitCubicSegment: splitCubic,
   splitPath,
-} from "svg-path-commander";
+} = SVGPathCommander;
 
 import fixPath from "../util/fixPath";
 import { onStartCubicMorph } from "./svgCubicMorphBase";
@@ -34,38 +35,36 @@ import selector from "../util/selector";
 // Component Util
 /**
  * Returns first `pathArray` from multi-paths path.
- * @param {SVGPath.pathArray | string} source the source `pathArray` or string
+ * @param {import("svg-path-commander").PathArray | string} source the source `pathArray` or string
  * @returns {KUTE.curveSpecs[]} an `Array` with a custom tuple for `equalizeSegments`
  */
 function getCurveArray(source) {
-  return pathToCurve(splitPath(pathToAbsolute(source))[0])
-    .map((segment, i, pathArray) => {
-      const segmentData = i &&
-        [...pathArray[i - 1].slice(-2), ...segment.slice(1)];
-      const curveLength = i ? cubicTools.getCubicLength(...segmentData) : 0;
+  return pathToCurve(splitPath(pathToAbsolute(source))[0]).map((segment, i, pathArray) => {
+    const segmentData = i && [...pathArray[i - 1].slice(-2), ...segment.slice(1)];
+    const curveLength = i ? cubicTools.getCubicLength(...segmentData) : 0;
 
-      let subsegs;
-      if (i) {
-        // must be [segment,segment]
-        subsegs = curveLength ? splitCubic(segmentData) : [segment, segment];
-      } else {
-        subsegs = [segment];
-      }
+    let subsegs;
+    if (i) {
+      // must be [segment,segment]
+      subsegs = curveLength ? splitCubic(segmentData) : [segment, segment];
+    } else {
+      subsegs = [segment];
+    }
 
-      return {
-        s: segment,
-        ss: subsegs,
-        l: curveLength,
-      };
-    });
+    return {
+      s: segment,
+      ss: subsegs,
+      l: curveLength,
+    };
+  });
 }
 
 /**
  * Returns two `curveArray` with same amount of segments.
- * @param {SVGPath.curveArray} path1 the first `curveArray`
- * @param {SVGPath.curveArray} path2 the second `curveArray`
+ * @param {import("svg-path-commander").CurveArray} path1 the first `curveArray`
+ * @param {import("svg-path-commander").CurveArray} path2 the second `curveArray`
  * @param {number} TL the maximum `curveArray` length
- * @returns {SVGPath.curveArray[]} equalized segments
+ * @returns {import("svg-path-commander").CurveArray[]} equalized segments
  */
 function equalizeSegments(path1, path2, TL) {
   const c1 = getCurveArray(path1);
@@ -80,12 +79,17 @@ function equalizeSegments(path1, path2, TL) {
   const mm = [m1, m2];
   const dif = [tl - L1, tl - L2];
   let canSplit = 0;
-  const result = [c1, c2]
-    .map((x, i) => (x.l === tl ? x.map((y) => y.s) : x.map((y, j) => {
-      canSplit = j && dif[i] && y.l >= mm[i];
-      dif[i] -= canSplit ? 1 : 0;
-      return canSplit ? y.ss : [y.s];
-    }).flat()));
+  const result = [c1, c2].map((x, i) =>
+    x.l === tl
+      ? x.map((y) => y.s)
+      : x
+          .map((y, j) => {
+            canSplit = j && dif[i] && y.l >= mm[i];
+            dif[i] -= canSplit ? 1 : 0;
+            return canSplit ? y.ss : [y.s];
+          })
+          .flat(),
+  );
 
   return result[0].length === result[1].length
     ? result
@@ -94,8 +98,8 @@ function equalizeSegments(path1, path2, TL) {
 
 /**
  * Returns all possible path rotations for `curveArray`.
- * @param {SVGPath.curveArray} a the source `curveArray`
- * @returns {SVGPath.curveArray[]} all rotations for source
+ * @param {import("svg-path-commander").CurveArray} a the source `curveArray`
+ * @returns {import("svg-path-commander").CurveArray[]} all rotations for source
  */
 function getRotations(a) {
   const segCount = a.length;
@@ -112,15 +116,15 @@ function getRotations(a) {
       }
       if (oldSegIdx >= segCount) oldSegIdx -= pointCount;
       return a[oldSegIdx];
-    })
+    }),
   );
 }
 
 /**
  * Returns the `curveArray` rotation for the best morphing animation.
- * @param {SVGPath.curveArray} a the target `curveArray`
- * @param {SVGPath.curveArray} b the reference `curveArray`
- * @returns {SVGPath.curveArray} the best `a` rotation
+ * @param {import("svg-path-commander").CurveArray} a the target `curveArray`
+ * @param {import("svg-path-commander").CurveArray} b the reference `curveArray`
+ * @returns {import("svg-path-commander").CurveArray} the best `a` rotation
  */
 function getRotatedCurve(a, b) {
   const segCount = a.length - 1;
@@ -131,10 +135,7 @@ function getRotatedCurve(a, b) {
 
   rotations.forEach((_, i) => {
     a.slice(1).forEach((__, j) => {
-      sumLensSqrd += distanceSquareRoot(
-        a[(i + j) % segCount].slice(-2),
-        b[j % segCount].slice(-2),
-      );
+      sumLensSqrd += distanceSquareRoot(a[(i + j) % segCount].slice(-2), b[j % segCount].slice(-2));
     });
     lineLengths[i] = sumLensSqrd;
     sumLensSqrd = 0;
@@ -198,15 +199,17 @@ function crossCheckCubicMorph(tweenProp /** , value */) {
     const pathCurve2 = this.valuesEnd[tweenProp].curve;
 
     if (
-      !pathCurve1 || !pathCurve2 ||
+      !pathCurve1 ||
+      !pathCurve2 ||
       (pathCurve1[0][0] === "M" && pathCurve1.length !== pathCurve2.length)
     ) {
       const path1 = this.valuesStart[tweenProp].original;
       const path2 = this.valuesEnd[tweenProp].original;
       const curves = equalizeSegments(path1, path2);
-      const curve0 = getDrawDirection(curves[0]) !== getDrawDirection(curves[1])
-        ? reverseCurve(curves[0])
-        : curves[0].slice(0);
+      const curve0 =
+        getDrawDirection(curves[0]) !== getDrawDirection(curves[1])
+          ? reverseCurve(curves[0])
+          : curves[0].slice(0);
 
       this.valuesStart[tweenProp].curve = curve0;
       this.valuesEnd[tweenProp].curve = getRotatedCurve(curves[1], curve0);

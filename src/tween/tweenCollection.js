@@ -28,13 +28,12 @@ export default class TweenCollection {
 
     Array.from(els).forEach((el, i) => {
       options[i] = Ops || {};
-      options[i].delay = i > 0
-        ? Ops.delay + (Ops.offset || defaultOptions.offset)
-        : Ops.delay;
+      options[i].delay = i > 0 ? Ops.delay + (Ops.offset || defaultOptions.offset) : Ops.delay;
       if (el instanceof Element) {
         this.tweens.push(new TweenConstructor(el, vS, vE, options[i]));
       } else {
-        throw Error(`KUTE - ${el} is not instanceof Element`);
+        // eslint-disable-next-line typescript/no-base-to-string -- diagnostic message coercion is intentional
+        throw Error(`KUTE - ${String(el)} is not instanceof Element`);
       }
     });
 

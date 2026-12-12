@@ -13,9 +13,7 @@ const touchOrWheel = supportTouch ? "touchstart" : "mousewheel";
 // true scroll container
 // very important and specific to the component
 export const scrollContainer =
-  navigator && /(EDGE|Mac)/i.test(navigator.userAgent)
-    ? document.body
-    : document.documentElement;
+  navigator && /(EDGE|Mac)/i.test(navigator.userAgent) ? document.body : document.documentElement;
 
 /**
  * Prevent further scroll events until scroll animation is over.
@@ -31,9 +29,7 @@ export function preventScroll(e) {
  */
 export function getScrollTargets() {
   const el = this.element;
-  return el === scrollContainer
-    ? { el: document, st: document.body }
-    : { el, st: el };
+  return el === scrollContainer ? { el: document, st: document.body } : { el, st: el };
 }
 
 /**
@@ -61,7 +57,8 @@ export function scrollIn() {
 /**
  * Action performed when scroll animation ends.
  */
-export function scrollOut() { // prevent scroll when tweening scroll
+export function scrollOut() {
+  // prevent scroll when tweening scroll
   const targets = getScrollTargets.call(this);
 
   if ("scroll" in this.valuesEnd && targets.el.scrolling) {
@@ -82,13 +79,13 @@ export function onStartScroll(tweenProp) {
   // checking 0 will NOT add the render function
   if (tweenProp in this.valuesEnd && !KEC[tweenProp]) {
     this.element =
-      ("scroll" in this.valuesEnd) && (!this.element || this.element === window)
+      "scroll" in this.valuesEnd && (!this.element || this.element === window)
         ? scrollContainer
         : this.element;
     scrollIn.call(this);
     KEC[tweenProp] = (elem, a, b, v) => {
       /* eslint-disable */
-      elem.scrollTop = (numbers(a, b, v)) >> 0;
+      elem.scrollTop = numbers(a, b, v) >> 0;
       /* eslint-enable */
     };
   }

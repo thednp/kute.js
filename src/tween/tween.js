@@ -209,7 +209,7 @@ export default class Tween extends TweenBase {
     if (T < this._startTime && this.playing) return true;
 
     elapsed = (T - this._startTime) / this._duration;
-    elapsed = (this._duration === 0 || elapsed > 1) ? 1 : elapsed;
+    elapsed = this._duration === 0 || elapsed > 1 ? 1 : elapsed;
 
     // calculate progress
     const progress = this._easing(elapsed);
@@ -239,7 +239,8 @@ export default class Tween extends TweenBase {
           this._startTime += this._repeatDelay;
         }
 
-        if (this._yoyo) { // handle yoyo
+        if (this._yoyo) {
+          // handle yoyo
           this._reversed = !this._reversed;
           this.reverse();
         }

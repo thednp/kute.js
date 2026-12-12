@@ -1,48 +1,33 @@
 /*!
-* KUTE.js Base v2.2.6 (http://thednp.github.io/kute.js)
-* Copyright 2015-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
-*/
+ * KUTE.js Base v2.2.6 (http://thednp.github.io/kute.js)
+ * Copyright 2015-2026 © thednp
+ * Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
+ */
 (function(global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports =  factory() :
-  typeof define === 'function' && define.amd ? define([], factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, (global.KUTE = factory()));
+	typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define([], factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.KUTE = factory());
 })(this, function() {
-
-//#region src/objects/kute.js
-/**
+	// src/objects/kute.js
+	/**
 	* The KUTE.js Execution Context
 	*/
 	const KEC = {};
-
-//#endregion
-//#region src/objects/tweens.js
+	// src/objects/tweens.js
 	const Tweens = [];
-
-//#endregion
-//#region src/objects/globalObject.js
+	// src/objects/globalObject.js
 	let gl0bal;
 	if (typeof globalThis !== "undefined") gl0bal = globalThis;
 	else if (typeof window !== "undefined") gl0bal = globalThis.self;
 	else gl0bal = {};
 	const globalObject = gl0bal;
-
-//#endregion
-//#region src/objects/interpolate.js
+	// src/objects/interpolate.js
 	const interpolate = {};
-
-//#endregion
-//#region src/objects/onStart.js
+	// src/objects/onStart.js
 	const onStart = {};
-
-//#endregion
-//#region src/util/now.js
+	// src/util/now.js
 	let performanceNow = () => performance.now();
 	if (typeof window === "undefined") performanceNow = () => (/* @__PURE__ */ new Date()).getTime();
 	const now = performanceNow;
-
-//#endregion
-//#region src/core/render.js
+	// src/core/render.js
 	const Time = {};
 	Time.now = now;
 	let Tick = 0;
@@ -83,9 +68,7 @@
 		if (!KEC[blob]) KEC[blob] = blob === "Time" ? Time.now : Render[blob];
 	});
 	globalObject._KUTE = KEC;
-
-//#endregion
-//#region src/objects/defaultOptions.js
+	// src/objects/defaultOptions.js
 	const defaultOptions = {
 		duration: 700,
 		delay: 0,
@@ -96,74 +79,74 @@
 		resetStart: false,
 		offset: 0
 	};
-
-//#endregion
-//#region src/objects/linkProperty.js
+	// src/objects/linkProperty.js
 	const linkProperty = {};
-
-//#endregion
-//#region src/objects/onComplete.js
+	// src/objects/onComplete.js
 	const onComplete = {};
-
-//#endregion
-//#region src/objects/objectsBase.js
+	// src/objects/objectsBase.js
 	const Objects = {
 		defaultOptions,
 		linkProperty,
 		onStart,
 		onComplete
 	};
-
-//#endregion
-//#region src/objects/util.js
+	// src/objects/util.js
 	const Util = {};
-
-//#endregion
-//#region src/objects/connect.js
+	// src/objects/connect.js
 	const connect = {};
 	/** @type {KUTE.TweenBase | KUTE.Tween | KUTE.TweenExtra} */
 	connect.tween = null;
 	connect.processEasing = null;
-
-//#endregion
-//#region src/easing/easing-base.js
+	// src/easing/easing-base.js
 	const Easing = {
+		/** @type {KUTE.easingFunction} */
 		linear: (t) => t,
+		/** @type {KUTE.easingFunction} */
 		easingQuadraticIn: (t) => t * t,
+		/** @type {KUTE.easingFunction} */
 		easingQuadraticOut: (t) => t * (2 - t),
+		/** @type {KUTE.easingFunction} */
 		easingQuadraticInOut: (t) => t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t,
+		/** @type {KUTE.easingFunction} */
 		easingCubicIn: (t) => t * t * t,
+		/** @type {KUTE.easingFunction} */
 		easingCubicOut: (t0) => {
 			const t = t0 - 1;
 			return t * t * t + 1;
 		},
+		/** @type {KUTE.easingFunction} */
 		easingCubicInOut: (t) => t < .5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1,
+		/** @type {KUTE.easingFunction} */
 		easingCircularIn: (t) => -(Math.sqrt(1 - t * t) - 1),
+		/** @type {KUTE.easingFunction} */
 		easingCircularOut: (t0) => {
 			const t = t0 - 1;
 			return Math.sqrt(1 - t * t);
 		},
+		/** @type {KUTE.easingFunction} */
 		easingCircularInOut: (t0) => {
 			let t = t0 * 2;
 			if (t < 1) return -.5 * (Math.sqrt(1 - t * t) - 1);
 			t -= 2;
 			return .5 * (Math.sqrt(1 - t * t) + 1);
 		},
+		/** @type {KUTE.easingFunction} */
 		easingBackIn: (t) => {
-			const s = 1.70158;
-			return t * t * ((s + 1) * t - s);
+			return t * t * (2.70158 * t - 1.70158);
 		},
+		/** @type {KUTE.easingFunction} */
 		easingBackOut: (t0) => {
 			const s = 1.70158;
 			const t = t0 - 1;
-			return t * t * ((s + 1) * t + s) + 1;
+			return t * t * (2.70158 * t + s) + 1;
 		},
+		/** @type {KUTE.easingFunction} */
 		easingBackInOut: (t0) => {
-			const s = 1.70158 * 1.525;
+			const s = 2.5949095;
 			let t = t0 * 2;
-			if (t < 1) return .5 * (t * t * ((s + 1) * t - s));
+			if (t < 1) return .5 * (t * t * (3.5949095 * t - s));
 			t -= 2;
-			return .5 * (t * t * ((s + 1) * t + s) + 2);
+			return .5 * (t * t * (3.5949095 * t + s) + 2);
 		}
 	};
 	/**
@@ -178,19 +161,15 @@
 		return Easing.linear;
 	}
 	connect.processEasing = processEasing;
-
-//#endregion
-//#region src/core/add.js
-/**
+	// src/core/add.js
+	/**
 	* KUTE.add(Tween)
 	*
 	* @param {KUTE.Tween} tw a new tween to add
 	*/
 	const add = (tw) => Tweens.push(tw);
-
-//#endregion
-//#region src/core/remove.js
-/**
+	// src/core/remove.js
+	/**
 	* KUTE.remove(Tween)
 	*
 	* @param {KUTE.Tween} tw a new tween to add
@@ -199,32 +178,24 @@
 		const i = Tweens.indexOf(tw);
 		if (i !== -1) Tweens.splice(i, 1);
 	};
-
-//#endregion
-//#region src/core/getAll.js
-/**
+	// src/core/getAll.js
+	/**
 	* KUTE.add(Tween)
 	*
 	* @return {KUTE.Tween[]} tw a new tween to add
 	*/
 	const getAll = () => Tweens;
-
-//#endregion
-//#region src/core/removeAll.js
-/**
+	// src/core/removeAll.js
+	/**
 	* KUTE.removeAll()
 	*/
 	const removeAll = () => {
 		Tweens.length = 0;
 	};
-
-//#endregion
-//#region src/objects/supportedProperties.js
+	// src/objects/supportedProperties.js
 	const supportedProperties = {};
-
-//#endregion
-//#region src/core/linkInterpolation.js
-/**
+	// src/core/linkInterpolation.js
+	/**
 	* linkInterpolation
 	* @this {KUTE.Tween}
 	*/
@@ -250,9 +221,7 @@
 			});
 		});
 	}
-
-//#endregion
-//#region src/core/internals.js
+	// src/core/internals.js
 	const internals = {
 		add,
 		remove,
@@ -261,10 +230,8 @@
 		stop,
 		linkInterpolation
 	};
-
-//#endregion
-//#region src/util/selector.js
-/**
+	// src/util/selector.js
+	/**
 	* selector
 	*
 	* A selector utility for KUTE.js.
@@ -286,10 +253,8 @@
 			throw TypeError(`KUTE.js - Element(s) not found: ${el}.\n`, String(e));
 		}
 	}
-
-//#endregion
-//#region src/animation/animationBase.js
-/**
+	// src/animation/animationBase.js
+	/**
 	* Animation Base Class
 	*
 	* Registers components by populating KUTE.js objects and makes sure
@@ -316,13 +281,15 @@
 			supportedProperties[ComponentName] = Component.properties || Component.subProperties || Component.property;
 			if (Component.defaultOptions) Object.assign(defaultOptions, Component.defaultOptions);
 			if (Component.functions) Object.keys(Functions).forEach((fn) => {
-				if (fn in Component.functions) if (typeof Component.functions[fn] === "function") {
-					if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
-					if (!Functions[fn][ComponentName][Category || Property]) Functions[fn][ComponentName][Category || Property] = Component.functions[fn];
-				} else Object.keys(Component.functions[fn]).forEach((ofn) => {
-					if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
-					if (!Functions[fn][ComponentName][ofn]) Functions[fn][ComponentName][ofn] = Component.functions[fn][ofn];
-				});
+				if (fn in Component.functions) {
+					if (typeof Component.functions[fn] === "function") {
+						if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
+						if (!Functions[fn][ComponentName][Category || Property]) Functions[fn][ComponentName][Category || Property] = Component.functions[fn];
+					} else Object.keys(Component.functions[fn]).forEach((ofn) => {
+						if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
+						if (!Functions[fn][ComponentName][ofn]) Functions[fn][ComponentName][ofn] = Component.functions[fn][ofn];
+					});
+				}
 			});
 			if (Component.Interpolate) {
 				Object.keys(Component.Interpolate).forEach((fni) => {
@@ -340,10 +307,8 @@
 			return { name: ComponentName };
 		}
 	};
-
-//#endregion
-//#region src/interpolation/perspective.js
-/**
+	// src/interpolation/perspective.js
+	/**
 	* Perspective Interpolation Function.
 	*
 	* @param {number} a start value
@@ -355,10 +320,8 @@
 	function perspective(a, b, u, v) {
 		return `perspective(${((a + (b - a) * v) * 1e3 >> 0) / 1e3}${u})`;
 	}
-
-//#endregion
-//#region src/interpolation/translate3d.js
-/**
+	// src/interpolation/translate3d.js
+	/**
 	* Translate 3D Interpolation Function.
 	*
 	* @param {number[]} a start [x,y,z] position
@@ -372,10 +335,8 @@
 		for (let ax = 0; ax < 3; ax += 1) translateArray[ax] = (a[ax] || b[ax] ? ((a[ax] + (b[ax] - a[ax]) * v) * 1e3 >> 0) / 1e3 : 0) + u;
 		return `translate3d(${translateArray.join(",")})`;
 	}
-
-//#endregion
-//#region src/interpolation/rotate3d.js
-/**
+	// src/interpolation/rotate3d.js
+	/**
 	* 3D Rotation Interpolation Function.
 	*
 	* @param {number} a start [x,y,z] angles
@@ -391,10 +352,8 @@
 		rotateStr += a[2] || b[2] ? `rotateZ(${((a[2] + (b[2] - a[2]) * v) * 1e3 >> 0) / 1e3}${u})` : "";
 		return rotateStr;
 	}
-
-//#endregion
-//#region src/interpolation/translate.js
-/**
+	// src/interpolation/translate.js
+	/**
 	* Translate 2D Interpolation Function.
 	*
 	* @param {number[]} a start [x,y] position
@@ -409,10 +368,8 @@
 		translateArray[1] = a[1] || b[1] ? (a[1] === b[1] ? b[1] : ((a[1] + (b[1] - a[1]) * v) * 1e3 >> 0) / 1e3) + u : "0";
 		return `translate(${translateArray.join(",")})`;
 	}
-
-//#endregion
-//#region src/interpolation/rotate.js
-/**
+	// src/interpolation/rotate.js
+	/**
 	* 2D Rotation Interpolation Function.
 	*
 	* @param {number} a start angle
@@ -424,10 +381,8 @@
 	function rotate(a, b, u, v) {
 		return `rotate(${((a + (b - a) * v) * 1e3 >> 0) / 1e3}${u})`;
 	}
-
-//#endregion
-//#region src/interpolation/scale.js
-/**
+	// src/interpolation/scale.js
+	/**
 	* Scale Interpolation Function.
 	*
 	* @param {number} a start scale
@@ -438,10 +393,8 @@
 	function scale(a, b, v) {
 		return `scale(${((a + (b - a) * v) * 1e3 >> 0) / 1e3})`;
 	}
-
-//#endregion
-//#region src/interpolation/skew.js
-/**
+	// src/interpolation/skew.js
+	/**
 	* Skew Interpolation Function.
 	*
 	* @param {number} a start {x,y} angles
@@ -456,10 +409,8 @@
 		skewArray[1] = a[1] || b[1] ? (a[1] === b[1] ? b[1] : ((a[1] + (b[1] - a[1]) * v) * 1e3 >> 0) / 1e3) + u : "0";
 		return `skew(${skewArray.join(",")})`;
 	}
-
-//#endregion
-//#region src/components/transformFunctionsBase.js
-/**
+	// src/components/transformFunctionsBase.js
+	/**
 	* Sets the property update function.
 	* * same to svgTransform, htmlAttributes
 	* @param {string} tweenProp the property name
@@ -483,10 +434,8 @@
 			skew
 		}
 	};
-
-//#endregion
-//#region src/interpolation/numbers.js
-/**
+	// src/interpolation/numbers.js
+	/**
 	* Numbers Interpolation Function.
 	*
 	* @param {number} a start value
@@ -497,10 +446,8 @@
 	function numbers(a, b, v) {
 		return +a + (b - a) * v;
 	}
-
-//#endregion
-//#region src/components/boxModelBase.js
-/**
+	// src/components/boxModelBase.js
+	/**
 	* Sets the update function for the property.
 	* @param {string} tweenProp the property name
 	*/
@@ -526,10 +473,8 @@
 		Interpolate: { numbers },
 		functions: { onStart: baseBoxOnStart }
 	};
-
-//#endregion
-//#region src/components/opacityPropertyBase.js
-/**
+	// src/components/opacityPropertyBase.js
+	/**
 	* Sets the property update function.
 	* @param {string} tweenProp the property name
 	*/
@@ -544,17 +489,13 @@
 		Interpolate: { numbers },
 		functions: { onStart: onStartOpacity }
 	};
-
-//#endregion
-//#region src/objects/componentsBase.js
+	// src/objects/componentsBase.js
 	const Components = {
 		Transform: new AnimationBase(TransformFunctionsBase),
 		BoxModel: new AnimationBase(BoxModelBase),
 		Opacity: new AnimationBase(OpacityPropertyBase)
 	};
-
-//#endregion
-//#region src/core/queueStart.js
+	// src/core/queueStart.js
 	function queueStart() {
 		Object.keys(onStart).forEach((obj) => {
 			if (typeof onStart[obj] === "function") onStart[obj].call(this, obj);
@@ -564,10 +505,8 @@
 		});
 		linkInterpolation.call(this);
 	}
-
-//#endregion
-//#region src/tween/tweenBase.js
-/**
+	// src/tween/tweenBase.js
+	/**
 	* The `TweenBase` constructor creates a new `Tween` object
 	* for a single `HTMLElement` and returns it.
 	*
@@ -695,9 +634,7 @@
 		}
 	};
 	connect.tween = TweenBase;
-
-//#endregion
-//#region src/interface/fromTo.js
+	// src/interface/fromTo.js
 	const { tween: TweenConstructor } = connect;
 	/**
 	* The `KUTE.fromTo()` static method returns a new Tween object
@@ -713,22 +650,7 @@
 		const options = optionsObj || {};
 		return new TweenConstructor(selector(element), startObject, endObject, options);
 	}
-
-//#endregion
-//#region package.json
-	var version = "2.2.6";
-
-//#endregion
-//#region src/util/version.js
-/**
-	* A global namespace for library version.
-	* @type {string}
-	*/
-	const Version = version;
-
-//#endregion
-//#region src/index-base.js
-	var index_base_default = {
+	return {
 		Animation: AnimationBase,
 		Components,
 		Tween: TweenBase,
@@ -740,9 +662,6 @@
 		Interpolate: interpolate,
 		Internals: internals,
 		Selector: selector,
-		Version
+		Version: "2.2.6"
 	};
-
-//#endregion
-return index_base_default;
 });

@@ -49,9 +49,8 @@ function processShadowArray(shadow, tweenProp) {
   // also the color must be a rgb object
   newShadow[4] = trueColor(newShadow[4]);
 
-  newShadow = tweenProp === "boxShadow"
-    ? newShadow
-    : newShadow.filter((_, i) => [0, 1, 2, 4].includes(i));
+  newShadow =
+    tweenProp === "boxShadow" ? newShadow : newShadow.filter((_, i) => [0, 1, 2, 4].includes(i));
 
   return newShadow;
 }
@@ -83,20 +82,18 @@ export function prepareShadow(tweenProp, propValue) {
   if (typeof value === "string") {
     let inset = "none";
     // a full RegEx for color strings
-    const colRegEx =
-      /(\s?(?:#(?:[\da-f]{3}){1,2}|rgba?\(\d{1,3},\s*\d{1,3},\s*\d{1,3}\))\s?)/gi;
+    const colRegEx = /(\s?(?:#(?:[\da-f]{3}){1,2}|rgba?\(\d{1,3},\s*\d{1,3},\s*\d{1,3}\))\s?)/gi;
     const currentColor = value.match(colRegEx);
 
     // make sure to always have the inset last if possible
     inset = /inset/.test(value) ? "inset" : inset;
-    value = /inset/.test(value)
-      ? value.replace(/(\s+inset|inset+\s)/g, "")
-      : value;
+    value = /inset/.test(value) ? value.replace(/(\s+inset|inset+\s)/g, "") : value;
 
     // also getComputedStyle often returns color first "rgb(0, 0, 0) 15px 15px 6px 0px inset"
-    value = value.replace(currentColor[0], "").split(" ").concat([
-      currentColor[0].replace(/\s/g, ""),
-    ], [inset]);
+    value = value
+      .replace(currentColor[0], "")
+      .split(" ")
+      .concat([currentColor[0].replace(/\s/g, "")], [inset]);
 
     value = processShadowArray(value, tweenProp);
   } else if (value instanceof Array) {

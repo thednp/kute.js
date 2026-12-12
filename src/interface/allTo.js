@@ -14,10 +14,5 @@ import TweenCollection from "../tween/tweenCollection";
 export default function allTo(elements, endObject, optionsObj) {
   const options = optionsObj || {};
   options.resetStart = endObject;
-  return new TweenCollection(
-    selector(elements, true),
-    endObject,
-    endObject,
-    options,
-  );
+  return new TweenCollection(selector(elements, true), endObject, endObject, options);
 }

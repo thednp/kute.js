@@ -7,7 +7,7 @@ plus 18 components for CSS properties, SVG transform/draw/morph/cubics,
 text, and attributes — each in a full version and a light `*Base` version
 (no value processing, for custom bundles). Not every component ships in the
 default build (`transformFunctions` is the bundled default); `base` and
-`extra` flavors are produced by the rolldown environment builds.
+`extra` flavors are produced by the `vp pack` matrix in `vite.config.ts`.
 
 - Published on GitHub: yes (has `.git`)
 - Default branch: `master`
@@ -42,7 +42,9 @@ default build (`transformFunctions` is the bundled default); `base` and
   `src/` module (`declare module "kute.js/src/…"` blocks).
 - `types/more/types.d.ts`: shared option/prop types (`tweenOptions`,
   `tweenProps`, easing options, curve specs).
-- `rolldown.config.js`: multi-target bundle builds (flavor × format × min).
+- `vite.config.ts`: `vp pack` matrix for every bundle (flavor × format ×
+  min, same output filenames as the retired rolldown builds), plus
+  fmt/lint configuration.
 - `dist/`: tracked generated bundles — never edit by hand.
 - `docs/`: demo site (one page per component, `docs/src/` bundles,
   `docs/assets/` demo copies and vendor files such as prism).
@@ -55,9 +57,8 @@ default build (`transformFunctions` is the bundled default); `base` and
 | Install deps               | `vp install`                                   |
 | Format + lint + type check | `vp check`                                     |
 | Auto-fix checks            | `vp check --fix`                               |
-| Build all bundles          | `pnpm build` (rolldown: `dist/` + `docs/src/`) |
-| Build declarations         | `pnpm build:ts` (`tsc -d`)                     |
-| Format (legacy)            | `pnpm format` (`deno fmt src docs/*html`)      |
+| Build all bundles          | `vp pack` (via `pnpm build`: `dist/` + `docs/src/`) |
+| Benchmark hot paths        | `vpx bench/interpolation.mjs`                  |
 
 There is **no test suite** (`pnpm test` is a placeholder that exits 1).
 Validation is `vp check` plus a successful `pnpm build`, and manually
@@ -85,22 +86,21 @@ loading the demo pages in `docs/`.
 
 ## Known issues
 
-- `vp check` currently fails in `types/`: `types/kute.d.ts` deep-imports
-  `svg-path-commander/src/…` (16 sites) and self-imports
-  `import("kute.js/types")` (21 sites), and `types/more/types.d.ts` imports
-  the old `cubic-bezier-easing` name and uses the `SVGPathCommander`
-  namespace unimported. Installed `svg-path-commander@2.4.3` only exposes
-  `.` and `./util`; its public types are `PathArray` / `CurveArray` /
-  `CSegment` / `MSegment` and the default `SVGPathCommander` class statics.
-  Fix direction: rewrite those references against the public APIs (and
-  `@thednp/bezier-easing` for `CubicBezier`) — do not add tsconfig paths
-  into sibling repos.
-- `vite.config.ts` has no fmt/lint `ignorePatterns` yet, so generated files
-  (`dist/**`, `docs/**` bundles and vendor copies) dominate lint output.
-  Add ignores there (fleet pattern: `dist/**`, `docs/**`) instead of
-  editing generated files.
-- README dependency badges are stale (svg-path-commander / bezier-easing /
-  typescript shield versions lag `package.json` ranges).
+Resolved by the 3.0 Phase 0 foundation (`experiments/PLAN-3.0.md`):
+
+- `types/` now references only public APIs: `svg-path-commander` root types
+  (`PathArray` / `CurveArray` / `CSegment` / `MSegment`) and class statics
+  for the former deep imports, `@thednp/bezier-easing` for `CubicBezier`,
+  and relative `./more/types` for the former `kute.js/types` self-imports.
+  Phantom re-exports (`clonePath`, `segmentCubicFactory`) were dropped.
+  Do not reintroduce deep `src/…` imports into sibling packages or tsconfig
+  paths pointing at them.
+- `vite.config.ts` fmt/lint ignore generated trees (`dist/**`, `docs/**`,
+  `experiments/**`); do not hand-edit generated bundles to appease lint.
+- `vp check` is clean (0 errors, 0 warnings) as of Phase 0. Remaining
+  silenced warnings are deliberate: `progressBar` dual-`this` dispatch
+  (`typescript/unbound-method`, documented in the class JSDoc) and
+  diagnostic-message coercions (`typescript/no-base-to-string`).
 
 ## Publish Check
 

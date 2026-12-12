@@ -30,8 +30,7 @@ radiusProps.forEach((tweenProp) => {
  * @returns {string} the property computed style
  */
 export function getRadius(tweenProp) {
-  return getStyleForProperty(this.element, tweenProp) ||
-    defaultValues[tweenProp];
+  return getStyleForProperty(this.element, tweenProp) || defaultValues[tweenProp];
 }
 
 /**

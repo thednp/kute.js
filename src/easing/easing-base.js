@@ -19,11 +19,9 @@ const Easing = {
     return t * t * t + 1;
   },
   /** @type {KUTE.easingFunction} */
-  easingCubicInOut: (
-    t,
-  ) => (t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1),
+  easingCubicInOut: (t) => (t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1),
   /** @type {KUTE.easingFunction} */
-  easingCircularIn: (t) => -(Math.sqrt(1 - (t * t)) - 1),
+  easingCircularIn: (t) => -(Math.sqrt(1 - t * t) - 1),
   /** @type {KUTE.easingFunction} */
   easingCircularOut: (t0) => {
     const t = t0 - 1;

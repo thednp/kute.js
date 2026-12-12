@@ -8,5 +8,5 @@
  */
 export default function scale(a, b, v) {
   // eslint-disable-next-line no-bitwise
-  return `scale(${((a + (b - a) * v) * 1000 >> 0) / 1000})`;
+  return `scale(${(((a + (b - a) * v) * 1000) >> 0) / 1000})`;
 }

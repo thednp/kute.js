@@ -16,10 +16,10 @@ export function onStartClip(tweenProp) {
         const c2 = b[h].v;
         const cu = b[h].u || "px";
         // eslint-disable-next-line no-bitwise -- impossible to satisfy
-        cl[h] = ((numbers(c1, c2, v) * 100 >> 0) / 100) + cu;
+        cl[h] = ((numbers(c1, c2, v) * 100) >> 0) / 100 + cu;
       }
       // eslint-disable-next-line no-param-reassign -- impossible to satisfy
-      elem.style.clip = `rect(${cl})`;
+      elem.style.clip = `rect(${String(cl)})`;
     };
   }
 }

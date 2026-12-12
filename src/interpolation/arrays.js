@@ -11,7 +11,7 @@ export default function arrays(a, b, v) {
   const { length } = b;
   for (let i = 0; i < length; i += 1) {
     // eslint-disable-next-line no-bitwise
-    result[i] = ((a[i] + (b[i] - a[i]) * v) * 1000 >> 0) / 1000;
+    result[i] = (((a[i] + (b[i] - a[i]) * v) * 1000) >> 0) / 1000;
   }
   return result;
 }

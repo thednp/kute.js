@@ -11,8 +11,7 @@ import { boxModelOnStart } from "./boxModelBase";
  * @returns {string} computed style for property
  */
 function getBoxModel(tweenProp) {
-  return getStyleForProperty(this.element, tweenProp) ||
-    defaultValues[tweenProp];
+  return getStyleForProperty(this.element, tweenProp) || defaultValues[tweenProp];
 }
 
 /**
@@ -24,9 +23,7 @@ function getBoxModel(tweenProp) {
 function prepareBoxModel(tweenProp, value) {
   const boxValue = trueDimension(value);
   const offsetProp = tweenProp === "height" ? "offsetHeight" : "offsetWidth";
-  return boxValue.u === "%"
-    ? (boxValue.v * this.element[offsetProp]) / 100
-    : boxValue.v;
+  return boxValue.u === "%" ? (boxValue.v * this.element[offsetProp]) / 100 : boxValue.v;
 }
 
 // Component Base Props

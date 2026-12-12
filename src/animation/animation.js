@@ -43,7 +43,8 @@ export default class Animation {
     };
     const Category = Component.category;
     const Property = Component.property;
-    const Length = (Component.properties && Component.properties.length) ||
+    const Length =
+      (Component.properties && Component.properties.length) ||
       (Component.subProperties && Component.subProperties.length);
 
     // single property
@@ -59,11 +60,12 @@ export default class Animation {
     // {category,subProperties,defaultvalues,defaultOptions,Interpolate,functions}
 
     // set supported category/property
-    supportedProperties[ComponentName] = Component.properties ||
-      Component.subProperties || Component.property;
+    supportedProperties[ComponentName] =
+      Component.properties || Component.subProperties || Component.property;
 
     // set defaultValues
-    if ("defaultValue" in Component) { // value 0 will invalidate
+    if ("defaultValue" in Component) {
+      // value 0 will invalidate
       defaultValues[Property] = Component.defaultValue;
 
       // minimal info
@@ -74,9 +76,7 @@ export default class Animation {
       });
 
       // minimal info
-      this.supports = `${Length || Property} ${
-        Property || Category
-      } properties`;
+      this.supports = `${Length || Property} ${Property || Category} properties`;
     }
 
     // set additional options
@@ -91,7 +91,7 @@ export default class Animation {
     if (Component.functions) {
       Object.keys(Functions).forEach((fn) => {
         if (fn in Component.functions) {
-          if (typeof (Component.functions[fn]) === "function") {
+          if (typeof Component.functions[fn] === "function") {
             // if (!Functions[fn][ Category||Property ]) {
             //   Functions[fn][ Category||Property ] = Component.functions[fn];
             // }
@@ -99,8 +99,7 @@ export default class Animation {
               Functions[fn][ComponentName] = {};
             }
             if (!Functions[fn][ComponentName][Category || Property]) {
-              Functions[fn][ComponentName][Category || Property] =
-                Component.functions[fn];
+              Functions[fn][ComponentName][Category || Property] = Component.functions[fn];
             }
           } else {
             Object.keys(Component.functions[fn]).forEach((ofn) => {
@@ -109,8 +108,7 @@ export default class Animation {
                 Functions[fn][ComponentName] = {};
               }
               if (!Functions[fn][ComponentName][ofn]) {
-                Functions[fn][ComponentName][ofn] =
-                  Component.functions[fn][ofn];
+                Functions[fn][ComponentName][ofn] = Component.functions[fn][ofn];
               }
             });
           }
@@ -126,7 +124,7 @@ export default class Animation {
           Interpolate[fni] = compIntObj;
         } else {
           Object.keys(compIntObj).forEach((sfn) => {
-            if (typeof (compIntObj[sfn]) === "function" && !Interpolate[fni]) {
+            if (typeof compIntObj[sfn] === "function" && !Interpolate[fni]) {
               Interpolate[fni] = compIntObj[sfn];
             }
           });

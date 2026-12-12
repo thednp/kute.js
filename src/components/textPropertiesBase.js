@@ -2,12 +2,7 @@ import KEC from "../objects/kute";
 import units from "../interpolation/units";
 
 // Component Properties
-const textProperties = [
-  "fontSize",
-  "lineHeight",
-  "letterSpacing",
-  "wordSpacing",
-];
+const textProperties = ["fontSize", "lineHeight", "letterSpacing", "wordSpacing"];
 const textOnStart = {};
 
 /**

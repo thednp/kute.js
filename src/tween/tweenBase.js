@@ -46,9 +46,8 @@ export default class TweenBase {
     this._resetStart = options.resetStart || 0;
     // you can only set a core easing function as default
     /** @type {KUTE.easingOption} */
-    this._easing = typeof (options.easing) === "function"
-      ? options.easing
-      : connect.processEasing(options.easing);
+    this._easing =
+      typeof options.easing === "function" ? options.easing : connect.processEasing(options.easing);
     /** @type {number} */
     this._duration = options.duration || defaultOptions.duration; // duration option | default
     /** @type {number} */
@@ -169,7 +168,7 @@ export default class TweenBase {
     if (T < this._startTime && this.playing) return true;
 
     elapsed = (T - this._startTime) / this._duration;
-    elapsed = (this._duration === 0 || elapsed > 1) ? 1 : elapsed;
+    elapsed = this._duration === 0 || elapsed > 1 ? 1 : elapsed;
 
     // calculate progress
     const progress = this._easing(elapsed);

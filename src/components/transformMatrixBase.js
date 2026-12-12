@@ -22,9 +22,7 @@ export const onStartTransform = {
         const tObject = {};
 
         Object.keys(b).forEach((p) => {
-          tObject[p] = p === "perspective"
-            ? numbers(a[p], b[p], v)
-            : arrays(a[p], b[p], v);
+          tObject[p] = p === "perspective" ? numbers(a[p], b[p], v) : arrays(a[p], b[p], v);
         });
 
         // set perspective
@@ -32,20 +30,12 @@ export const onStartTransform = {
 
         // set translate
         matrix = tObject.translate3d
-          ? matrix.translate(
-            tObject.translate3d[0],
-            tObject.translate3d[1],
-            tObject.translate3d[2],
-          )
+          ? matrix.translate(tObject.translate3d[0], tObject.translate3d[1], tObject.translate3d[2])
           : matrix;
 
         // set rotation
         matrix = tObject.rotate3d
-          ? matrix.rotate(
-            tObject.rotate3d[0],
-            tObject.rotate3d[1],
-            tObject.rotate3d[2],
-          )
+          ? matrix.rotate(tObject.rotate3d[0], tObject.rotate3d[1], tObject.rotate3d[2])
           : matrix;
 
         // set skew
@@ -56,11 +46,7 @@ export const onStartTransform = {
 
         // set scale
         matrix = tObject.scale3d
-          ? matrix.scale(
-            tObject.scale3d[0],
-            tObject.scale3d[1],
-            tObject.scale3d[2],
-          )
+          ? matrix.scale(tObject.scale3d[0], tObject.scale3d[1], tObject.scale3d[2])
           : matrix;
 
         // set element style

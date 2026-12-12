@@ -4,9 +4,7 @@ import defaultOptions from "../objects/defaultOptions";
 
 // Component Values
 const lowerCaseAlpha = String("abcdefghijklmnopqrstuvwxyz").split(""); // lowercase
-const upperCaseAlpha = String("abcdefghijklmnopqrstuvwxyz").toUpperCase().split(
-  "",
-); // uppercase
+const upperCaseAlpha = String("abcdefghijklmnopqrstuvwxyz").toUpperCase().split(""); // uppercase
 const nonAlpha = String("~!@#$%^&*()_+{}[];'<>,./?=-").split(""); // symbols
 const numeric = String("0123456789").split(""); // numeric
 const alphaNumeric = lowerCaseAlpha.concat(upperCaseAlpha, numeric); // alpha numeric
@@ -52,33 +50,27 @@ export const onStartWrite = {
         const pointer = charsets[(Math.random() * charsets.length) >> 0];
 
         if (a === " ") {
-          endText = firstLetterB
-            .substring(
-              Math.min(v * firstLetterB.length, firstLetterB.length) >> 0,
-              0,
-            );
-          elem.innerHTML = v < 1 ? (endText + pointer) : finalText;
+          endText = firstLetterB.substring(
+            Math.min(v * firstLetterB.length, firstLetterB.length) >> 0,
+            0,
+          );
+          elem.innerHTML = v < 1 ? endText + pointer : finalText;
         } else if (b === " ") {
-          initialText = firstLetterA
-            .substring(
-              0,
-              Math.min((1 - v) * firstLetterA.length, firstLetterA.length) >> 0,
-            );
-          elem.innerHTML = v < 1 ? (initialText + pointer) : finalText;
+          initialText = firstLetterA.substring(
+            0,
+            Math.min((1 - v) * firstLetterA.length, firstLetterA.length) >> 0,
+          );
+          elem.innerHTML = v < 1 ? initialText + pointer : finalText;
         } else {
-          initialText = firstLetterA
-            .substring(
-              firstLetterA.length,
-              Math.min(v * firstLetterA.length, firstLetterA.length) >> 0,
-            );
-          endText = firstLetterB
-            .substring(
-              0,
-              Math.min(v * firstLetterB.length, firstLetterB.length) >> 0,
-            );
-          elem.innerHTML = v < 1
-            ? (endText + pointer + initialText)
-            : finalText;
+          initialText = firstLetterA.substring(
+            firstLetterA.length,
+            Math.min(v * firstLetterA.length, firstLetterA.length) >> 0,
+          );
+          endText = firstLetterB.substring(
+            0,
+            Math.min(v * firstLetterB.length, firstLetterB.length) >> 0,
+          );
+          elem.innerHTML = v < 1 ? endText + pointer + initialText : finalText;
         }
         /* eslint-enable */
       };
@@ -91,7 +83,8 @@ export const onStartWrite = {
    * @param {string} tweenProp the property name
    */
   number(tweenProp) {
-    if (tweenProp in this.valuesEnd && !KEC[tweenProp]) { // numbers can be 0
+    if (tweenProp in this.valuesEnd && !KEC[tweenProp]) {
+      // numbers can be 0
       KEC[tweenProp] = (elem, a, b, v) => {
         /* eslint-disable */
         elem.innerHTML = numbers(a, b, v) >> 0;

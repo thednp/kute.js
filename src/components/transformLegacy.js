@@ -25,9 +25,7 @@ import supportTransform from "../util/supportLegacyTransform";
  */
 function getLegacyTransform(tweenProperty /* , value */) {
   const currentStyle = getInlineStyleLegacy(this.element);
-  return currentStyle[tweenProperty]
-    ? currentStyle[tweenProperty]
-    : defaultValues[tweenProperty];
+  return currentStyle[tweenProperty] ? currentStyle[tweenProperty] : defaultValues[tweenProperty];
 }
 
 /**
@@ -45,18 +43,17 @@ function prepareLegacyTransform(/* prop */ _, obj) {
   const arrayFunctions = ["translate3d", "translate", "rotate3d", "skew"];
 
   Object.keys(obj).forEach((x) => {
-    const pv = typeof (obj[x]) === "object" && obj[x].length
-      ? obj[x].map((v) => parseInt(v, 10))
-      : parseInt(obj[x], 10);
+    const pv =
+      typeof obj[x] === "object" && obj[x].length
+        ? obj[x].map((v) => parseInt(v, 10))
+        : parseInt(obj[x], 10);
 
     if (arrayFunctions.includes(x)) {
       if (support3DTransform) {
         if (x === "translate3d" || x === "rotate3d") {
           transformObject[x] = pv;
         } else if (x === "translate") {
-          transformObject.translate3d = pv.length
-            ? pv.concat(0)
-            : [pv || 0, 0, 0];
+          transformObject.translate3d = pv.length ? pv.concat(0) : [pv || 0, 0, 0];
         } else if (x === "rotate") {
           transformObject.rotate3d = [0, 0, pv || 0];
         } else if (x === "skew") {
@@ -76,9 +73,7 @@ function prepareLegacyTransform(/* prop */ _, obj) {
     } else if (/[XYZ]/.test(x)) {
       const fn = x.replace(/[XYZ]/, "");
       const fnId = fn === "skew" || !support3DTransform ? fn : `${fn}3d`;
-      const fnLen = fn === "skew" || (!support3DTransform && fn === "translate")
-        ? 2
-        : 3;
+      const fnLen = fn === "skew" || (!support3DTransform && fn === "translate") ? 2 : 3;
       let fnArray = [];
 
       if (fn === "translate") {
@@ -91,22 +86,20 @@ function prepareLegacyTransform(/* prop */ _, obj) {
 
       for (let fnIndex = 0; fnIndex < fnLen; fnIndex += 1) {
         const fnAxis = prepAxis[fnIndex];
-        fnArray[fnIndex] = (`${fn}${fnAxis}` in obj)
-          ? parseInt(obj[`${fn}${fnAxis}`], 10)
-          : 0;
+        fnArray[fnIndex] = `${fn}${fnAxis}` in obj ? parseInt(obj[`${fn}${fnAxis}`], 10) : 0;
       }
 
       if (support3DTransform) {
         transformObject[fnId] = fnArray;
       } else {
-        transformObject[fnId] = fn === "rotate"
-          ? (fnArray[2] || fnArray[1] || fnArray[0])
-          : fnArray;
+        transformObject[fnId] = fn === "rotate" ? fnArray[2] || fnArray[1] || fnArray[0] : fnArray;
       }
-    } else if (x === "rotate") { // 2d rotate
+    } else if (x === "rotate") {
+      // 2d rotate
       const pType = support3DTransform ? "rotate3d" : "rotate";
       transformObject[pType] = support3DTransform ? [0, 0, pv] : pv;
-    } else { // scale | perspective
+    } else {
+      // scale | perspective
       transformObject[x] = x === "scale" ? parseFloat(obj[x]) : pv;
     }
   });
@@ -121,12 +114,8 @@ function prepareLegacyTransform(/* prop */ _, obj) {
 function crossCheckLegacyTransform(tweenProp) {
   if (this.valuesEnd[tweenProp]) {
     if (this.valuesEnd[tweenProp] && support3DTransform) {
-      if (
-        this.valuesEnd[tweenProp].perspective &&
-        !this.valuesStart[tweenProp].perspective
-      ) {
-        this.valuesStart[tweenProp].perspective =
-          this.valuesEnd[tweenProp].perspective;
+      if (this.valuesEnd[tweenProp].perspective && !this.valuesStart[tweenProp].perspective) {
+        this.valuesStart[tweenProp].perspective = this.valuesEnd[tweenProp].perspective;
       }
     }
   }

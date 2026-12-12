@@ -18,12 +18,12 @@ import {
  */
 function getScroll() {
   this.element =
-    ("scroll" in this.valuesEnd) && (!this.element || this.element === window)
+    "scroll" in this.valuesEnd && (!this.element || this.element === window)
       ? scrollContainer
       : this.element;
 
   return this.element === scrollContainer
-    ? (globalThis.pageYOffset || scrollContainer.scrollTop)
+    ? globalThis.pageYOffset || scrollContainer.scrollTop
     : this.element.scrollTop;
 }
 

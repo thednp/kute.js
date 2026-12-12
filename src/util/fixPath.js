@@ -1,6 +1,8 @@
 // src/morph/fixPath.ts
 // import type { PathArray } from "../types";
-import { normalizePath, parsePathString } from "svg-path-commander";
+import SVGPathCommander from "svg-path-commander";
+
+const { normalizePath, parsePathString } = SVGPathCommander;
 
 /**
  * @typedef {import("svg-path-commander").PathArray} PathArray

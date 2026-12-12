@@ -19,10 +19,7 @@ export function onStartSVGMorph(tweenProp) {
       const path1 = a.polygon;
       const path2 = b.polygon;
       const len = path2.length;
-      elem.setAttribute(
-        "d",
-        v === 1 ? b.original : `M${coords(path1, path2, len, v).join("L")}Z`,
-      );
+      elem.setAttribute("d", v === 1 ? b.original : `M${coords(path1, path2, len, v).join("L")}Z`);
     };
   }
 }

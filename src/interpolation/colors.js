@@ -18,7 +18,7 @@ export default function colors(a, b, v) {
     if (c !== "a") {
       _c[c] = numbers(a[c], b[c], v) >> 0 || 0; // eslint-disable-line no-bitwise
     } else if (a[c] && b[c]) {
-      _c[c] = (numbers(a[c], b[c], v) * 100 >> 0) / 100; // eslint-disable-line no-bitwise
+      _c[c] = ((numbers(a[c], b[c], v) * 100) >> 0) / 100; // eslint-disable-line no-bitwise
     }
   });
 

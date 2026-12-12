@@ -30,12 +30,13 @@ export { Ticker };
 
 // stop requesting animation frame
 export function stop() {
-  setTimeout(() => { // re-added for #81
+  setTimeout(() => {
+    // re-added for #81
     if (!Tweens.length && Tick) {
       cancelAnimationFrame(Tick);
       Tick = null;
       Object.keys(onStart).forEach((obj) => {
-        if (typeof (onStart[obj]) === "function") {
+        if (typeof onStart[obj] === "function") {
           if (KEC[obj]) delete KEC[obj];
         } else {
           Object.keys(onStart[obj]).forEach((prop) => {

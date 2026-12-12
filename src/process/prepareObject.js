@@ -10,7 +10,8 @@ import defaultValues from "../objects/defaultValues";
  * @param {Element} obj the values start/end object
  * @param {string} fn toggles between the two
  */
-export default function prepareObject(obj, fn) { // this, props object, type: start/end
+export default function prepareObject(obj, fn) {
+  // this, props object, type: start/end
   const propertiesObject = fn === "start" ? this.valuesStart : this.valuesEnd;
 
   Object.keys(prepareProperty).forEach((component) => {
@@ -23,12 +24,16 @@ export default function prepareObject(obj, fn) { // this, props object, type: st
       Object.keys(obj).forEach((tweenProp) => {
         // scroll, opacity, other components
         if (defaultValues[tweenProp] && prepareComponent[tweenProp]) {
-          propertiesObject[tweenProp] = prepareComponent[tweenProp]
-            .call(this, tweenProp, obj[tweenProp]);
+          propertiesObject[tweenProp] = prepareComponent[tweenProp].call(
+            this,
+            tweenProp,
+            obj[tweenProp],
+          );
 
           // transform
         } else if (
-          !defaultValues[tweenCategory] && tweenCategory === "transform" &&
+          !defaultValues[tweenCategory] &&
+          tweenCategory === "transform" &&
           supportComponent.includes(tweenProp)
         ) {
           transformObject[tweenProp] = obj[tweenProp];
@@ -40,17 +45,24 @@ export default function prepareObject(obj, fn) { // this, props object, type: st
           // colors, boxModel, category
         } else if (
           !defaultValues[tweenCategory] &&
-          supportComponent && supportComponent.includes(tweenProp)
+          supportComponent &&
+          supportComponent.includes(tweenProp)
         ) {
-          propertiesObject[tweenProp] = prepareComponent[tweenCategory]
-            .call(this, tweenProp, obj[tweenProp]);
+          propertiesObject[tweenProp] = prepareComponent[tweenCategory].call(
+            this,
+            tweenProp,
+            obj[tweenProp],
+          );
         }
       });
 
       // we filter out older browsers by checking Object.keys
       if (Object.keys(transformObject).length) {
-        propertiesObject[tweenCategory] = prepareComponent[tweenCategory]
-          .call(this, tweenCategory, transformObject);
+        propertiesObject[tweenCategory] = prepareComponent[tweenCategory].call(
+          this,
+          tweenCategory,
+          transformObject,
+        );
       }
     });
   });

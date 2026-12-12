@@ -28,7 +28,8 @@ function prepareBgPos(/* prop, */ _, value) {
     return [!Number.isNaN(x * 1) ? x : 50, !Number.isNaN(y * 1) ? y : 50];
   }
 
-  let posxy = value.replace(/top|left/g, 0)
+  let posxy = value
+    .replace(/top|left/g, 0)
     .replace(/right|bottom/g, 100)
     .replace(/center|middle/g, 50);
 

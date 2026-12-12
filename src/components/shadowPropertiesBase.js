@@ -19,13 +19,11 @@ export function onStartShadow(tweenProp) {
       const sl = tweenProp === "textShadow" ? 3 : 4;
       const colA = sl === 3 ? a[3] : a[4];
       const colB = sl === 3 ? b[3] : b[4];
-      const inset = (a[5] && a[5] !== "none") || (b[5] && b[5] !== "none")
-        ? " inset"
-        : false;
+      const inset = (a[5] && a[5] !== "none") || (b[5] && b[5] !== "none") ? " inset" : false;
 
       for (let i = 0; i < sl; i += 1) {
         /* eslint no-bitwise: ["error", { "allow": [">>"] }] */
-        params.push(((numbers(a[i], b[i], v) * 1000 >> 0) / 1000) + unit);
+        params.push(((numbers(a[i], b[i], v) * 1000) >> 0) / 1000 + unit);
       }
       // the final piece of the puzzle, the DOM update
       // eslint-disable-next-line no-param-reassign -- impossible to satisfy

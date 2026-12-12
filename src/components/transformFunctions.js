@@ -20,9 +20,7 @@ import { onStartTransform } from "./transformFunctionsBase";
  */
 function getTransform(tweenProp /* , value */) {
   const currentStyle = getInlineStyle(this.element);
-  return currentStyle[tweenProp]
-    ? currentStyle[tweenProp]
-    : defaultValues[tweenProp];
+  return currentStyle[tweenProp] ? currentStyle[tweenProp] : defaultValues[tweenProp];
 }
 
 /**
@@ -40,22 +38,22 @@ function prepareTransform(/* prop, */ _, obj) {
   const arrayFunctions = ["translate3d", "translate", "rotate3d", "skew"];
 
   Object.keys(obj).forEach((x) => {
-    const pv = typeof obj[x] === "object" && obj[x].length
-      ? obj[x].map((v) => parseInt(v, 10))
-      : parseInt(obj[x], 10);
+    const pv =
+      typeof obj[x] === "object" && obj[x].length
+        ? obj[x].map((v) => parseInt(v, 10))
+        : parseInt(obj[x], 10);
 
     if (arrayFunctions.includes(x)) {
       const propId = x === "translate" || x === "rotate" ? `${x}3d` : x;
 
       if (x === "skew") {
-        transformObject[propId] = pv.length
-          ? [pv[0] || 0, pv[1] || 0]
-          : [pv || 0, 0];
+        transformObject[propId] = pv.length ? [pv[0] || 0, pv[1] || 0] : [pv || 0, 0];
       } else if (x === "translate") {
         transformObject[propId] = pv.length
           ? [pv[0] || 0, pv[1] || 0, pv[2] || 0]
           : [pv || 0, 0, 0];
-      } else { // translate3d | rotate3d
+      } else {
+        // translate3d | rotate3d
         transformObject[propId] = [pv[0] || 0, pv[1] || 0, pv[2] || 0];
       }
     } else if (/[XYZ]/.test(x)) {
@@ -74,14 +72,14 @@ function prepareTransform(/* prop, */ _, obj) {
 
       for (let fnIndex = 0; fnIndex < fnLen; fnIndex += 1) {
         const fnAxis = prepAxis[fnIndex];
-        fnArray[fnIndex] = (`${fn}${fnAxis}` in obj)
-          ? parseInt(obj[`${fn}${fnAxis}`], 10)
-          : 0;
+        fnArray[fnIndex] = `${fn}${fnAxis}` in obj ? parseInt(obj[`${fn}${fnAxis}`], 10) : 0;
       }
       transformObject[fnId] = fnArray;
-    } else if (x === "rotate") { //  rotate
+    } else if (x === "rotate") {
+      //  rotate
       transformObject.rotate3d = [0, 0, pv];
-    } else { // scale | perspective
+    } else {
+      // scale | perspective
       transformObject[x] = x === "scale" ? parseFloat(obj[x]) : pv;
     }
   });
@@ -96,12 +94,8 @@ function prepareTransform(/* prop, */ _, obj) {
 function crossCheckTransform(tweenProp) {
   if (this.valuesEnd[tweenProp]) {
     if (this.valuesEnd[tweenProp]) {
-      if (
-        this.valuesEnd[tweenProp].perspective &&
-        !this.valuesStart[tweenProp].perspective
-      ) {
-        this.valuesStart[tweenProp].perspective =
-          this.valuesEnd[tweenProp].perspective;
+      if (this.valuesEnd[tweenProp].perspective && !this.valuesStart[tweenProp].perspective) {
+        this.valuesStart[tweenProp].perspective = this.valuesEnd[tweenProp].perspective;
       }
     }
   }

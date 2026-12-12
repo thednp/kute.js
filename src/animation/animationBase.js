@@ -31,8 +31,8 @@ export default class AnimationBase {
     this._ = 0;
 
     // set supported category/property
-    supportedProperties[ComponentName] = Component.properties ||
-      Component.subProperties || Component.property;
+    supportedProperties[ComponentName] =
+      Component.properties || Component.subProperties || Component.property;
 
     // set additional options
     if (Component.defaultOptions) {
@@ -46,7 +46,7 @@ export default class AnimationBase {
     if (Component.functions) {
       Object.keys(Functions).forEach((fn) => {
         if (fn in Component.functions) {
-          if (typeof (Component.functions[fn]) === "function") {
+          if (typeof Component.functions[fn] === "function") {
             // if (!Functions[fn][ Category||Property ]) {
             //   Functions[fn][ Category||Property ] = Component.functions[fn];
             // }
@@ -54,8 +54,7 @@ export default class AnimationBase {
               Functions[fn][ComponentName] = {};
             }
             if (!Functions[fn][ComponentName][Category || Property]) {
-              Functions[fn][ComponentName][Category || Property] =
-                Component.functions[fn];
+              Functions[fn][ComponentName][Category || Property] = Component.functions[fn];
             }
           } else {
             Object.keys(Component.functions[fn]).forEach((ofn) => {
@@ -64,8 +63,7 @@ export default class AnimationBase {
                 Functions[fn][ComponentName] = {};
               }
               if (!Functions[fn][ComponentName][ofn]) {
-                Functions[fn][ComponentName][ofn] =
-                  Component.functions[fn][ofn];
+                Functions[fn][ComponentName][ofn] = Component.functions[fn][ofn];
               }
             });
           }
@@ -81,7 +79,7 @@ export default class AnimationBase {
           Interpolate[fni] = compIntObj;
         } else {
           Object.keys(compIntObj).forEach((sfn) => {
-            if (typeof (compIntObj[sfn]) === "function" && !Interpolate[fni]) {
+            if (typeof compIntObj[sfn] === "function" && !Interpolate[fni]) {
               Interpolate[fni] = compIntObj[sfn];
             }
           });

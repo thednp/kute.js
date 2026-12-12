@@ -48,14 +48,12 @@ export function svgTransformOnStart(tweenProp) {
       l.setAttribute(
         "transform",
         (x || y
-          ? (`translate(${(x * 1000 >> 0) / 1000}${
-            y ? (`,${(y * 1000 >> 0) / 1000}`) : ""
-          })`)
+          ? `translate(${((x * 1000) >> 0) / 1000}${y ? `,${((y * 1000) >> 0) / 1000}` : ""})`
           : "") +
-          (rotate ? `rotate(${(rotate * 1000 >> 0) / 1000})` : "") +
-          (skewX ? `skewX(${(skewX * 1000 >> 0) / 1000})` : "") +
-          (skewY ? `skewY(${(skewY * 1000 >> 0) / 1000})` : "") +
-          (scale !== 1 ? `scale(${(scale * 1000 >> 0) / 1000})` : ""),
+          (rotate ? `rotate(${((rotate * 1000) >> 0) / 1000})` : "") +
+          (skewX ? `skewX(${((skewX * 1000) >> 0) / 1000})` : "") +
+          (skewY ? `skewY(${((skewY * 1000) >> 0) / 1000})` : "") +
+          (scale !== 1 ? `scale(${((scale * 1000) >> 0) / 1000})` : ""),
       );
     };
   }

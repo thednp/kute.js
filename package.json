@@ -1,76 +1,70 @@
 {
   "name": "kute.js",
   "version": "2.2.6",
-  "author": "thednp",
-  "license": "MIT",
   "description": "JavaScript animation engine",
+  "keywords": [
+    "animation",
+    "animation engine",
+    "css3 transform",
+    "javascript animation",
+    "javascript animation engine",
+    "kute.js",
+    "matrix transform",
+    "native javascript",
+    "svg morph",
+    "svg transform",
+    "tweening engine"
+  ],
   "homepage": "http://thednp.github.io/kute.js",
-  "type": "module",
-  "main": "dist/kute.min.js",
-  "module": "dist/kute.esm.js",
-  "jsnext": "src/index.js",
-  "types": "types/index.d.ts",
+  "bugs": {
+    "url": "https://github.com/thednp/kute.js/issues"
+  },
+  "license": "MIT",
+  "author": "thednp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thednp/kute.js.git"
+  },
   "files": [
     "dist",
     "types",
     "src",
     "package.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "AGENTS.md",
+    "llms.txt"
   ],
+  "type": "module",
+  "main": "dist/kute.min.js",
+  "module": "dist/kute.esm.js",
+  "types": "types/index.d.ts",
   "scripts": {
+    "prepare": "vp config",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "help": "rolldown --help",
-    "build": "pnpm lint:js && pnpm run \"/^(copy-build|build-.*)$/\"",
-    "custom": "rolldown -c --environment",
-    "format": "deno fmt src docs/*html",
-    "fix:js": "deno lint src --fix",
-    "lint:js": "deno lint src",
-    "copy-build": "rolldown --environment OUTPUTFILE:docs/src/kute.min.js,DIST:standard,MIN:true,FORMAT:umd -c",
-    "build-standard": "rolldown --environment DIST:standard,MIN:false,FORMAT:umd -c",
-    "build:ts": "tsc -d",
-    "build-standard-min": "rolldown --environment DIST:standard,MIN:true,FORMAT:umd -c",
-    "build-standard-esm": "rolldown --environment DIST:standard,MIN:false,FORMAT:esm -c",
-    "build-standard-esm-min": "rolldown --environment DIST:standard,MIN:true,FORMAT:esm -c",
-    "build-base": "rolldown --environment OUTPUTFILE:docs/src/kute-base.js,DIST:base,MIN:false,FORMAT:umd -c",
-    "build-base-min": "rolldown --environment OUTPUTFILE:docs/src/kute-base.min.js,DIST:base,MIN:true,FORMAT:umd -c",
-    "build-extra": "rolldown --environment OUTPUTFILE:docs/src/kute-extra.js,DIST:extra,MIN:false,FORMAT:umd -c",
-    "build-extra-min": "rolldown --environment OUTPUTFILE:docs/src/kute-extra.min.js,DIST:extra,MIN:true,FORMAT:umd -c",
-    "prepublishOnly": "pnpm update --latest && pnpm build"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/thednp/kute.js.git"
-  },
-  "keywords": [
-    "kute.js",
-    "svg morph",
-    "svg transform",
-    "css3 transform",
-    "matrix transform",
-    "tweening engine",
-    "animation engine",
-    "javascript animation engine",
-    "javascript animation",
-    "animation",
-    "native javascript"
-  ],
-  "bugs": {
-    "url": "https://github.com/thednp/kute.js/issues"
+    "format": "vp fmt src",
+    "lint": "vp check",
+    "lint:ts": "vp lint src",
+    "fix:ts": "vp lint src --fix",
+    "check:ts": "tsc --noEmit",
+    "build": "vp pack",
+    "prepublishOnly": "vp up --latest && vpr build && vp check --fix"
   },
   "dependencies": {
-    "@thednp/bezier-easing": "^1.0.14",
-    "@thednp/shorty": "^2.0.14",
+    "@thednp/bezier-easing": "^1.1.0",
+    "@thednp/shorty": "^2.1.2",
     "minifill": "^0.0.17",
-    "svg-path-commander": "^2.1.11"
+    "svg-path-commander": "^2.4.3"
   },
   "devDependencies": {
-    "rolldown": "1.0.0-rc.12",
-    "typescript": "^6.0.2"
+    "@types/node": "^26.6.12",
+    "typescript": "7.1.0-beta",
+    "vite-plus": "catalog:"
   },
-  "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=16",
     "pnpm": ">=8.6.0"
-  }
+  },
+  "packageManager": "pnpm@10.33.0",
+  "jsnext": "src/index.js"
 }

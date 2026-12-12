@@ -37,8 +37,8 @@ export function getAttr(/* tweenProp, */ _, value) {
     const attribute = replaceUppercase(attr).replace(/_+[a-z]+/, "");
     const currentValue = this.element.getAttribute(attribute);
     attrStartValues[attribute] = svgColors.includes(attribute)
-      ? (currentValue || "rgba(0,0,0,0)")
-      : (currentValue || (/opacity/i.test(attr) ? 1 : 0));
+      ? currentValue || "rgba(0,0,0,0)"
+      : currentValue || (/opacity/i.test(attr) ? 1 : 0);
   });
 
   return attrStartValues;
@@ -50,71 +50,58 @@ export function getAttr(/* tweenProp, */ _, value) {
  * @param {string} attrObj the property value
  * @returns {number} the property tween object
  */
-export function prepareAttr(tweenProp, attrObj) { // attr (string),attrObj (object)
+export function prepareAttr(tweenProp, attrObj) {
+  // attr (string),attrObj (object)
   const attributesObject = {};
 
   Object.keys(attrObj).forEach((p) => {
     const prop = replaceUppercase(p);
     const regex = /(%|[a-z]+)$/;
-    const currentValue = this.element.getAttribute(
-      prop.replace(/_+[a-z]+/, ""),
-    );
+    const currentValue = this.element.getAttribute(prop.replace(/_+[a-z]+/, ""));
 
     if (!svgColors.includes(prop)) {
       // attributes set with unit suffixes
       if (currentValue !== null && regex.test(currentValue)) {
-        const unit = trueDimension(currentValue).u ||
-          trueDimension(attrObj[p]).u;
+        const unit = trueDimension(currentValue).u || trueDimension(attrObj[p]).u;
         const suffix = /%/.test(unit) ? "_percent" : `_${unit}`;
 
         // most "unknown" attributes cannot register into onStart, so we manually add them
         onStart[ComponentName][prop + suffix] = (tp) => {
-          if (
-            this.valuesEnd[tweenProp] && this.valuesEnd[tweenProp][tp] &&
-            !(tp in attributes)
-          ) {
+          if (this.valuesEnd[tweenProp] && this.valuesEnd[tweenProp][tp] && !(tp in attributes)) {
             attributes[tp] = (elem, oneAttr, a, b, v) => {
               const _p = oneAttr.replace(suffix, "");
               /* eslint no-bitwise: ["error", { "allow": [">>"] }] */
-              elem.setAttribute(
-                _p,
-                ((numbers(a.v, b.v, v) * 1000 >> 0) / 1000) + b.u,
-              );
+              elem.setAttribute(_p, ((numbers(a.v, b.v, v) * 1000) >> 0) / 1000 + b.u);
             };
           }
         };
         attributesObject[prop + suffix] = trueDimension(attrObj[p]);
       } else if (
-        !regex.test(attrObj[p]) || currentValue === null ||
+        !regex.test(attrObj[p]) ||
+        currentValue === null ||
         (currentValue && !regex.test(currentValue))
       ) {
         // most "unknown" attributes cannot register into onStart, so we manually add them
         onStart[ComponentName][prop] = (tp) => {
-          if (
-            this.valuesEnd[tweenProp] && this.valuesEnd[tweenProp][tp] &&
-            !(tp in attributes)
-          ) {
+          if (this.valuesEnd[tweenProp] && this.valuesEnd[tweenProp][tp] && !(tp in attributes)) {
             attributes[tp] = (elem, oneAttr, a, b, v) => {
-              elem.setAttribute(oneAttr, (numbers(a, b, v) * 1000 >> 0) / 1000);
+              elem.setAttribute(oneAttr, ((numbers(a, b, v) * 1000) >> 0) / 1000);
             };
           }
         };
         attributesObject[prop] = parseFloat(attrObj[p]);
       }
-    } else { // colors
+    } else {
+      // colors
       // most "unknown" attributes cannot register into onStart, so we manually add them
       onStart[ComponentName][prop] = (tp) => {
-        if (
-          this.valuesEnd[tweenProp] && this.valuesEnd[tweenProp][tp] &&
-          !(tp in attributes)
-        ) {
+        if (this.valuesEnd[tweenProp] && this.valuesEnd[tweenProp][tp] && !(tp in attributes)) {
           attributes[tp] = (elem, oneAttr, a, b, v) => {
             elem.setAttribute(oneAttr, colors(a, b, v));
           };
         }
       };
-      attributesObject[prop] = trueColor(attrObj[p]) ||
-        defaultValues.htmlAttributes[p];
+      attributesObject[prop] = trueColor(attrObj[p]) || defaultValues.htmlAttributes[p];
     }
   });
 
@@ -133,13 +120,7 @@ const htmlAttributes = {
   component: ComponentName,
   property: "attr",
   // the Animation class will need some values to validate this Object attribute
-  subProperties: [
-    "fill",
-    "stroke",
-    "stop-color",
-    "fill-opacity",
-    "stroke-opacity",
-  ],
+  subProperties: ["fill", "stroke", "stop-color", "fill-opacity", "stroke-opacity"],
   defaultValue: {
     fill: "rgb(0,0,0)",
     stroke: "rgb(0,0,0)",

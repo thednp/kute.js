@@ -9,5 +9,5 @@
  */
 export default function perspective(a, b, u, v) {
   // eslint-disable-next-line no-bitwise
-  return `perspective(${((a + (b - a) * v) * 1000 >> 0) / 1000}${u})`;
+  return `perspective(${(((a + (b - a) * v) * 1000) >> 0) / 1000}${u})`;
 }

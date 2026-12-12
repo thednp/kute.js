@@ -15,10 +15,5 @@ const { tween: TweenConstructor } = connect;
  */
 export default function fromTo(element, startObject, endObject, optionsObj) {
   const options = optionsObj || {};
-  return new TweenConstructor(
-    selector(element),
-    startObject,
-    endObject,
-    options,
-  );
+  return new TweenConstructor(selector(element), startObject, endObject, options);
 }

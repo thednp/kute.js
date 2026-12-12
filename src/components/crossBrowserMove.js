@@ -35,9 +35,7 @@ function getComponentCurrentValue(/* tweenProp, value */) {
  * @returns {number[]} the property tween object
  */
 function prepareComponentValue(/* tweenProp */ _, value) {
-  const x = Number.isFinite(value * 1)
-    ? parseInt(value, 10)
-    : parseInt(value[0], 10) || 0;
+  const x = Number.isFinite(value * 1) ? parseInt(value, 10) : parseInt(value[0], 10) || 0;
   const y = parseInt(value[1], 10) || 0;
 
   return [x, y];
@@ -52,9 +50,11 @@ export function onStartComponent(tweenProp /* , value */) {
     if (supportTransform) {
       KEC[tweenProp] = (elem, a, b, v) => {
         /* eslint-disable-next-line no-param-reassign -- impossible to satisfy */
-        elem.style[transformProperty] = `translate(${
-          numbers(a[0], b[0], v)
-        }px,${numbers(a[1], b[1], v)}px)`;
+        elem.style[transformProperty] = `translate(${numbers(
+          a[0],
+          b[0],
+          v,
+        )}px,${numbers(a[1], b[1], v)}px)`;
       };
     } else {
       KEC[tweenProp] = (elem, a, b, v) => {

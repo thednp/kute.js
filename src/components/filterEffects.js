@@ -31,9 +31,11 @@ function replaceDashNamespace(str) {
 function parseDropShadow(shadow) {
   let newShadow;
 
-  if (shadow.length === 3) { // [h-shadow, v-shadow, color]
+  if (shadow.length === 3) {
+    // [h-shadow, v-shadow, color]
     newShadow = [shadow[0], shadow[1], 0, shadow[2]];
-  } else if (shadow.length === 4) { // ideal [<offset-x>, <offset-y>, <blur-radius>, <color>]
+  } else if (shadow.length === 4) {
+    // ideal [<offset-x>, <offset-y>, <blur-radius>, <color>]
     newShadow = [shadow[0], shadow[1], shadow[2], shadow[3]];
   }
 
@@ -63,12 +65,8 @@ function parseFilterString(currentStyle) {
       const pp = replaceDashNamespace(p[0]);
       if (pp === "dropShadow") {
         const shadowColor = p[1].match(/(([a-z].*?)\(.*?\))(?=\s(.*?))/)[0];
-        const params = p[1].replace(shadowColor, "").split(/\s/).map(
-          parseFloat,
-        );
-        result[pp] = params.filter((el) => !Number.isNaN(el)).concat(
-          shadowColor,
-        );
+        const params = p[1].replace(shadowColor, "").split(/\s/).map(parseFloat);
+        result[pp] = params.filter((el) => !Number.isNaN(el)).concat(shadowColor);
       } else {
         result[pp] = p[1].replace(/'|"|\)/g, "");
       }

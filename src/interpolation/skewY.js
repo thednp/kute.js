@@ -9,5 +9,5 @@
  */
 export default function skewY(a, b, u, v) {
   // eslint-disable-next-line no-bitwise
-  return `skewY(${((a + (b - a) * v) * 1000 >> 0) / 1000}${u})`;
+  return `skewY(${(((a + (b - a) * v) * 1000) >> 0) / 1000}${u})`;
 }

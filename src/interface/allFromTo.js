@@ -12,17 +12,7 @@ import TweenCollection from "../tween/tweenCollection";
  * @param {KUTE.tweenOptions} optionsObj tween options
  * @returns {TweenCollection} the Tween object collection
  */
-export default function allFromTo(
-  elements,
-  startObject,
-  endObject,
-  optionsObj,
-) {
+export default function allFromTo(elements, startObject, endObject, optionsObj) {
   const options = optionsObj || {};
-  return new TweenCollection(
-    selector(elements, true),
-    startObject,
-    endObject,
-    options,
-  );
+  return new TweenCollection(selector(elements, true), startObject, endObject, options);
 }

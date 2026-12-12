@@ -28,9 +28,7 @@ function prepareClip(/* tweenProp, */ _, value) {
     return value.map((x) => trueDimension(x));
   }
   let clipValue = value.replace(/rect|\(|\)/g, "");
-  clipValue = /,/g.test(clipValue)
-    ? clipValue.split(",")
-    : clipValue.split(/\s/);
+  clipValue = /,/g.test(clipValue) ? clipValue.split(",") : clipValue.split(/\s/);
   return clipValue.map((x) => trueDimension(x));
 }
 

@@ -12,9 +12,11 @@
 // import midPoint from 'svg-path-commander/src/math/midPoint';
 // import distanceSquareRoot from 'svg-path-commander/src/math/distanceSquareRoot';
 
-import {
+import SVGPathCommander from "svg-path-commander";
+
+// svg-path-commander exposes these as statics on the default class.
+const {
   distanceSquareRoot,
-  // epsilon,
   getPointAtLength,
   getTotalLength,
   invalidPathValue,
@@ -23,11 +25,9 @@ import {
   pathToCurve,
   pathToString,
   polygonTools,
-  // polygonArea,
-  // polygonLength,
   roundPath,
   splitPath,
-} from "svg-path-commander";
+} = SVGPathCommander;
 
 import { onStartSVGMorph } from "./svgMorphBase";
 import coords from "../interpolation/coords";
@@ -40,7 +40,7 @@ import selector from "../util/selector";
 
 /**
  * Returns an existing polygon or false if it's not a polygon.
- * @param {SVGPath.pathArray} pathArray target `pathArray`
+ * @param {import("svg-path-commander").PathArray} pathArray target `pathArray`
  * @returns {KUTE.exactPolygon | false} the resulted polygon
  */
 function exactPolygon(pathArray) {
@@ -71,7 +71,7 @@ function exactPolygon(pathArray) {
 
 /**
  * Returns a new polygon polygon.
- * @param {SVGPath.pathArray} parsed target `pathArray`
+ * @param {import("svg-path-commander").PathArray} parsed target `pathArray`
  * @param {number} maxLength the maximum segment length
  * @returns {KUTE.exactPolygon} the resulted polygon
  */
@@ -213,13 +213,16 @@ function bisect(polygon, maxSegmentLength = Infinity) {
  * @returns {boolean} the result of the check
  */
 function validPolygon(polygon) {
-  return Array.isArray(polygon) &&
-    polygon.every((point) =>
-      Array.isArray(point) &&
-      point.length === 2 &&
-      !Number.isNaN(point[0]) &&
-      !Number.isNaN(point[1])
-    );
+  return (
+    Array.isArray(polygon) &&
+    polygon.every(
+      (point) =>
+        Array.isArray(point) &&
+        point.length === 2 &&
+        !Number.isNaN(point[0]) &&
+        !Number.isNaN(point[1]),
+    )
+  );
 }
 
 /**
@@ -236,29 +239,23 @@ function getPolygon(input, maxSegmentLength) {
     const converted = pathStringToPolygon(input, maxSegmentLength);
     ({ polygon, skipBisect } = converted);
   } else if (!Array.isArray(input)) {
-    throw Error(`${invalidPathValue}: ${input}`);
+    throw Error(`${invalidPathValue}: ${String(input)}`);
   }
 
   /** @type {KUTE.polygonMorph} */
   const points = [...polygon];
 
   if (!validPolygon(points)) {
-    throw Error(`${invalidPathValue}: ${points}`);
+    throw Error(`${invalidPathValue}: ${String(points)}`);
   }
 
   // TODO skip this test to avoid scale issues?
   // Chosen epsilon (1e-6) is problematic for small coordinate range, we now use 1e-9
-  if (
-    points.length > 1 &&
-    distanceSquareRoot(points[0], points[points.length - 1]) < 1e-9
-  ) {
+  if (points.length > 1 && distanceSquareRoot(points[0], points[points.length - 1]) < 1e-9) {
     points.pop();
   }
 
-  if (
-    !skipBisect && maxSegmentLength &&
-    !Number.isNaN(maxSegmentLength) && (+maxSegmentLength) > 0
-  ) {
+  if (!skipBisect && maxSegmentLength && !Number.isNaN(maxSegmentLength) && +maxSegmentLength > 0) {
     bisect(points, maxSegmentLength);
   }
 
@@ -336,9 +333,7 @@ function crossCheckSVGMorph(prop) {
     const pathArray2 = this.valuesEnd[prop].polygon;
     // skip already processed paths
     // allow the component to work with pre-processed values
-    if (
-      !pathArray1 || !pathArray2 || (pathArray1.length !== pathArray2.length)
-    ) {
+    if (!pathArray1 || !pathArray2 || pathArray1.length !== pathArray2.length) {
       const p1 = this.valuesStart[prop].original;
       const p2 = this.valuesEnd[prop].original;
       // process morphPrecision

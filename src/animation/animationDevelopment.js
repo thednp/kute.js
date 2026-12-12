@@ -33,23 +33,19 @@ export default class AnimationDevelopment extends Animation {
     };
     const Category = Component.category;
     const Property = Component.property;
-    const Length = (Component.properties && Component.properties.length) ||
+    const Length =
+      (Component.properties && Component.properties.length) ||
       (Component.subProperties && Component.subProperties.length);
 
     // set defaultValues
-    if ("defaultValue" in Component) { // value 0 will invalidate
+    if ("defaultValue" in Component) {
+      // value 0 will invalidate
       this.supports = `${Property} property`;
-      this.defaultValue = `${
-        (`${Component.defaultValue}`).length ? "YES" : "not set or incorrect"
-      }`;
+      this.defaultValue = `${`${Component.defaultValue}`.length ? "YES" : "not set or incorrect"}`;
     } else if (Component.defaultValues) {
-      this.supports = `${Length || Property} ${
-        Property || Category
-      } properties`;
+      this.supports = `${Length || Property} ${Property || Category} properties`;
       this.defaultValues =
-        Object.keys(Component.defaultValues).length === Length
-          ? "YES"
-          : "Not set or incomplete";
+        Object.keys(Component.defaultValues).length === Length ? "YES" : "Not set or incomplete";
     }
 
     // set additional options
@@ -86,17 +82,15 @@ export default class AnimationDevelopment extends Animation {
       });
 
       if (this.interface.length) {
-        this.interface = `${Category || Property} can use [${
-          this.interface.join(", ")
-        }] method(s)`;
+        this.interface = `${Category || Property} can use [${this.interface.join(", ")}] method(s)`;
       } else {
         delete this.uses;
       }
 
       if (this.warning.length) {
-        this.warning = `${Category || Property} can't use [${
-          this.warning.join(", ")
-        }] method(s) because values aren't processed`;
+        this.warning = `${Category || Property} can't use [${this.warning.join(
+          ", ",
+        )}] method(s) because values aren't processed`;
       } else {
         delete this.warning;
       }
@@ -117,7 +111,7 @@ export default class AnimationDevelopment extends Animation {
           this.uses.push(`${fni}`);
         } else {
           Object.keys(compIntObj).forEach((sfn) => {
-            if (typeof (compIntObj[sfn]) === "function" && !Interpolate[fni]) {
+            if (typeof compIntObj[sfn] === "function" && !Interpolate[fni]) {
               this.adds.push(`${sfn}`);
             }
             this.uses.push(`${sfn}`);
@@ -137,9 +131,7 @@ export default class AnimationDevelopment extends Animation {
         delete this.adds;
       }
     } else {
-      this.critical = `For ${
-        Property || Category
-      } no interpolation function[s] is set`;
+      this.critical = `For ${Property || Category} no interpolation function[s] is set`;
     }
 
     // set component util

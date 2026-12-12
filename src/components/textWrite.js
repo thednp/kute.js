@@ -15,10 +15,7 @@ function wrapContentsSpan(el, classNAME) {
     newElem.className = classNAME;
     return newElem;
   }
-  if (
-    !el.children.length ||
-    (el.children.length && el.children[0].className !== classNAME)
-  ) {
+  if (!el.children.length || (el.children.length && el.children[0].className !== classNAME)) {
     const elementInnerHTML = el.innerHTML;
     textWriteWrapper = document.createElement("SPAN");
     textWriteWrapper.className = classNAME;
@@ -41,11 +38,7 @@ function getTextPartsArray(el, classNAME) {
     let remainingMarkup = el.innerHTML;
     let wrapperParts;
 
-    for (
-      let i = 0, currentChild, childOuter, unTaggedContent;
-      i < len;
-      i += 1
-    ) {
+    for (let i = 0, currentChild, childOuter, unTaggedContent; i < len; i += 1) {
       currentChild = el.children[i];
       childOuter = currentChild.outerHTML;
       wrapperParts = remainingMarkup.split(childOuter);
@@ -55,15 +48,9 @@ function getTextPartsArray(el, classNAME) {
         textParts.push(unTaggedContent);
         remainingMarkup = remainingMarkup.replace(wrapperParts[0], "");
       } else if (wrapperParts[1] !== "") {
-        unTaggedContent = wrapContentsSpan(
-          wrapperParts[1].split("<")[0],
-          classNAME,
-        );
+        unTaggedContent = wrapContentsSpan(wrapperParts[1].split("<")[0], classNAME);
         textParts.push(unTaggedContent);
-        remainingMarkup = remainingMarkup.replace(
-          wrapperParts[0].split("<")[0],
-          "",
-        );
+        remainingMarkup = remainingMarkup.replace(wrapperParts[0].split("<")[0], "");
       }
 
       if (!currentChild.classList.contains(classNAME)) {
@@ -87,21 +74,22 @@ function getTextPartsArray(el, classNAME) {
 
 function setSegments(target, newText) {
   const oldTargetSegs = getTextPartsArray(target, "text-part");
-  const newTargetSegs = getTextPartsArray(
-    wrapContentsSpan(newText),
-    "text-part",
-  );
+  const newTargetSegs = getTextPartsArray(wrapContentsSpan(newText), "text-part");
 
   /* eslint-disable no-param-reassign */
   target.innerHTML = "";
-  target.innerHTML += oldTargetSegs.map((s) => {
-    s.className += " oldText";
-    return s.outerHTML;
-  }).join("");
-  target.innerHTML += newTargetSegs.map((s) => {
-    s.className += " newText";
-    return s.outerHTML.replace(s.innerHTML, "");
-  }).join("");
+  target.innerHTML += oldTargetSegs
+    .map((s) => {
+      s.className += " oldText";
+      return s.outerHTML;
+    })
+    .join("");
+  target.innerHTML += newTargetSegs
+    .map((s) => {
+      s.className += " newText";
+      return s.outerHTML.replace(s.innerHTML, "");
+    })
+    .join("");
   /* eslint-enable no-param-reassign */
 
   return [oldTargetSegs, newTargetSegs];
@@ -123,47 +111,48 @@ export function createTextTweens(target, newText, ops) {
   const segs = setSegments(target, newText);
   const oldTargetSegs = segs[0];
   const newTargetSegs = segs[1];
-  const oldTargets = [].slice.call(target.getElementsByClassName("oldText"))
-    .reverse();
+  const oldTargets = [].slice.call(target.getElementsByClassName("oldText")).reverse();
   const newTargets = [].slice.call(target.getElementsByClassName("newText"));
 
   let textTween = [];
   let totalDelay = 0;
 
-  textTween = textTween.concat(oldTargets.map((el, i) => {
-    options.duration = options.duration === "auto"
-      ? oldTargetSegs[i].innerHTML.length * 75
-      : options.duration;
-    options.delay = totalDelay;
-    options.onComplete = null;
+  textTween = textTween.concat(
+    oldTargets.map((el, i) => {
+      options.duration =
+        options.duration === "auto" ? oldTargetSegs[i].innerHTML.length * 75 : options.duration;
+      options.delay = totalDelay;
+      options.onComplete = null;
 
-    totalDelay += options.duration;
-    return new TweenContructor(
-      el,
-      { text: el.innerHTML },
-      { text: "" },
-      options,
-    );
-  }));
-  textTween = textTween.concat(newTargets.map((el, i) => {
-    function onComplete() {
-      /* eslint-disable no-param-reassign */
-      target.innerHTML = newText;
-      target.playing = false;
-      /* eslint-enable no-param-reassign */
-    }
+      totalDelay += options.duration;
+      return new TweenContructor(el, { text: el.innerHTML }, { text: "" }, options);
+    }),
+  );
+  textTween = textTween.concat(
+    newTargets.map((el, i) => {
+      function onComplete() {
+        /* eslint-disable no-param-reassign */
+        target.innerHTML = newText;
+        target.playing = false;
+        /* eslint-enable no-param-reassign */
+      }
 
-    options.duration = options.duration === "auto"
-      ? newTargetSegs[i].innerHTML.length * 75
-      : options.duration;
-    options.delay = totalDelay;
-    options.onComplete = i === newTargetSegs.length - 1 ? onComplete : null;
-    totalDelay += options.duration;
+      options.duration =
+        options.duration === "auto" ? newTargetSegs[i].innerHTML.length * 75 : options.duration;
+      options.delay = totalDelay;
+      options.onComplete = i === newTargetSegs.length - 1 ? onComplete : null;
+      totalDelay += options.duration;
 
-    return new TweenContructor(el, { text: "" }, {
-      text: newTargetSegs[i].innerHTML,
-    }, options);
-  }));
+      return new TweenContructor(
+        el,
+        { text: "" },
+        {
+          text: newTargetSegs[i].innerHTML,
+        },
+        options,
+      );
+    }),
+  );
 
   textTween.start = function startTweens() {
     if (!target.playing) {

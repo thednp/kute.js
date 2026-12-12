@@ -25,9 +25,7 @@ const Easing = {
     return t * t * t + 1;
   },
   /** @type {KUTE.easingFunction} */
-  easingCubicInOut: (
-    t,
-  ) => (t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1),
+  easingCubicInOut: (t) => (t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1),
   /** @type {KUTE.easingFunction} */
   easingQuarticIn: (t) => t * t * t * t,
   /** @type {KUTE.easingFunction} */
@@ -57,7 +55,7 @@ const Easing = {
     return 1 + 16 * t * t * t * t * t;
   },
   /** @type {KUTE.easingFunction} */
-  easingCircularIn: (t) => -(Math.sqrt(1 - (t * t)) - 1),
+  easingCircularIn: (t) => -(Math.sqrt(1 - t * t) - 1),
   /** @type {KUTE.easingFunction} */
   easingCircularOut: (t0) => {
     const t = t0 - 1;
@@ -77,7 +75,7 @@ const Easing = {
   /** @type {KUTE.easingFunction} */
   easingExponentialInOut: (t0) => {
     const t = t0 * 2;
-    if (t < 1) return 0.5 * (2 ** (10 * (t - 1)));
+    if (t < 1) return 0.5 * 2 ** (10 * (t - 1));
     return 0.5 * (2 - 2 ** (-10 * (t - 1)));
   },
   /** @type {KUTE.easingFunction} */
@@ -111,7 +109,7 @@ const Easing = {
     if (t === 0) return 0;
     if (t === 1) return 1;
 
-    return (2 ** (-10 * t)) * Math.sin((t - 0.1) * 5 * Math.PI) + 1;
+    return 2 ** (-10 * t) * Math.sin((t - 0.1) * 5 * Math.PI) + 1;
   },
   /** @type {KUTE.easingFunction} */
   easingElasticInOut: (t0) => {
@@ -121,22 +119,22 @@ const Easing = {
     const t = t0 * 2;
 
     if (t < 1) {
-      return -0.5 * (2 ** (10 * (t - 1))) * Math.sin((t - 1.1) * 5 * Math.PI);
+      return -0.5 * 2 ** (10 * (t - 1)) * Math.sin((t - 1.1) * 5 * Math.PI);
     }
 
-    return 0.5 * (2 ** (-10 * (t - 1))) * Math.sin((t - 1.1) * 5 * Math.PI) + 1;
+    return 0.5 * 2 ** (-10 * (t - 1)) * Math.sin((t - 1.1) * 5 * Math.PI) + 1;
   },
   /** @type {KUTE.easingFunction} */
   easingBounceIn: (t) => 1 - Easing.easingBounceOut(1 - t),
   /** @type {KUTE.easingFunction} */
   easingBounceOut: (t0) => {
     let t = t0;
-    if (t < (1 / 2.75)) return 7.5625 * t * t;
-    if (t < (2 / 2.75)) {
+    if (t < 1 / 2.75) return 7.5625 * t * t;
+    if (t < 2 / 2.75) {
       t -= 1.5 / 2.75;
       return 7.5625 * t * t + 0.75;
     }
-    if (t < (2.5 / 2.75)) {
+    if (t < 2.5 / 2.75) {
       t -= 2.25 / 2.75;
       return 7.5625 * t * t + 0.9375;
     }

@@ -1,45 +1,32 @@
 /*!
-* KUTE.js Standard v2.2.6 (http://thednp.github.io/kute.js)
-* Copyright 2015-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
-*/
+ * KUTE.js Standard v2.2.6 (http://thednp.github.io/kute.js)
+ * Copyright 2015-2026 © thednp
+ * Licensed under MIT (https://github.com/thednp/kute.js/blob/master/LICENSE)
+ */
 import CubicBezier from "@thednp/bezier-easing";
-import { distanceSquareRoot, getPointAtLength, getTotalLength, invalidPathValue, midPoint, normalizePath, pathToCurve, pathToString, polygonTools, roundPath, splitPath } from "svg-path-commander";
-
-//#region src/objects/kute.js
+import SVGPathCommander from "svg-path-commander";
+// src/objects/kute.js
 /**
 * The KUTE.js Execution Context
 */
 const KEC = {};
-
-//#endregion
-//#region src/objects/tweens.js
+// src/objects/tweens.js
 const Tweens = [];
-
-//#endregion
-//#region src/objects/globalObject.js
+// src/objects/globalObject.js
 let gl0bal;
 if (typeof globalThis !== "undefined") gl0bal = globalThis;
 else if (typeof window !== "undefined") gl0bal = globalThis.self;
 else gl0bal = {};
 const globalObject = gl0bal;
-
-//#endregion
-//#region src/objects/interpolate.js
+// src/objects/interpolate.js
 const interpolate = {};
-
-//#endregion
-//#region src/objects/onStart.js
+// src/objects/onStart.js
 const onStart = {};
-
-//#endregion
-//#region src/util/now.js
+// src/util/now.js
 let performanceNow = () => performance.now();
 if (typeof window === "undefined") performanceNow = () => (/* @__PURE__ */ new Date()).getTime();
 const now = performanceNow;
-
-//#endregion
-//#region src/core/render.js
+// src/core/render.js
 const Time = {};
 Time.now = now;
 let Tick = 0;
@@ -80,17 +67,11 @@ Object.keys(Render).forEach((blob) => {
 	if (!KEC[blob]) KEC[blob] = blob === "Time" ? Time.now : Render[blob];
 });
 globalObject._KUTE = KEC;
-
-//#endregion
-//#region src/objects/supportedProperties.js
+// src/objects/supportedProperties.js
 const supportedProperties = {};
-
-//#endregion
-//#region src/objects/defaultValues.js
+// src/objects/defaultValues.js
 const defaultValues = {};
-
-//#endregion
-//#region src/objects/defaultOptions.js
+// src/objects/defaultOptions.js
 const defaultOptions = {
 	duration: 700,
 	delay: 0,
@@ -101,29 +82,17 @@ const defaultOptions = {
 	resetStart: false,
 	offset: 0
 };
-
-//#endregion
-//#region src/objects/prepareProperty.js
+// src/objects/prepareProperty.js
 const prepareProperty = {};
-
-//#endregion
-//#region src/objects/prepareStart.js
+// src/objects/prepareStart.js
 const prepareStart = {};
-
-//#endregion
-//#region src/objects/crossCheck.js
+// src/objects/crossCheck.js
 const crossCheck = {};
-
-//#endregion
-//#region src/objects/onComplete.js
+// src/objects/onComplete.js
 const onComplete = {};
-
-//#endregion
-//#region src/objects/linkProperty.js
+// src/objects/linkProperty.js
 const linkProperty = {};
-
-//#endregion
-//#region src/objects/objects.js
+// src/objects/objects.js
 const Objects = {
 	supportedProperties,
 	defaultValues,
@@ -135,22 +104,16 @@ const Objects = {
 	onComplete,
 	linkProperty
 };
-
-//#endregion
-//#region src/objects/util.js
+// src/objects/util.js
 const Util = {};
-
-//#endregion
-//#region src/core/add.js
+// src/core/add.js
 /**
 * KUTE.add(Tween)
 *
 * @param {KUTE.Tween} tw a new tween to add
 */
 const add = (tw) => Tweens.push(tw);
-
-//#endregion
-//#region src/core/remove.js
+// src/core/remove.js
 /**
 * KUTE.remove(Tween)
 *
@@ -160,27 +123,21 @@ const remove = (tw) => {
 	const i = Tweens.indexOf(tw);
 	if (i !== -1) Tweens.splice(i, 1);
 };
-
-//#endregion
-//#region src/core/getAll.js
+// src/core/getAll.js
 /**
 * KUTE.add(Tween)
 *
 * @return {KUTE.Tween[]} tw a new tween to add
 */
 const getAll = () => Tweens;
-
-//#endregion
-//#region src/core/removeAll.js
+// src/core/removeAll.js
 /**
 * KUTE.removeAll()
 */
 const removeAll = () => {
 	Tweens.length = 0;
 };
-
-//#endregion
-//#region src/core/linkInterpolation.js
+// src/core/linkInterpolation.js
 /**
 * linkInterpolation
 * @this {KUTE.Tween}
@@ -207,9 +164,7 @@ function linkInterpolation() {
 		});
 	});
 }
-
-//#endregion
-//#region src/core/internals.js
+// src/core/internals.js
 const internals = {
 	add,
 	remove,
@@ -218,9 +173,7 @@ const internals = {
 	stop,
 	linkInterpolation
 };
-
-//#endregion
-//#region src/process/getInlineStyle.js
+// src/process/getInlineStyle.js
 /**
 * getInlineStyle
 * Returns the transform style for element from
@@ -249,9 +202,7 @@ function getInlineStyle(el) {
 	});
 	return transformObject;
 }
-
-//#endregion
-//#region src/process/getStyleForProperty.js
+// src/process/getStyleForProperty.js
 /**
 * getStyleForProperty
 *
@@ -270,9 +221,7 @@ function getStyleForProperty(elem, propertyName) {
 	if (propertyName !== "transform" && (propertyName in computedStyle || propertyName in styleAttribute)) result = styleValue;
 	return result;
 }
-
-//#endregion
-//#region src/process/prepareObject.js
+// src/process/prepareObject.js
 /**
 * prepareObject
 *
@@ -298,9 +247,7 @@ function prepareObject(obj, fn) {
 		});
 	});
 }
-
-//#endregion
-//#region src/process/getStartValues.js
+// src/process/getStartValues.js
 /**
 * getStartValues
 *
@@ -327,25 +274,19 @@ function getStartValues() {
 	this.valuesStart = {};
 	prepareObject.call(this, startValues, "start");
 }
-
-//#endregion
-//#region src/process/process.js
+// src/process/process.js
 var process_default = {
 	getInlineStyle,
 	getStyleForProperty,
 	getStartValues,
 	prepareObject
 };
-
-//#endregion
-//#region src/objects/connect.js
+// src/objects/connect.js
 const connect = {};
 /** @type {KUTE.TweenBase | KUTE.Tween | KUTE.TweenExtra} */
 connect.tween = null;
 connect.processEasing = null;
-
-//#endregion
-//#region src/easing/easing-bezier.js
+// src/easing/easing-bezier.js
 const Easing = {
 	linear: new CubicBezier(0, 0, 1, 1, "linear"),
 	easingSinusoidalIn: new CubicBezier(.47, 0, .745, .715, "easingSinusoidalIn"),
@@ -389,9 +330,7 @@ function processBezierEasing(fn) {
 	return Easing.linear;
 }
 connect.processEasing = processBezierEasing;
-
-//#endregion
-//#region src/util/selector.js
+// src/util/selector.js
 /**
 * selector
 *
@@ -414,9 +353,7 @@ function selector(el, multi) {
 		throw TypeError(`KUTE.js - Element(s) not found: ${el}.\n`, String(e));
 	}
 }
-
-//#endregion
-//#region src/core/queueStart.js
+// src/core/queueStart.js
 function queueStart() {
 	Object.keys(onStart).forEach((obj) => {
 		if (typeof onStart[obj] === "function") onStart[obj].call(this, obj);
@@ -426,9 +363,7 @@ function queueStart() {
 	});
 	linkInterpolation.call(this);
 }
-
-//#endregion
-//#region src/tween/tweenBase.js
+// src/tween/tweenBase.js
 /**
 * The `TweenBase` constructor creates a new `Tween` object
 * for a single `HTMLElement` and returns it.
@@ -557,9 +492,7 @@ var TweenBase = class {
 	}
 };
 connect.tween = TweenBase;
-
-//#endregion
-//#region src/tween/tween.js
+// src/tween/tween.js
 /**
 * The `KUTE.Tween()` constructor creates a new `Tween` object
 * for a single `HTMLElement` and returns it.
@@ -725,9 +658,7 @@ var Tween = class extends TweenBase {
 	}
 };
 connect.tween = Tween;
-
-//#endregion
-//#region src/tween/tweenCollection.js
+// src/tween/tweenCollection.js
 /**
 * The static method creates a new `Tween` object for each `HTMLElement`
 * from and `Array`, `HTMLCollection` or `NodeList`.
@@ -831,9 +762,7 @@ var TweenCollection = class TweenCollection {
 		return Math.max(durations);
 	}
 };
-
-//#endregion
-//#region src/interface/to.js
+// src/interface/to.js
 const { tween: TweenConstructor$1 } = connect;
 /**
 * The `KUTE.to()` static method returns a new Tween object
@@ -849,9 +778,7 @@ function to(element, endObject, optionsObj) {
 	options.resetStart = endObject;
 	return new TweenConstructor$1(selector(element), endObject, endObject, options);
 }
-
-//#endregion
-//#region src/interface/fromTo.js
+// src/interface/fromTo.js
 const { tween: TweenConstructor } = connect;
 /**
 * The `KUTE.fromTo()` static method returns a new Tween object
@@ -867,9 +794,7 @@ function fromTo(element, startObject, endObject, optionsObj) {
 	const options = optionsObj || {};
 	return new TweenConstructor(selector(element), startObject, endObject, options);
 }
-
-//#endregion
-//#region src/interface/allTo.js
+// src/interface/allTo.js
 /**
 * The `KUTE.allTo()` static method creates a new Tween object
 * for multiple `HTMLElement`s, `HTMLCollection` or `NodeListat`
@@ -885,9 +810,7 @@ function allTo(elements, endObject, optionsObj) {
 	options.resetStart = endObject;
 	return new TweenCollection(selector(elements, true), endObject, endObject, options);
 }
-
-//#endregion
-//#region src/interface/allFromTo.js
+// src/interface/allFromTo.js
 /**
 * The `KUTE.allFromTo()` static method creates a new Tween object
 * for multiple `HTMLElement`s, `HTMLCollection` or `NodeListat`
@@ -903,9 +826,7 @@ function allFromTo(elements, startObject, endObject, optionsObj) {
 	const options = optionsObj || {};
 	return new TweenCollection(selector(elements, true), startObject, endObject, options);
 }
-
-//#endregion
-//#region src/animation/animation.js
+// src/animation/animation.js
 /**
 * Animation Class
 *
@@ -947,13 +868,15 @@ var Animation = class {
 		}
 		if (Component.defaultOptions) Object.assign(defaultOptions, Component.defaultOptions);
 		if (Component.functions) Object.keys(Functions).forEach((fn) => {
-			if (fn in Component.functions) if (typeof Component.functions[fn] === "function") {
-				if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
-				if (!Functions[fn][ComponentName][Category || Property]) Functions[fn][ComponentName][Category || Property] = Component.functions[fn];
-			} else Object.keys(Component.functions[fn]).forEach((ofn) => {
-				if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
-				if (!Functions[fn][ComponentName][ofn]) Functions[fn][ComponentName][ofn] = Component.functions[fn][ofn];
-			});
+			if (fn in Component.functions) {
+				if (typeof Component.functions[fn] === "function") {
+					if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
+					if (!Functions[fn][ComponentName][Category || Property]) Functions[fn][ComponentName][Category || Property] = Component.functions[fn];
+				} else Object.keys(Component.functions[fn]).forEach((ofn) => {
+					if (!Functions[fn][ComponentName]) Functions[fn][ComponentName] = {};
+					if (!Functions[fn][ComponentName][ofn]) Functions[fn][ComponentName][ofn] = Component.functions[fn][ofn];
+				});
+			}
 		});
 		if (Component.Interpolate) {
 			Object.keys(Component.Interpolate).forEach((fni) => {
@@ -971,9 +894,7 @@ var Animation = class {
 		return this;
 	}
 };
-
-//#endregion
-//#region src/util/trueDimension.js
+// src/util/trueDimension.js
 /**
 * trueDimension
 *
@@ -1007,9 +928,7 @@ const trueDimension = (dimValue, isAngle) => {
 		u: theUnit
 	};
 };
-
-//#endregion
-//#region src/interpolation/numbers.js
+// src/interpolation/numbers.js
 /**
 * Numbers Interpolation Function.
 *
@@ -1021,9 +940,7 @@ const trueDimension = (dimValue, isAngle) => {
 function numbers(a, b, v) {
 	return +a + (b - a) * v;
 }
-
-//#endregion
-//#region src/components/boxModelBase.js
+// src/components/boxModelBase.js
 /**
 * Sets the update function for the property.
 * @param {string} tweenProp the property name
@@ -1043,9 +960,7 @@ const baseBoxOnStart = {};
 baseBoxProps.forEach((x) => {
 	baseBoxOnStart[x] = boxModelOnStart;
 });
-
-//#endregion
-//#region src/components/boxModelEssential.js
+// src/components/boxModelEssential.js
 /**
 * Returns the current property computed style.
 * @param {string} tweenProp the property name
@@ -1094,9 +1009,7 @@ const BoxModelEssential = {
 	},
 	Util: { trueDimension }
 };
-
-//#endregion
-//#region src/util/hexToRGB.js
+// src/util/hexToRGB.js
 /**
 * hexToRGB
 *
@@ -1115,9 +1028,7 @@ const hexToRGB = (hex) => {
 		b: parseInt(result[3], 16)
 	} : null;
 };
-
-//#endregion
-//#region src/util/trueColor.js
+// src/util/trueColor.js
 /**
 * trueColor
 *
@@ -1143,7 +1054,7 @@ const trueColor = (colorString) => {
 			a: parseFloat(colorAlpha)
 		};
 	}
-	if (/^#/.test(colorString)) {
+	if (colorString.startsWith("#")) {
 		const fromHex = hexToRGB(colorString);
 		result = {
 			r: fromHex.r,
@@ -1175,9 +1086,7 @@ const trueColor = (colorString) => {
 	}
 	return result;
 };
-
-//#endregion
-//#region src/interpolation/colors.js
+// src/interpolation/colors.js
 /**
 * Color Interpolation Function.
 *
@@ -1198,9 +1107,7 @@ function colors(a, b, v) {
 	});
 	return !_c.a ? rgb + _c.r + cm + _c.g + cm + _c.b + ep : rgba + _c.r + cm + _c.g + cm + _c.b + cm + _c.a + ep;
 }
-
-//#endregion
-//#region src/components/colorPropertiesBase.js
+// src/components/colorPropertiesBase.js
 const supportedColors$1 = [
 	"color",
 	"backgroundColor",
@@ -1224,9 +1131,7 @@ const colorsOnStart$1 = {};
 supportedColors$1.forEach((x) => {
 	colorsOnStart$1[x] = onStartColors;
 });
-
-//#endregion
-//#region src/components/colorProperties.js
+// src/components/colorProperties.js
 const supportedColors = [
 	"color",
 	"backgroundColor",
@@ -1278,11 +1183,15 @@ const colorProperties = {
 	},
 	Util: { trueColor }
 };
-
-//#endregion
-//#region src/components/htmlAttributesBase.js
+// src/components/htmlAttributesBase.js
 const attributes = {};
 const onStartAttr = {
+	/**
+	* onStartAttr.attr
+	*
+	* Sets the sub-property update function.
+	* @param {string} tweenProp the property name
+	*/
 	attr(tweenProp) {
 		if (!KEC[tweenProp] && this.valuesEnd[tweenProp]) KEC[tweenProp] = (elem, vS, vE, v) => {
 			Object.keys(vE).forEach((oneAttr) => {
@@ -1290,13 +1199,17 @@ const onStartAttr = {
 			});
 		};
 	},
+	/**
+	* onStartAttr.attributes
+	*
+	* Sets the update function for the property.
+	* @param {string} tweenProp the property name
+	*/
 	attributes(tweenProp) {
 		if (!KEC[tweenProp] && this.valuesEnd.attr) KEC[tweenProp] = attributes;
 	}
 };
-
-//#endregion
-//#region src/components/htmlAttributes.js
+// src/components/htmlAttributes.js
 const ComponentName = "htmlAttributes";
 const svgColors = [
 	"fill",
@@ -1368,11 +1281,6 @@ function prepareAttr(tweenProp, attrObj) {
 	});
 	return attributesObject;
 }
-const attrFunctions = {
-	prepareStart: getAttr,
-	prepareProperty: prepareAttr,
-	onStart: onStartAttr
-};
 const htmlAttributes = {
 	component: ComponentName,
 	property: "attr",
@@ -1395,16 +1303,18 @@ const htmlAttributes = {
 		numbers,
 		colors
 	},
-	functions: attrFunctions,
+	functions: {
+		prepareStart: getAttr,
+		prepareProperty: prepareAttr,
+		onStart: onStartAttr
+	},
 	Util: {
 		replaceUppercase,
 		trueColor,
 		trueDimension
 	}
 };
-
-//#endregion
-//#region src/components/opacityPropertyBase.js
+// src/components/opacityPropertyBase.js
 /**
 * Sets the property update function.
 * @param {string} tweenProp the property name
@@ -1414,9 +1324,7 @@ function onStartOpacity(tweenProp) {
 		elem.style[tweenProp] = (numbers(a, b, v) * 1e3 >> 0) / 1e3;
 	};
 }
-
-//#endregion
-//#region src/components/opacityProperty.js
+// src/components/opacityProperty.js
 /**
 * Returns the current property computed style.
 * @param {string} tweenProp the property name
@@ -1445,9 +1353,7 @@ const OpacityProperty = {
 		onStart: onStartOpacity
 	}
 };
-
-//#endregion
-//#region src/components/textWriteBase.js
+// src/components/textWriteBase.js
 const lowerCaseAlpha = String("abcdefghijklmnopqrstuvwxyz").split("");
 const upperCaseAlpha = String("abcdefghijklmnopqrstuvwxyz").toUpperCase().split("");
 const nonAlpha = String("~!@#$%^&*()_+{}[];'<>,./?=-").split("");
@@ -1462,6 +1368,12 @@ const charSet = {
 	all: alphaNumeric.concat(nonAlpha)
 };
 const onStartWrite = {
+	/**
+	* onStartWrite.text
+	*
+	* Sets the property update function.
+	* @param {string} tweenProp the property name
+	*/
 	text(tweenProp) {
 		if (!KEC[tweenProp] && this.valuesEnd[tweenProp]) {
 			const chars = this._textChars;
@@ -1489,15 +1401,19 @@ const onStartWrite = {
 			};
 		}
 	},
+	/**
+	* onStartWrite.number
+	*
+	* Sets the property update function.
+	* @param {string} tweenProp the property name
+	*/
 	number(tweenProp) {
 		if (tweenProp in this.valuesEnd && !KEC[tweenProp]) KEC[tweenProp] = (elem, a, b, v) => {
 			elem.innerHTML = numbers(a, b, v) >> 0;
 		};
 	}
 };
-
-//#endregion
-//#region src/components/textWrite.js
+// src/components/textWrite.js
 function wrapContentsSpan(el, classNAME) {
 	let textWriteWrapper;
 	let newElem;
@@ -1620,11 +1536,6 @@ function prepareText(tweenProp, value) {
 	if (tweenProp === "number") return parseFloat(value);
 	return value === "" ? " " : value;
 }
-const textWriteFunctions = {
-	prepareStart: getWrite,
-	prepareProperty: prepareText,
-	onStart: onStartWrite
-};
 const TextWrite = {
 	component: "textWriteProperties",
 	category: "textWrite",
@@ -1635,15 +1546,17 @@ const TextWrite = {
 	},
 	defaultOptions: { textChars: "alpha" },
 	Interpolate: { numbers },
-	functions: textWriteFunctions,
+	functions: {
+		prepareStart: getWrite,
+		prepareProperty: prepareText,
+		onStart: onStartWrite
+	},
 	Util: {
 		charSet,
 		createTextTweens
 	}
 };
-
-//#endregion
-//#region src/interpolation/perspective.js
+// src/interpolation/perspective.js
 /**
 * Perspective Interpolation Function.
 *
@@ -1656,9 +1569,7 @@ const TextWrite = {
 function perspective(a, b, u, v) {
 	return `perspective(${((a + (b - a) * v) * 1e3 >> 0) / 1e3}${u})`;
 }
-
-//#endregion
-//#region src/interpolation/translate3d.js
+// src/interpolation/translate3d.js
 /**
 * Translate 3D Interpolation Function.
 *
@@ -1673,9 +1584,7 @@ function translate3d(a, b, u, v) {
 	for (let ax = 0; ax < 3; ax += 1) translateArray[ax] = (a[ax] || b[ax] ? ((a[ax] + (b[ax] - a[ax]) * v) * 1e3 >> 0) / 1e3 : 0) + u;
 	return `translate3d(${translateArray.join(",")})`;
 }
-
-//#endregion
-//#region src/interpolation/rotate3d.js
+// src/interpolation/rotate3d.js
 /**
 * 3D Rotation Interpolation Function.
 *
@@ -1692,9 +1601,7 @@ function rotate3d(a, b, u, v) {
 	rotateStr += a[2] || b[2] ? `rotateZ(${((a[2] + (b[2] - a[2]) * v) * 1e3 >> 0) / 1e3}${u})` : "";
 	return rotateStr;
 }
-
-//#endregion
-//#region src/interpolation/translate.js
+// src/interpolation/translate.js
 /**
 * Translate 2D Interpolation Function.
 *
@@ -1710,9 +1617,7 @@ function translate(a, b, u, v) {
 	translateArray[1] = a[1] || b[1] ? (a[1] === b[1] ? b[1] : ((a[1] + (b[1] - a[1]) * v) * 1e3 >> 0) / 1e3) + u : "0";
 	return `translate(${translateArray.join(",")})`;
 }
-
-//#endregion
-//#region src/interpolation/rotate.js
+// src/interpolation/rotate.js
 /**
 * 2D Rotation Interpolation Function.
 *
@@ -1725,9 +1630,7 @@ function translate(a, b, u, v) {
 function rotate(a, b, u, v) {
 	return `rotate(${((a + (b - a) * v) * 1e3 >> 0) / 1e3}${u})`;
 }
-
-//#endregion
-//#region src/interpolation/scale.js
+// src/interpolation/scale.js
 /**
 * Scale Interpolation Function.
 *
@@ -1739,9 +1642,7 @@ function rotate(a, b, u, v) {
 function scale(a, b, v) {
 	return `scale(${((a + (b - a) * v) * 1e3 >> 0) / 1e3})`;
 }
-
-//#endregion
-//#region src/interpolation/skew.js
+// src/interpolation/skew.js
 /**
 * Skew Interpolation Function.
 *
@@ -1757,9 +1658,7 @@ function skew(a, b, u, v) {
 	skewArray[1] = a[1] || b[1] ? (a[1] === b[1] ? b[1] : ((a[1] + (b[1] - a[1]) * v) * 1e3 >> 0) / 1e3) + u : "0";
 	return `skew(${skewArray.join(",")})`;
 }
-
-//#endregion
-//#region src/components/transformFunctionsBase.js
+// src/components/transformFunctionsBase.js
 /**
 * Sets the property update function.
 * * same to svgTransform, htmlAttributes
@@ -1770,9 +1669,7 @@ function onStartTransform(tweenProp) {
 		elem.style[tweenProp] = (a.perspective || b.perspective ? perspective(a.perspective, b.perspective, "px", v) : "") + (a.translate3d ? translate3d(a.translate3d, b.translate3d, "px", v) : "") + (a.rotate3d ? rotate3d(a.rotate3d, b.rotate3d, "deg", v) : "") + (a.skew ? skew(a.skew, b.skew, "deg", v) : "") + (a.scale || b.scale ? scale(a.scale, b.scale, v) : "");
 	};
 }
-
-//#endregion
-//#region src/components/transformFunctions.js
+// src/components/transformFunctions.js
 /**
 * Returns the current property inline style.
 * @param {string} tweenProp the property name
@@ -1917,9 +1814,7 @@ const TransformFunctions = {
 		skew
 	}
 };
-
-//#endregion
-//#region src/components/svgDrawBase.js
+// src/components/svgDrawBase.js
 /**
 * Sets the property update function.
 * @param {string} tweenProp the property name
@@ -1935,9 +1830,7 @@ function onStartDraw(tweenProp) {
 		elem.style.strokeDasharray = `${((dashOne < 1 ? 0 : dashOne) * 100 >> 0) / 100}px, ${pathLength}px`;
 	};
 }
-
-//#endregion
-//#region src/components/svgDraw.js
+// src/components/svgDraw.js
 /**
 * Convert a `<path>` length percent value to absolute.
 * @param {string} v raw value
@@ -2108,9 +2001,7 @@ const SvgDrawProperty = {
 		percent
 	}
 };
-
-//#endregion
-//#region src/interpolation/coords.js
+// src/interpolation/coords.js
 /**
 * Coordinates Interpolation Function.
 *
@@ -2128,9 +2019,7 @@ function coords(a, b, l, v) {
 	}
 	return points;
 }
-
-//#endregion
-//#region src/components/svgMorphBase.js
+// src/components/svgMorphBase.js
 /**
 * Sets the property update function.
 * @param {string} tweenProp the property name
@@ -2143,9 +2032,8 @@ function onStartSVGMorph(tweenProp) {
 		elem.setAttribute("d", v === 1 ? b.original : `M${coords(path1, path2, len, v).join("L")}Z`);
 	};
 }
-
-//#endregion
-//#region src/components/svgMorph.js
+// src/components/svgMorph.js
+const { distanceSquareRoot, getPointAtLength, getTotalLength, invalidPathValue, midPoint, normalizePath, pathToCurve, pathToString, polygonTools, roundPath, splitPath } = SVGPathCommander;
 /**
 * Returns an existing polygon or false if it's not a polygon.
 * @param {SVGPath.pathArray} pathArray target `pathArray`
@@ -2207,7 +2095,7 @@ function pathStringToPolygon(str, maxLength) {
 */
 function rotatePolygon(polygon, vs) {
 	const len = polygon.length;
-	let min = Infinity;
+	let min = 1e400;
 	let bestOffset;
 	let sumOfSquares = 0;
 	let spliced;
@@ -2263,7 +2151,7 @@ function addPoints(polygon, numPoints) {
 * @param {number[][]} polygon the target polygon
 * @param {number} maxSegmentLength the maximum amount of points
 */
-function bisect(polygon, maxSegmentLength = Infinity) {
+function bisect(polygon, maxSegmentLength = 1e400) {
 	let a = [];
 	let b = [];
 	for (let i = 0; i < polygon.length; i += 1) {
@@ -2353,48 +2241,13 @@ function crossCheckSVGMorph(prop) {
 		const pathArray1 = this.valuesStart[prop].polygon;
 		const pathArray2 = this.valuesEnd[prop].polygon;
 		if (!pathArray1 || !pathArray2 || pathArray1.length !== pathArray2.length) {
-			const p1 = this.valuesStart[prop].original;
-			const p2 = this.valuesEnd[prop].original;
-			const [path1, path2] = getInterpolationPoints(p1, p2, this._morphPrecision ? parseInt(this._morphPrecision, 10) : defaultOptions.morphPrecision);
+			const [path1, path2] = getInterpolationPoints(this.valuesStart[prop].original, this.valuesEnd[prop].original, this._morphPrecision ? parseInt(this._morphPrecision, 10) : defaultOptions.morphPrecision);
 			this.valuesStart[prop].polygon = path1;
 			this.valuesEnd[prop].polygon = path2;
 		}
 	}
 }
-const SVGMorph = {
-	component: "svgMorph",
-	property: "path",
-	defaultValue: [],
-	Interpolate: coords,
-	defaultOptions: { morphPrecision: 10 },
-	functions: {
-		prepareStart: getSVGMorph,
-		prepareProperty: prepareSVGMorph,
-		onStart: onStartSVGMorph,
-		crossCheck: crossCheckSVGMorph
-	},
-	Util: {
-		addPoints,
-		bisect,
-		getPolygon,
-		validPolygon,
-		getInterpolationPoints,
-		pathStringToPolygon,
-		distanceSquareRoot,
-		midPoint,
-		approximatePolygon,
-		rotatePolygon,
-		pathToString,
-		pathToCurve,
-		getTotalLength,
-		getPointAtLength,
-		polygonTools,
-		roundPath
-	}
-};
-
-//#endregion
-//#region src/objects/componentsDefault.js
+// src/objects/componentsDefault.js
 const Components = {
 	EssentialBoxModel: BoxModelEssential,
 	ColorsProperties: colorProperties,
@@ -2403,27 +2256,43 @@ const Components = {
 	TextWriteProp: TextWrite,
 	TransformFunctions,
 	SVGDraw: SvgDrawProperty,
-	SVGMorph
+	SVGMorph: {
+		component: "svgMorph",
+		property: "path",
+		defaultValue: [],
+		Interpolate: coords,
+		defaultOptions: { morphPrecision: 10 },
+		functions: {
+			prepareStart: getSVGMorph,
+			prepareProperty: prepareSVGMorph,
+			onStart: onStartSVGMorph,
+			crossCheck: crossCheckSVGMorph
+		},
+		Util: {
+			addPoints,
+			bisect,
+			getPolygon,
+			validPolygon,
+			getInterpolationPoints,
+			pathStringToPolygon,
+			distanceSquareRoot,
+			midPoint,
+			approximatePolygon,
+			rotatePolygon,
+			pathToString,
+			pathToCurve,
+			getTotalLength,
+			getPointAtLength,
+			polygonTools,
+			roundPath
+		}
+	}
 };
 Object.keys(Components).forEach((component) => {
 	const compOps = Components[component];
 	Components[component] = new Animation(compOps);
 });
-
-//#endregion
-//#region package.json
-var version = "2.2.6";
-
-//#endregion
-//#region src/util/version.js
-/**
-* A global namespace for library version.
-* @type {string}
-*/
-const Version = version;
-
-//#endregion
-//#region src/index.js
+// src/index.js
 const KUTE = {
 	Animation,
 	Components,
@@ -2442,8 +2311,6 @@ const KUTE = {
 	Process: process_default,
 	Internals: internals,
 	Selector: selector,
-	Version
+	Version: "2.2.6"
 };
-
-//#endregion
 export { KUTE as default };

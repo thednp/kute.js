@@ -23,15 +23,21 @@ export default function getStartValues() {
       Object.keys(componentStart).forEach((tweenCategory) => {
         // clip, opacity, scroll
         if (tweenCategory === tweenProp && componentStart[tweenProp]) {
-          startValues[tweenProp] = componentStart[tweenCategory]
-            .call(this, tweenProp, this.valuesStart[tweenProp]);
+          startValues[tweenProp] = componentStart[tweenCategory].call(
+            this,
+            tweenProp,
+            this.valuesStart[tweenProp],
+          );
           // find in an array of properties
         } else if (
           supportedProperties[component] &&
           supportedProperties[component].includes(tweenProp)
         ) {
-          startValues[tweenProp] = componentStart[tweenCategory]
-            .call(this, tweenProp, this.valuesStart[tweenProp]);
+          startValues[tweenProp] = componentStart[tweenCategory].call(
+            this,
+            tweenProp,
+            this.valuesStart[tweenProp],
+          );
         }
       });
     });

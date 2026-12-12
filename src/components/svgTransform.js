@@ -12,13 +12,12 @@ function parseStringOrigin(origin, bbox) {
   let result;
   const { x, width } = bbox;
   if (/[a-z]/i.test(origin) && !/px/.test(origin)) {
-    result = origin.replace(/top|left/, 0)
+    result = origin
+      .replace(/top|left/, 0)
       .replace(/right|bottom/, 100)
       .replace(/center|middle/, 50);
   } else {
-    result = /%/.test(origin)
-      ? (x + (parseFloat(origin) * width) / 100)
-      : parseFloat(origin);
+    result = /%/.test(origin) ? x + (parseFloat(origin) * width) / 100 : parseFloat(origin);
   }
   return result;
 }
@@ -30,9 +29,7 @@ function parseStringOrigin(origin, bbox) {
  */
 function parseTransformString(a) {
   const c = {};
-  const d = a && /\)/.test(a)
-    ? a.substring(0, a.length - 1).split(/\)\s|\)/)
-    : "none";
+  const d = a && /\)/.test(a) ? a.substring(0, a.length - 1).split(/\)\s|\)/) : "none";
 
   if (d instanceof Array) {
     for (let j = 0, jl = d.length; j < jl; j += 1) {
@@ -67,12 +64,8 @@ function parseTransformSVG(/* prop */ _, v) {
     origin = [cx, cy];
   }
 
-  origin[0] = typeof origin[0] === "number"
-    ? origin[0]
-    : parseStringOrigin(origin[0], bb);
-  origin[1] = typeof origin[1] === "number"
-    ? origin[1]
-    : parseStringOrigin(origin[1], bb);
+  origin[0] = typeof origin[0] === "number" ? origin[0] : parseStringOrigin(origin[0], bb);
+  origin[1] = typeof origin[1] === "number" ? origin[1] : parseStringOrigin(origin[1], bb);
 
   svgTransformObject.origin = origin;
 
@@ -94,10 +87,7 @@ function parseTransformSVG(/* prop */ _, v) {
       } else {
         translation = [v[i], 0];
       }
-      svgTransformObject[i] = [
-        translation[0] * 1 || 0,
-        translation[1] * 1 || 0,
-      ];
+      svgTransformObject[i] = [translation[0] * 1 || 0, translation[1] * 1 || 0];
     } else if (/skew/.test(i)) {
       svgTransformObject[i] = v[i] * 1 || 0;
     } else if (i === "scale") {
@@ -127,16 +117,12 @@ function prepareSvgTransform(prop, value) {
  */
 function getStartSvgTransform(/* tweenProp */ _, value) {
   const transformObject = {};
-  const currentTransform = parseTransformString(
-    this.element.getAttribute("transform"),
-  );
+  const currentTransform = parseTransformString(this.element.getAttribute("transform"));
 
   // find a value in current attribute value or add a default value
   Object.keys(value).forEach((j) => {
     const scaleValue = j === "scale" ? 1 : 0;
-    transformObject[j] = j in currentTransform
-      ? currentTransform[j]
-      : scaleValue;
+    transformObject[j] = j in currentTransform ? currentTransform[j] : scaleValue;
   });
 
   return transformObject;
@@ -162,7 +148,8 @@ function svgTransformCrossCheck(prop) {
     // now try to determine the REAL translation
     const parentSVG = this.element.ownerSVGElement;
     const startMatrix = parentSVG.createSVGTransformFromMatrix(
-      parentSVG.createSVGMatrix()
+      parentSVG
+        .createSVGMatrix()
         .translate(-valuesStart.origin[0], -valuesStart.origin[1]) // - origin
         .translate(
           "translate" in valuesStart // the current translate

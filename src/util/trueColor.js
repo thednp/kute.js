@@ -10,7 +10,8 @@ import hexToRGB from "./hexToRGB";
  */
 const trueColor = (colorString) => {
   let result;
-  if (/rgb|rgba/.test(colorString)) { // first check if it's a rgb string
+  if (/rgb|rgba/.test(colorString)) {
+    // first check if it's a rgb string
     const vrgb = colorString.replace(/\s|\)/, "").split("(")[1].split(",");
     const colorAlpha = vrgb[3] ? vrgb[3] : null;
     if (!colorAlpha) {
@@ -28,7 +29,7 @@ const trueColor = (colorString) => {
       };
     }
   }
-  if (/^#/.test(colorString)) {
+  if (colorString.startsWith("#")) {
     const fromHex = hexToRGB(colorString);
     result = { r: fromHex.r, g: fromHex.g, b: fromHex.b };
   }
@@ -46,9 +47,7 @@ const trueColor = (colorString) => {
     const siteHead = document.getElementsByTagName("head")[0];
     siteHead.style.color = colorString;
     let webColor = getComputedStyle(siteHead, null).color;
-    webColor = /rgb/.test(webColor)
-      ? webColor.replace(/[^\d,]/g, "").split(",")
-      : [0, 0, 0];
+    webColor = /rgb/.test(webColor) ? webColor.replace(/[^\d,]/g, "").split(",") : [0, 0, 0];
     siteHead.style.color = "";
     result = {
       r: parseInt(webColor[0], 10),
